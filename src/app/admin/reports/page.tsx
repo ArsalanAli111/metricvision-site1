@@ -8,11 +8,11 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from '@/components/ui/chart';
-import { BarChart, Bar, ResponsiveContainer, XAxis, YAxis, Tooltip, PieChart, Pie, Cell } from 'recharts';
+import { BarChart, Bar, ResponsiveContainer, XAxis, YAxis, PieChart, Pie, Cell } from 'recharts';
 import { Button } from '@/components/ui/button';
 import { Calendar as CalendarIcon } from "lucide-react"
 import { DateRange } from "react-day-picker"
-import { addDays, format } from "date-fns"
+import { addDays, format, subDays } from "date-fns"
 import { cn } from "@/lib/utils"
 import { Calendar } from "@/components/ui/calendar"
 import {
@@ -22,67 +22,71 @@ import {
 } from "@/components/ui/popover"
 import * as React from 'react';
 
-const userGrowthData = [
-  { month: 'Jan', users: 250 },
-  { month: 'Feb', users: 310 },
-  { month: 'Mar', users: 450 },
-  { month: 'Apr', users: 560 },
-  { month: 'May', users: 720 },
-  { month: 'Jun', users: 890 },
+// --- Initial Data Sets ---
+const initialUserGrowthData = [
+  { month: 'Jan', users: 250 }, { month: 'Feb', users: 310 }, { month: 'Mar', users: 450 },
+  { month: 'Apr', users: 560 }, { month: 'May', users: 720 }, { month: 'Jun', users: 890 },
 ];
-const userGrowthChartConfig = {
-  users: {
-    label: 'New Users',
-    color: 'hsl(var(--chart-1))',
-  },
-} satisfies ChartConfig;
-
-
-const courseCompletionData = [
-  { course: 'Spanish B2', value: 85, fill: 'hsl(var(--chart-1))' },
-  { course: 'French A1', value: 72, fill: 'hsl(var(--chart-2))' },
-  { course: 'German B1', value: 65, fill: 'hsl(var(--chart-3))' },
-  { course: 'Italian A2', value: 91, fill: 'hsl(var(--chart-4))' },
+const initialRevenueData = [
+    { month: 'Jan', revenue: 1200 }, { month: 'Feb', revenue: 1800 }, { month: 'Mar', revenue: 2500 },
+    { month: 'Apr', revenue: 2300 }, { month: 'May', revenue: 3100 }, { month: 'Jun', revenue: 4200 },
+];
+const initialCourseCompletionData = [
+  { course: 'Spanish B2', value: 85, fill: 'hsl(var(--chart-1))' }, { course: 'French A1', value: 72, fill: 'hsl(var(--chart-2))' },
+  { course: 'German B1', value: 65, fill: 'hsl(var(--chart-3))' }, { course: 'Italian A2', value: 91, fill: 'hsl(var(--chart-4))' },
   { course: 'Japanese N5', value: 55, fill: 'hsl(var(--chart-5))' },
 ];
-const courseCompletionChartConfig = {
-  value: { label: 'Completion Rate' },
-  ...Object.fromEntries(courseCompletionData.map(d => [d.course, { label: d.course, color: d.fill }]))
-} satisfies ChartConfig;
-
-
-const revenueData = [
-    { month: 'Jan', revenue: 1200 },
-    { month: 'Feb', revenue: 1800 },
-    { month: 'Mar', revenue: 2500 },
-    { month: 'Apr', revenue: 2300 },
-    { month: 'May', revenue: 3100 },
-    { month: 'Jun', revenue: 4200 },
-];
-const revenueChartConfig = {
-    revenue: {
-      label: 'Revenue ($)',
-      color: 'hsl(var(--chart-2))',
-    },
-} satisfies ChartConfig;
-
-
-const platformUsageData = [
-    { name: 'Web', value: 65, fill: 'hsl(var(--chart-1))' },
-    { name: 'Mobile', value: 25, fill: 'hsl(var(--chart-2))' },
+const initialPlatformUsageData = [
+    { name: 'Web', value: 65, fill: 'hsl(var(--chart-1))' }, { name: 'Mobile', value: 25, fill: 'hsl(var(--chart-2))' },
     { name: 'VR', value: 10, fill: 'hsl(var(--chart-3))' },
 ];
-const platformUsageChartConfig = {
-    value: { label: 'Platform Usage' },
-    ...Object.fromEntries(platformUsageData.map(d => [d.name, { label: d.name, color: d.fill }]))
-} satisfies ChartConfig;
+
+// --- Chart Configurations ---
+const userGrowthChartConfig = { users: { label: 'New Users', color: 'hsl(var(--chart-1))' } } satisfies ChartConfig;
+const courseCompletionChartConfig = { value: { label: 'Completion Rate' }, ...Object.fromEntries(initialCourseCompletionData.map(d => [d.course, { label: d.course, color: d.fill }])) } satisfies ChartConfig;
+const revenueChartConfig = { revenue: { label: 'Revenue ($)', color: 'hsl(var(--chart-2))' } } satisfies ChartConfig;
+const platformUsageChartConfig = { value: { label: 'Platform Usage' }, ...Object.fromEntries(initialPlatformUsageData.map(d => [d.name, { label: d.name, color: d.fill }])) } satisfies ChartConfig;
+
+// --- Data Generation for Filters ---
+const generateRandomizedData = () => ({
+  userGrowth: initialUserGrowthData.map(d => ({ ...d, users: d.users + Math.floor(Math.random() * 200) - 100 })),
+  revenue: initialRevenueData.map(d => ({ ...d, revenue: d.revenue + Math.floor(Math.random() * 1000) - 500 })),
+  courseCompletion: initialCourseCompletionData.map(d => ({ ...d, value: Math.min(100, d.value + Math.floor(Math.random() * 20) - 10) })),
+  platformUsage: initialPlatformUsageData.map(d => ({ ...d, value: d.value + Math.floor(Math.random() * 10) - 5 })),
+});
 
 
 export default function AdminReportsPage() {
   const [date, setDate] = React.useState<DateRange | undefined>({
-    from: new Date(2024, 0, 20),
-    to: addDays(new Date(2024, 0, 20), 180),
+    from: subDays(new Date(), 29),
+    to: new Date(),
   });
+  const [activeFilter, setActiveFilter] = React.useState<string>('30');
+  
+  // State for chart data
+  const [userGrowthData, setUserGrowthData] = React.useState(initialUserGrowthData);
+  const [revenueData, setRevenueData] = React.useState(initialRevenueData);
+  const [courseCompletionData, setCourseCompletionData] = React.useState(initialCourseCompletionData);
+  const [platformUsageData, setPlatformUsageData] = React.useState(initialPlatformUsageData);
+
+  const applyFilters = () => {
+    const newData = generateRandomizedData();
+    setUserGrowthData(newData.userGrowth);
+    setRevenueData(newData.revenue);
+    setCourseCompletionData(newData.courseCompletion);
+    setPlatformUsageData(newData.platformUsage);
+  };
+  
+  const handleFilterClick = (days: number) => {
+    setActiveFilter(String(days));
+    setDate({ from: subDays(new Date(), days - 1), to: new Date() });
+    applyFilters();
+  };
+
+  const handleDateApply = () => {
+    setActiveFilter('custom');
+    applyFilters();
+  }
 
   return (
     <div className="flex-1 bg-muted/40">
@@ -131,9 +135,9 @@ export default function AdminReportsPage() {
                   </PopoverContent>
                 </Popover>
                 <div className="flex items-center gap-2">
-                    <Button variant="outline">Last 7 Days</Button>
-                    <Button variant="outline">Last 30 Days</Button>
-                    <Button variant="default">Apply</Button>
+                    <Button variant={activeFilter === '7' ? 'default' : 'outline'} onClick={() => handleFilterClick(7)}>Last 7 Days</Button>
+                    <Button variant={activeFilter === '30' ? 'default' : 'outline'} onClick={() => handleFilterClick(30)}>Last 30 Days</Button>
+                    <Button variant={activeFilter === 'custom' ? 'default' : 'outline'} onClick={handleDateApply}>Apply</Button>
                 </div>
             </div>
 
