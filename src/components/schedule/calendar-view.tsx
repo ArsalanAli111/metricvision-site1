@@ -6,8 +6,10 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { useIsMobile } from '@/hooks/use-mobile';
+import React from 'react';
 
-const daysOfWeek = [
+const allDaysOfWeek = [
   { name: 'Mon', date: 21, isToday: false },
   { name: 'Tue', date: 22, isToday: false },
   { name: 'Wed', date: 23, isToday: true },
@@ -53,13 +55,27 @@ const schedule = {
 
 
 export function CalendarView() {
+  const isMobile = useIsMobile();
+  const [daysOfWeek, setDaysOfWeek] = React.useState(allDaysOfWeek);
   const timeSlots = Array.from({ length: 12 }, (_, i) => `${8 + i}:00`);
+
+  React.useEffect(() => {
+    if (isMobile) {
+      const todayIndex = allDaysOfWeek.findIndex(d => d.isToday);
+      // Show today and the next two days. Handle case where today is near the end of the week.
+      const startIndex = Math.max(0, todayIndex);
+      const endIndex = Math.min(allDaysOfWeek.length, startIndex + 3);
+      setDaysOfWeek(allDaysOfWeek.slice(startIndex, endIndex));
+    } else {
+      setDaysOfWeek(allDaysOfWeek);
+    }
+  }, [isMobile]);
 
   return (
     <Card className="rounded-2xl shadow-sm">
       <CardContent className="p-0">
         <ScrollArea className="w-full whitespace-nowrap">
-        <div className="grid grid-cols-[auto_1fr] min-w-[700px] overflow-hidden">
+        <div className={`grid grid-cols-[auto_1fr]`}>
           {/* Time Gutter */}
           <div className="flex flex-col border-r">
             <div className="h-20 border-b"></div>
@@ -71,9 +87,9 @@ export function CalendarView() {
           </div>
 
           {/* Week Columns */}
-          <div className="grid grid-cols-7">
+          <div className={`grid grid-cols-${daysOfWeek.length}`}>
             {daysOfWeek.map((day) => (
-              <div key={day.name} className="relative flex flex-col border-r last:border-r-0">
+              <div key={day.name} className="relative flex min-w-40 flex-col border-r last:border-r-0">
                 <div className="flex h-20 flex-col items-center justify-center gap-1 border-b">
                   <span className="text-sm text-muted-foreground">{day.name}</span>
                   <span className={`flex h-8 w-8 items-center justify-center rounded-full text-base font-semibold ${day.isToday ? 'bg-primary text-primary-foreground' : ''}`}>
