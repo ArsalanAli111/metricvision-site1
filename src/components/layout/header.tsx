@@ -1,3 +1,6 @@
+
+'use client';
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -13,8 +16,9 @@ import { Logo } from '@/components/icons';
 import { SearchDialog } from './search-dialog';
 import { NotificationsDropdown } from './notifications-dropdown';
 import { UserDropdown } from './user-dropdown';
+import { useAuth } from '@/context/auth-context';
 
-const menuItems = [
+const studentMenuItems = [
   { name: 'Dashboard', href: '/', icon: LayoutDashboard },
   { name: 'Courses', href: '/courses', icon: BookOpen },
   { name: 'Schedule', href: '/schedule', icon: Calendar },
@@ -22,18 +26,25 @@ const menuItems = [
   { name: 'Support', href: '/support', icon: LifeBuoy },
 ];
 
+
 export function Header() {
+  const { user } = useAuth();
+  // Only show the header if the user is a student or not logged in yet (for public pages)
+  if (user && user.role !== 'Student') {
+    return null;
+  }
+
   return (
     <div className="w-full px-4 pt-4 sm:px-6 md:px-8">
       <header className="sticky top-4 z-30 mx-auto flex h-16 w-full max-w-screen-xl items-center gap-4 rounded-2xl border bg-card px-4 shadow-sm md:px-6">
         <Link href="/" className="mr-4 flex items-center gap-2 font-semibold">
           <Logo className="h-8 w-8 text-primary" />
           <span className="hidden text-lg font-bold md:inline-block">
-            LangLearn
+            MetricVision
           </span>
         </Link>
         <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
-          {menuItems.map((item) => (
+          {studentMenuItems.map((item) => (
             <Link
               key={item.name}
               href={item.href}
@@ -66,9 +77,9 @@ export function Header() {
                 className="flex items-center gap-2 text-lg font-semibold"
               >
                 <Logo className="h-6 w-6" />
-                <span className="sr-only">LangLearn</span>
+                <span className="sr-only">MetricVision</span>
               </Link>
-              {menuItems.map((item) => (
+              {studentMenuItems.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}

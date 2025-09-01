@@ -42,9 +42,9 @@ export function UserDropdown() {
       <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuLabel>
             <div className="flex flex-col space-y-1">
-                <p className="text-sm font-medium leading-none">{userRole || 'User'}</p>
+                <p className="text-sm font-medium leading-none">{userRole || 'Guest'}</p>
                 <p className="text-xs leading-none text-muted-foreground">
-                {user?.email || 'user@example.com'}
+                {user?.email || 'Not logged in'}
                 </p>
             </div>
         </DropdownMenuLabel>

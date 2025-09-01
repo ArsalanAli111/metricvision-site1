@@ -81,9 +81,6 @@ export function AdminHeader() {
                     </Link>
                   ))}
                 </nav>
-                <div className="mt-auto">
-                  <ThemeToggle />
-                </div>
               </SheetContent>
             </Sheet>
         </div>

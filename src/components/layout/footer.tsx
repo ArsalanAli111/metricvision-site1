@@ -1,18 +1,23 @@
+
+'use client';
+
 import Link from 'next/link';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Twitter, Facebook, Instagram, Linkedin } from 'lucide-react';
-
-const menuItems = [
-    { name: 'Dashboard', href: '/' },
-    { name: 'Courses', href: '/courses' },
-    { name: 'Schedule', href: '/schedule' },
-    { name: 'Message', href: '/message' },
-    { name: 'Support', href: '/support' },
-];
+import { useAuth } from '@/context/auth-context';
 
 export function Footer() {
+  const { user } = useAuth();
+  // Don't render the footer on login/signup pages or for non-student roles
+  if (!user || user.role !== 'Student') {
+      const isPublicPage = ['/login', '/signup', '/access-denied'].includes(typeof window !== 'undefined' ? window.location.pathname : '');
+      if(!isPublicPage && user) return null;
+      if(isPublicPage) return null;
+  }
+
+
   return (
     <div className="w-full px-4 pb-4 sm:px-6 md:px-8">
         <footer className="mx-auto w-full max-w-screen-xl rounded-2xl border bg-card p-6 text-card-foreground shadow-sm">
@@ -22,11 +27,11 @@ export function Footer() {
                 <Link href="/" className="flex items-center gap-2 font-semibold">
                 <Logo className="h-8 w-8 text-primary" />
                 <span className="text-lg font-bold">
-                    LangLearn
+                    MetricVision
                 </span>
                 </Link>
                 <p className="text-sm text-muted-foreground">
-                Empowering language learners around the world through innovative technology and community.
+                Empowering businesses with data-driven insights and interactive visualizations.
                 </p>
                 <div className="flex space-x-4">
                     <Link href="#" className="text-muted-foreground hover:text-primary"><Twitter className="h-5 w-5" /></Link>
@@ -40,13 +45,11 @@ export function Footer() {
             <div className="space-y-4">
                 <h3 className="text-lg font-semibold">Quick Links</h3>
                 <ul className="space-y-2">
-                {menuItems.map((item) => (
-                    <li key={item.name}>
-                    <Link href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">
-                        {item.name}
-                    </Link>
-                    </li>
-                ))}
+                    <li><Link href="/" className="text-sm text-muted-foreground hover:text-primary hover:underline">Dashboard</Link></li>
+                    <li><Link href="/courses" className="text-sm text-muted-foreground hover:text-primary hover:underline">Courses</Link></li>
+                    <li><Link href="/schedule" className="text-sm text-muted-foreground hover:text-primary hover:underline">Schedule</Link></li>
+                    <li><Link href="/message" className="text-sm text-muted-foreground hover:text-primary hover:underline">Messages</Link></li>
+                    <li><Link href="/support" className="text-sm text-muted-foreground hover:text-primary hover:underline">Support</Link></li>
                 </ul>
             </div>
 
@@ -54,7 +57,7 @@ export function Footer() {
             <div className="space-y-4">
                 <h3 className="text-lg font-semibold">Subscribe to our Newsletter</h3>
                 <p className="text-sm text-muted-foreground">
-                Get weekly tips, course updates, and special offers delivered right to your inbox.
+                Get weekly tips, product updates, and special offers delivered right to your inbox.
                 </p>
                 <div className="flex w-full max-w-sm items-center space-x-2">
                 <Input type="email" placeholder="Email" />
@@ -63,7 +66,7 @@ export function Footer() {
             </div>
             </div>
             <div className="mt-8 border-t pt-4 text-center text-sm text-muted-foreground">
-            <p>&copy; {new Date().getFullYear()} LangLearn. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} MetricVision. All rights reserved.</p>
             </div>
         </footer>
     </div>

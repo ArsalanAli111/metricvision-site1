@@ -25,9 +25,11 @@ export default function LoginPage() {
   const { login } = useAuth();
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
+  const [isLoading, setIsLoading] = React.useState(false);
   
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
 
     if (!email || !password) {
       toast({
@@ -35,25 +37,51 @@ export default function LoginPage() {
         description: "Please enter both email and password.",
         variant: "destructive",
       });
+      setIsLoading(false);
       return;
     }
 
-    // --- Mock Authentication Logic ---
-    let userRole = 'Student'; // Default role
-    if (email.toLowerCase().startsWith('admin')) {
-        userRole = 'Admin';
-    } else if (email.toLowerCase().startsWith('instructor')) {
-        userRole = 'Instructor';
+    try {
+        // --- REAL AUTHENTICATION LOGIC ---
+        // In a real app, you would make an API call to your backend here.
+        // const response = await fetch('/api/public/login', {
+        //   method: 'POST',
+        //   headers: { 'Content-Type': 'application/json' },
+        //   body: JSON.stringify({ email, password }),
+        // });
+        // const data = await response.json();
+        // if (!response.ok) {
+        //   throw new Error(data.message || 'Login failed');
+        // }
+        // The backend would return a JWT and user data (including role).
+        // login(data.user, data.token);
+
+        // --- MOCK AUTHENTICATION LOGIC ---
+        let userRole: 'Student' | 'Admin' | 'Instructor' = 'Student'; // Default role
+        if (email.toLowerCase().startsWith('admin')) {
+            userRole = 'Admin';
+        } else if (email.toLowerCase().startsWith('instructor')) {
+            userRole = 'Instructor';
+        }
+        
+        const destination = login({ email, role: userRole });
+        
+        toast({
+            title: "Login Successful!",
+            description: `Redirecting to ${userRole} dashboard...`,
+        });
+
+        router.push(destination);
+
+    } catch (error: any) {
+        toast({
+            title: "Login Failed",
+            description: error.message || "An unknown error occurred.",
+            variant: "destructive",
+        });
+    } finally {
+        setIsLoading(false);
     }
-
-    const destination = login({ email, role: userRole });
-    
-    toast({
-        title: "Login Successful!",
-        description: `Redirecting to ${userRole} dashboard...`,
-    });
-
-    router.push(destination);
   };
 
 
@@ -81,6 +109,7 @@ export default function LoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  disabled={isLoading}
                 />
               </div>
               <div className="space-y-2">
@@ -100,10 +129,11 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="password"
+                  disabled={isLoading}
                 />
               </div>
-              <Button type="submit" className="w-full">
-                Login
+              <Button type="submit" className="w-full" disabled={isLoading}>
+                {isLoading ? 'Logging in...' : 'Login'}
               </Button>
             </div>
           </form>
@@ -118,11 +148,11 @@ export default function LoginPage() {
                 </div>
             </div>
              <div className="grid grid-cols-2 gap-4">
-                <Button variant="outline">
+                <Button variant="outline" disabled={isLoading}>
                     <GithubIcon className="mr-2 h-4 w-4" />
                     GitHub
                 </Button>
-                 <Button variant="outline">
+                 <Button variant="outline" disabled={isLoading}>
                     <ChromeIcon className="mr-2 h-4 w-4" />
                     Google
                 </Button>
