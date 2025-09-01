@@ -1,0 +1,158 @@
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@/components/ui/card';
+import { AdminHeader } from '@/components/admin/layout/header';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import Image from 'next/image';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Progress } from '@/components/ui/progress';
+
+const courses = [
+  {
+    title: 'Advanced Spanish: Conversation Practice',
+    instructor: 'Maria Garcia',
+    enrollments: 128,
+    status: 'Published',
+    created: '2023-08-15',
+    image: 'https://picsum.photos/seed/course1/600/400',
+    imageHint: 'spain architecture',
+  },
+  {
+    title: 'Beginner French: Fundamentals',
+    instructor: 'Jean Dupont',
+    enrollments: 256,
+    status: 'Published',
+    created: '2023-09-01',
+    image: 'https://picsum.photos/seed/course2/600/400',
+    imageHint: 'paris eiffel tower',
+  },
+  {
+    title: 'Intermediate German: Grammar and Vocabulary',
+    instructor: 'Klaus Mueller',
+    enrollments: 95,
+    status: 'Draft',
+    created: '2024-01-20',
+    image: 'https://picsum.photos/seed/course3/600/400',
+    imageHint: 'germany castle',
+  },
+  {
+    title: 'Italian for Travelers',
+    instructor: 'Giulia Rossi',
+    enrollments: 312,
+    status: 'Published',
+    created: '2023-07-10',
+    image: 'https://picsum.photos/seed/course4/600/400',
+    imageHint: 'italy coast',
+  },
+];
+
+export default function AdminCoursesPage() {
+  return (
+    <div className="flex h-full flex-col bg-muted/40">
+      <AdminHeader title="Course Management" />
+      <main className="flex-1 p-4 sm:px-6 md:p-8">
+        <Card>
+          <CardHeader>
+            <div className="flex justify-between items-center">
+              <div>
+                <CardTitle>Courses</CardTitle>
+                <CardDescription>Manage all courses.</CardDescription>
+              </div>
+              <div className="flex items-center gap-2">
+                <Input placeholder="Search courses..." className="w-64" />
+                <Button>
+                  <PlusCircle className="mr-2 h-5 w-5" />
+                  Add Course
+                </Button>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Course</TableHead>
+                  <TableHead>Instructor</TableHead>
+                  <TableHead>Enrollments</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Created</TableHead>
+                  <TableHead>
+                    <span className="sr-only">Actions</span>
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {courses.map((course) => (
+                  <TableRow key={course.title}>
+                    <TableCell>
+                      <div className="flex items-center gap-3">
+                        <Image
+                          src={course.image}
+                          alt={course.title}
+                          width={64}
+                          height={42}
+                          className="rounded-md object-cover"
+                          data-ai-hint={course.imageHint}
+                        />
+                        <p className="font-medium">{course.title}</p>
+                      </div>
+                    </TableCell>
+                    <TableCell>{course.instructor}</TableCell>
+                    <TableCell>{course.enrollments}</TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={course.status === 'Published' ? 'default' : 'secondary'}
+                      >
+                        {course.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>{course.created}</TableCell>
+                    <TableCell>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button aria-haspopup="true" size="icon" variant="ghost">
+                            <MoreHorizontal className="h-4 w-4" />
+                            <span className="sr-only">Toggle menu</span>
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                          <DropdownMenuItem>Edit</DropdownMenuItem>
+                          <DropdownMenuItem>View Enrollments</DropdownMenuItem>
+                          <DropdownMenuItem className="text-destructive">
+                            Delete
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      </main>
+    </div>
+  );
+}
