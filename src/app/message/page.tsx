@@ -1,14 +1,113 @@
 import { Header } from '@/components/layout/header';
 import { ConversationList } from '@/components/message/conversation-list';
 import { ChatWindow } from '@/components/message/chat-window';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { PenSquare, Bell } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+
+const announcements = [
+    {
+        title: 'Scheduled Maintenance',
+        content: 'Our platform will be undergoing scheduled maintenance on Sunday from 2:00 AM to 4:00 AM EST. The service may be temporarily unavailable.',
+        time: '3 days ago'
+    },
+    {
+        title: 'New Feature: VR Practice Rooms',
+        content: 'We are excited to launch our new VR practice rooms! Immerse yourself in virtual environments to practice your language skills. Available now for all Pro members.',
+        time: '1 week ago'
+    }
+]
 
 export default function MessagePage() {
   return (
-    <div className="flex min-h-screen w-full flex-col bg-muted/40">
+    <div className="flex min-h-screen w-full flex-col bg-background">
       <Header />
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
-        <div className="mx-auto grid h-[calc(100vh-120px)] flex-1 grid-cols-1 w-full max-w-screen-xl">
-           <ChatWindow />
+        <div className="mx-auto grid w-full max-w-screen-xl flex-1 grid-cols-1">
+          <Tabs defaultValue="inbox" className="flex h-full flex-col">
+            <div className="mb-6 flex items-center justify-between">
+                <TabsList>
+                    <TabsTrigger value="inbox">Inbox</TabsTrigger>
+                    <TabsTrigger value="announcements">Announcements</TabsTrigger>
+                </TabsList>
+                 <Dialog>
+                    <DialogTrigger asChild>
+                        <Button>
+                            <PenSquare className="mr-2 h-5 w-5" />
+                            Compose
+                        </Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                        <DialogHeader>
+                            <DialogTitle>Compose New Message</DialogTitle>
+                            <DialogDescription>
+                                Send a message to an instructor or peer.
+                            </DialogDescription>
+                        </DialogHeader>
+                        <div className="grid gap-4 py-4">
+                            <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="recipient" className="text-right">
+                                Recipient
+                                </Label>
+                                <Input id="recipient" placeholder="Search for a user..." className="col-span-3" />
+                            </div>
+                            <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="subject" className="text-right">
+                                Subject
+                                </Label>
+                                <Input id="subject" placeholder="Enter message subject" className="col-span-3" />
+                            </div>
+                             <div className="grid grid-cols-1 items-center gap-2">
+                                <Label htmlFor="message-body" className="">
+                                Message
+                                </Label>
+                                <Textarea id="message-body" placeholder="Type your message here." className="min-h-32" />
+                            </div>
+                        </div>
+                        <DialogFooter>
+                            <Button type="submit">Send Message</Button>
+                        </DialogFooter>
+                    </DialogContent>
+                </Dialog>
+            </div>
+            <TabsContent value="inbox" className="flex-1">
+                <ChatWindow />
+            </TabsContent>
+            <TabsContent value="announcements">
+                <Card className="rounded-2xl shadow-sm">
+                    <CardHeader>
+                        <CardTitle>Announcements</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        {announcements.map((announcement, index) => (
+                           <div key={index} className="flex items-start gap-4 rounded-lg border p-4">
+                                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                                    <Bell className="h-6 w-6 text-primary" />
+                                </div>
+                                <div className="flex-1">
+                                    <p className="font-semibold">{announcement.title}</p>
+                                    <p className="text-sm text-muted-foreground">{announcement.content}</p>
+                                    <p className="mt-2 text-xs text-muted-foreground">{announcement.time}</p>
+                                </div>
+                           </div>
+                        ))}
+                    </CardContent>
+                </Card>
+            </TabsContent>
+          </Tabs>
         </div>
       </main>
     </div>
