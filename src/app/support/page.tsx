@@ -20,13 +20,8 @@ import {
   Settings,
   Search,
   User,
-  BookUser,
-  MessageCircleQuestion,
-  Phone,
-  ArrowRight,
   MessageSquareText,
 } from 'lucide-react';
-import Link from 'next/link';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
