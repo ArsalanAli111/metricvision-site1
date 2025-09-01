@@ -1,3 +1,4 @@
+
 import {
   Card,
   CardContent,
@@ -12,7 +13,7 @@ import {
   MessageSquare,
   TrendingUp,
   Activity,
-  CheckCircle2,
+  DollarSign,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
@@ -33,10 +34,10 @@ const stats = [
     change: '+32 this month',
   },
   {
-    title: 'Upcoming Classes',
-    value: '8',
-    icon: Calendar,
-    change: 'Next: Spanish B2',
+    title: 'Total Earnings',
+    value: '$8,450',
+    icon: DollarSign,
+    change: '+15% this month',
   },
   {
     title: 'Unread Messages',

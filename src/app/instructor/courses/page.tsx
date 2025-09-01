@@ -21,6 +21,7 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
@@ -33,6 +34,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { InstructorCourseFormDialog, InstructorCourseFormValues } from '@/components/instructor/courses/course-form-dialog';
 import { DeleteCourseDialog } from '@/components/instructor/courses/delete-course-dialog';
+import { LessonManagerDialog } from '@/components/instructor/courses/lesson-manager-dialog';
+import { StudentRosterDialog } from '@/components/instructor/courses/student-roster-dialog';
 
 
 const generateDummyCourses = (instructorId: string) => {
@@ -67,8 +70,11 @@ export default function InstructorCoursesPage() {
   const [courses, setCourses] = React.useState<Course[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [selectedCourse, setSelectedCourse] = React.useState<Course | null>(null);
+  
   const [isFormOpen, setIsFormOpen] = React.useState(false);
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = React.useState(false);
+  const [isLessonManagerOpen, setIsLessonManagerOpen] = React.useState(false);
+  const [isRosterOpen, setIsRosterOpen] = React.useState(false);
   const { toast } = useToast();
 
   const instructorId = 'inst_1'; // Sample instructor ID
@@ -95,6 +101,16 @@ export default function InstructorCoursesPage() {
   const handleDeleteCourse = (course: Course) => {
     setSelectedCourse(course);
     setIsDeleteAlertOpen(true);
+  };
+
+  const handleManageLessons = (course: Course) => {
+    setSelectedCourse(course);
+    setIsLessonManagerOpen(true);
+  };
+  
+  const handleViewRoster = (course: Course) => {
+      setSelectedCourse(course);
+      setIsRosterOpen(true);
   };
 
   const onCourseFormSave = (data: InstructorCourseFormValues) => {
@@ -162,6 +178,16 @@ export default function InstructorCoursesPage() {
         isOpen={isDeleteAlertOpen}
         onOpenChange={setIsDeleteAlertOpen}
         onDelete={onCourseDelete}
+        course={selectedCourse}
+      />
+      <LessonManagerDialog
+        isOpen={isLessonManagerOpen}
+        onOpenChange={setIsLessonManagerOpen}
+        course={selectedCourse}
+      />
+      <StudentRosterDialog
+        isOpen={isRosterOpen}
+        onOpenChange={setIsRosterOpen}
         course={selectedCourse}
       />
       <div className="flex-1 bg-muted/40">
@@ -257,10 +283,12 @@ export default function InstructorCoursesPage() {
                             <DropdownMenuContent align="end">
                               <DropdownMenuLabel>Actions</DropdownMenuLabel>
                               <DropdownMenuItem onSelect={() => handleEditCourse(course)}>Edit Course Details</DropdownMenuItem>
-                              <DropdownMenuItem>View Student Roster</DropdownMenuItem>
+                              <DropdownMenuItem onSelect={() => handleManageLessons(course)}>Manage Lessons</DropdownMenuItem>
+                              <DropdownMenuItem onSelect={() => handleViewRoster(course)}>View Student Roster</DropdownMenuItem>
                               <DropdownMenuItem>Send Announcement</DropdownMenuItem>
+                               <DropdownMenuSeparator />
                               <DropdownMenuItem className="text-destructive" onSelect={() => handleDeleteCourse(course)}>
-                                Delete
+                                Delete Course
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
