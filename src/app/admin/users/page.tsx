@@ -71,80 +71,82 @@ const users = [
 
 export default function AdminUsersPage() {
   return (
-    <div className="flex h-full flex-col bg-muted/40">
-      <main className="flex-1 p-4 sm:px-6 md:p-8">
-        <div className="mb-8">
-            <h1 className="text-3xl font-bold tracking-tight">Users</h1>
-            <p className="text-lg text-muted-foreground">Manage all user accounts.</p>
-        </div>
-        <Card>
-            <CardHeader>
-                <div className='flex justify-between items-center'>
-                    <div className="relative">
-                        <Input placeholder="Search users..." className="w-64 pl-10" />
-                        <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+    <div className="flex-1 bg-muted/40">
+      <main className="p-4 sm:px-6 md:p-8">
+        <div className="mx-auto w-full max-w-screen-xl">
+            <div className="mb-8">
+                <h1 className="text-3xl font-bold tracking-tight">Users</h1>
+                <p className="text-lg text-muted-foreground">Manage all user accounts.</p>
+            </div>
+            <Card>
+                <CardHeader>
+                    <div className='flex justify-between items-center'>
+                        <div className="relative">
+                            <Input placeholder="Search users..." className="w-64 pl-10" />
+                            <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+                        </div>
+                        <Button>
+                            <PlusCircle className="mr-2 h-5 w-5" />
+                            Add User
+                        </Button>
                     </div>
-                    <Button>
-                        <PlusCircle className="mr-2 h-5 w-5" />
-                        Add User
-                    </Button>
-                </div>
-            </CardHeader>
-            <CardContent>
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                        <TableHead>User</TableHead>
-                        <TableHead>Role</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead>Last Login</TableHead>
-                        <TableHead><span className="sr-only">Actions</span></TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {users.map((user) => (
-                        <TableRow key={user.email}>
-                            <TableCell>
-                            <div className="flex items-center gap-3">
-                                <Avatar>
-                                <AvatarImage src={user.avatar} alt={user.name} />
-                                <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                                </Avatar>
-                                <div>
-                                <p className="font-medium">{user.name}</p>
-                                <p className="text-sm text-muted-foreground">{user.email}</p>
+                </CardHeader>
+                <CardContent>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                            <TableHead>User</TableHead>
+                            <TableHead>Role</TableHead>
+                            <TableHead>Status</TableHead>
+                            <TableHead>Last Login</TableHead>
+                            <TableHead><span className="sr-only">Actions</span></TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {users.map((user) => (
+                            <TableRow key={user.email}>
+                                <TableCell>
+                                <div className="flex items-center gap-3">
+                                    <Avatar>
+                                    <AvatarImage src={user.avatar} alt={user.name} />
+                                    <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                                    </Avatar>
+                                    <div>
+                                    <p className="font-medium">{user.name}</p>
+                                    <p className="text-sm text-muted-foreground">{user.email}</p>
+                                    </div>
                                 </div>
-                            </div>
-                            </TableCell>
-                            <TableCell>{user.role}</TableCell>
-                            <TableCell>
-                                <Badge variant={user.status === 'Active' ? 'default' : 'secondary'}>
-                                    {user.status}
-                                </Badge>
-                            </TableCell>
-                            <TableCell>{user.lastLogin}</TableCell>
-                            <TableCell>
-                                <DropdownMenu>
-                                    <DropdownMenuTrigger asChild>
-                                        <Button aria-haspopup="true" size="icon" variant="ghost">
-                                        <MoreHorizontal className="h-4 w-4" />
-                                        <span className="sr-only">Toggle menu</span>
-                                        </Button>
-                                    </DropdownMenuTrigger>
-                                    <DropdownMenuContent align="end">
-                                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                        <DropdownMenuItem>Edit</DropdownMenuItem>
-                                        <DropdownMenuItem>View Logs</DropdownMenuItem>
-                                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
-                                    </DropdownMenuContent>
-                                </DropdownMenu>
-                            </TableCell>
-                        </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-            </CardContent>
-        </Card>
+                                </TableCell>
+                                <TableCell>{user.role}</TableCell>
+                                <TableCell>
+                                    <Badge variant={user.status === 'Active' ? 'default' : 'secondary'}>
+                                        {user.status}
+                                    </Badge>
+                                </TableCell>
+                                <TableCell>{user.lastLogin}</TableCell>
+                                <TableCell>
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button aria-haspopup="true" size="icon" variant="ghost">
+                                            <MoreHorizontal className="h-4 w-4" />
+                                            <span className="sr-only">Toggle menu</span>
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end">
+                                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                            <DropdownMenuItem>Edit</DropdownMenuItem>
+                                            <DropdownMenuItem>View Logs</DropdownMenuItem>
+                                            <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+                                </TableCell>
+                            </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </CardContent>
+            </Card>
+        </div>
       </main>
     </div>
   );

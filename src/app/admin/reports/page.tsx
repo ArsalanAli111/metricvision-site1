@@ -59,100 +59,102 @@ const platformUsageData = [
 
 export default function AdminReportsPage() {
   return (
-    <div className="flex h-full flex-col bg-muted/40">
-      <main className="flex-1 p-4 sm:px-6 md:p-8">
-        <div className="mb-8">
-            <h1 className="text-3xl font-bold tracking-tight">Reports & Analytics</h1>
-            <p className="text-lg text-muted-foreground">Analyze trends and key metrics.</p>
-        </div>
-        <div className="grid gap-6 grid-cols-1 lg:grid-cols-2">
-            <Card>
-              <CardHeader>
-                <CardTitle>User Growth</CardTitle>
-                <CardDescription>New users over the last 6 months.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="h-[300px] w-full pl-2">
-                   <ChartContainer config={userGrowthChartConfig} className="h-full w-full">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={userGrowthData} margin={{ top: 20, right: 20, left: -10, bottom: 0 }}>
-                        <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                        <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                        <Tooltip cursor={{ fill: 'hsl(var(--primary)/0.1)' }} content={<ChartTooltipContent indicator="dot" />} />
-                        <Bar dataKey="users" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </ChartContainer>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>Course Completion Rates</CardTitle>
-                 <CardDescription>Average completion rate across top courses.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="h-[300px] w-full pl-2">
-                    <ChartContainer config={courseCompletionChartConfig} className="h-full w-full">
+    <div className="flex-1 bg-muted/40">
+      <main className="p-4 sm:px-6 md:p-8">
+        <div className="mx-auto w-full max-w-screen-xl">
+            <div className="mb-8">
+                <h1 className="text-3xl font-bold tracking-tight">Reports & Analytics</h1>
+                <p className="text-lg text-muted-foreground">Analyze trends and key metrics.</p>
+            </div>
+            <div className="grid gap-6 grid-cols-1 lg:grid-cols-2">
+                <Card>
+                <CardHeader>
+                    <CardTitle>User Growth</CardTitle>
+                    <CardDescription>New users over the last 6 months.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="h-[300px] w-full pl-2">
+                    <ChartContainer config={userGrowthChartConfig} className="h-full w-full">
                         <ResponsiveContainer width="100%" height="100%">
-                        <BarChart layout="vertical" data={courseCompletionData} margin={{ top: 0, right: 30, left: -20, bottom: 0 }}>
-                            <XAxis type="number" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}%`} />
-                            <YAxis type="category" dataKey="course" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} width={100} />
+                        <BarChart data={userGrowthData} margin={{ top: 20, right: 20, left: -10, bottom: 0 }}>
+                            <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                            <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
                             <Tooltip cursor={{ fill: 'hsl(var(--primary)/0.1)' }} content={<ChartTooltipContent indicator="dot" />} />
-                            <Bar dataKey="value" radius={[0, 4, 4, 0]}>
-                                 {courseCompletionData.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={entry.fill} />
-                                 ))}
-                            </Bar>
+                            <Bar dataKey="users" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} />
                         </BarChart>
                         </ResponsiveContainer>
                     </ChartContainer>
-                </div>
-              </CardContent>
-            </Card>
+                    </div>
+                </CardContent>
+                </Card>
 
-            <Card>
-              <CardHeader>
-                <CardTitle>Monthly Revenue</CardTitle>
-                <CardDescription>Revenue from course subscriptions.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="h-[300px] w-full pl-2">
-                   <ChartContainer config={revenueChartConfig} className="h-full w-full">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={revenueData} margin={{ top: 20, right: 20, left: -10, bottom: 0 }}>
-                        <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                        <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value/1000}k`} />
-                        <Tooltip cursor={{ fill: 'hsl(var(--primary)/0.1)' }} content={<ChartTooltipContent indicator="dot" />} />
-                        <Bar dataKey="revenue" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </ChartContainer>
-                </div>
-              </CardContent>
-            </Card>
-            
-            <Card>
-              <CardHeader>
-                <CardTitle>Platform Usage</CardTitle>
-                <CardDescription>Distribution of users across platforms.</CardDescription>
-              </CardHeader>
-              <CardContent className='flex justify-center'>
-                 <div className="h-[300px] w-[300px]">
-                    <ResponsiveContainer width="100%" height="100%">
-                        <PieChart>
-                            <Pie data={platformUsageData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={120} label>
-                                {platformUsageData.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={entry.fill} />
-                                ))}
-                            </Pie>
-                             <Tooltip content={<ChartTooltipContent indicator="dot" hideLabel />} />
-                        </PieChart>
-                    </ResponsiveContainer>
-                 </div>
-              </CardContent>
-            </Card>
+                <Card>
+                <CardHeader>
+                    <CardTitle>Course Completion Rates</CardTitle>
+                    <CardDescription>Average completion rate across top courses.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="h-[300px] w-full pl-2">
+                        <ChartContainer config={courseCompletionChartConfig} className="h-full w-full">
+                            <ResponsiveContainer width="100%" height="100%">
+                            <BarChart layout="vertical" data={courseCompletionData} margin={{ top: 0, right: 30, left: -20, bottom: 0 }}>
+                                <XAxis type="number" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}%`} />
+                                <YAxis type="category" dataKey="course" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} width={100} />
+                                <Tooltip cursor={{ fill: 'hsl(var(--primary)/0.1)' }} content={<ChartTooltipContent indicator="dot" />} />
+                                <Bar dataKey="value" radius={[0, 4, 4, 0]}>
+                                    {courseCompletionData.map((entry, index) => (
+                                        <Cell key={`cell-${index}`} fill={entry.fill} />
+                                    ))}
+                                </Bar>
+                            </BarChart>
+                            </ResponsiveContainer>
+                        </ChartContainer>
+                    </div>
+                </CardContent>
+                </Card>
+
+                <Card>
+                <CardHeader>
+                    <CardTitle>Monthly Revenue</CardTitle>
+                    <CardDescription>Revenue from course subscriptions.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="h-[300px] w-full pl-2">
+                    <ChartContainer config={revenueChartConfig} className="h-full w-full">
+                        <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={revenueData} margin={{ top: 20, right: 20, left: -10, bottom: 0 }}>
+                            <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                            <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value/1000}k`} />
+                            <Tooltip cursor={{ fill: 'hsl(var(--primary)/0.1)' }} content={<ChartTooltipContent indicator="dot" />} />
+                            <Bar dataKey="revenue" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} />
+                        </BarChart>
+                        </ResponsiveContainer>
+                    </ChartContainer>
+                    </div>
+                </CardContent>
+                </Card>
+                
+                <Card>
+                <CardHeader>
+                    <CardTitle>Platform Usage</CardTitle>
+                    <CardDescription>Distribution of users across platforms.</CardDescription>
+                </CardHeader>
+                <CardContent className='flex justify-center'>
+                    <div className="h-[300px] w-[300px]">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <PieChart>
+                                <Pie data={platformUsageData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={120} label>
+                                    {platformUsageData.map((entry, index) => (
+                                        <Cell key={`cell-${index}`} fill={entry.fill} />
+                                    ))}
+                                </Pie>
+                                <Tooltip content={<ChartTooltipContent indicator="dot" hideLabel />} />
+                            </PieChart>
+                        </ResponsiveContainer>
+                    </div>
+                </CardContent>
+                </Card>
+            </div>
         </div>
       </main>
     </div>

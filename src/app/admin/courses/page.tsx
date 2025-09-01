@@ -67,8 +67,9 @@ const courses = [
 
 export default function AdminCoursesPage() {
   return (
-    <div className="flex h-full flex-col bg-muted/40">
-      <main className="flex-1 p-4 sm:px-6 md:p-8">
+    <div className="flex-1 bg-muted/40">
+      <main className="p-4 sm:px-6 md:p-8">
+        <div className="mx-auto w-full max-w-screen-xl">
          <div className="mb-8">
             <h1 className="text-3xl font-bold tracking-tight">Courses</h1>
             <p className="text-lg text-muted-foreground">Manage all available courses.</p>
@@ -150,6 +151,7 @@ export default function AdminCoursesPage() {
             </Table>
           </CardContent>
         </Card>
+        </div>
       </main>
     </div>
   );
