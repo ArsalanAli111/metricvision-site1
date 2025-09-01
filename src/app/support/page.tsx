@@ -175,7 +175,7 @@ export default function SupportPage() {
 
             {/* Contact Support Column */}
             <div className="lg:sticky lg:top-24">
-              <Card className="rounded-2xl shadow-sm">
+              <Card className="rounded-2xl shadow-sm transition-all hover:shadow-lg">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <MessageSquareText className="h-6 w-6" />

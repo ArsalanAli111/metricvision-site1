@@ -24,7 +24,7 @@ const platforms = [
 
 export function PlatformStats() {
   return (
-    <Card className="rounded-2xl shadow-sm transition-all hover:shadow-md">
+    <Card className="rounded-2xl shadow-sm transition-all hover:shadow-lg">
       <CardHeader>
         <CardTitle className="text-lg font-bold">By platform</CardTitle>
       </CardHeader>

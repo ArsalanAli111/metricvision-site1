@@ -23,7 +23,7 @@ const scheduleItems = [
 
 export function UpcomingSchedule() {
   return (
-    <Card className="rounded-2xl shadow-sm transition-all hover:shadow-md">
+    <Card className="rounded-2xl shadow-sm transition-all hover:shadow-lg">
       <CardHeader>
         <CardTitle className="text-lg font-bold">Upcoming Schedule</CardTitle>
       </CardHeader>

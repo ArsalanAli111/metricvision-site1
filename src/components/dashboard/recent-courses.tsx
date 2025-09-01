@@ -34,7 +34,7 @@ const courses = [
 
 export function RecentCourses() {
   return (
-    <Card className="rounded-2xl shadow-sm transition-all hover:shadow-md">
+    <Card className="rounded-2xl shadow-sm transition-all hover:shadow-lg">
       <CardHeader>
         <CardTitle className="text-lg font-bold">Recent Courses</CardTitle>
         <CardDescription>Continue where you left off.</CardDescription>

@@ -162,7 +162,7 @@ export default function CoursesPage() {
               <div className="grid gap-8 md:grid-cols-[280px_1fr]">
                 {/* Filters Sidebar */}
                 <div className="grid auto-rows-max items-start gap-6">
-                  <Card className="rounded-2xl shadow-sm">
+                  <Card className="rounded-2xl shadow-sm transition-all hover:shadow-lg">
                     <CardHeader>
                       <CardTitle>Filters</CardTitle>
                       <CardDescription>Refine your course search</CardDescription>
@@ -271,7 +271,7 @@ export default function CoursesPage() {
                     </CardHeader>
                     <CardContent className="grid gap-4 md:grid-cols-2">
                         {certificates.map(cert => (
-                            <Card key={cert.title} className="flex items-center gap-4 p-4">
+                            <Card key={cert.title} className="flex items-center gap-4 p-4 transition-all hover:shadow-md">
                                 <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
                                     <Award className="h-7 w-7 text-primary" />
                                 </div>

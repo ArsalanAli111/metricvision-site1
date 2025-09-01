@@ -35,7 +35,7 @@ const chartConfig = {
 
 export function ActivityChart() {
   return (
-    <Card className="rounded-2xl shadow-sm transition-all hover:shadow-md">
+    <Card className="rounded-2xl shadow-sm transition-all hover:shadow-lg">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <div>
           <CardTitle className="text-lg font-bold">Activity</CardTitle>
