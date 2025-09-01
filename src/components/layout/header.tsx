@@ -1,11 +1,8 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   Menu,
-  Search,
-  Bell,
   BookOpen,
   LayoutDashboard,
   Calendar,
@@ -13,6 +10,9 @@ import {
   LifeBuoy,
 } from 'lucide-react';
 import { Logo } from '@/components/icons';
+import { SearchDialog } from './search-dialog';
+import { NotificationsDropdown } from './notifications-dropdown';
+import { UserDropdown } from './user-dropdown';
 
 const menuItems = [
   { name: 'Dashboard', href: '/', icon: LayoutDashboard },
@@ -44,21 +44,9 @@ export function Header() {
           ))}
         </nav>
         <div className="flex w-full items-center justify-end gap-2 md:ml-auto md:gap-2 lg:gap-4">
-          <Button variant="ghost" size="icon" className="rounded-full">
-            <Search className="h-5 w-5" />
-            <span className="sr-only">Search</span>
-          </Button>
-          <Button variant="ghost" size="icon" className="rounded-full">
-            <Bell className="h-5 w-5" />
-            <span className="sr-only">Toggle notifications</span>
-          </Button>
-          <Avatar className="h-9 w-9">
-            <AvatarImage
-              src="https://i.pravatar.cc/150?u=a042581f4e29026704d"
-              alt="@shadcn"
-            />
-            <AvatarFallback>OM</AvatarFallback>
-          </Avatar>
+          <SearchDialog />
+          <NotificationsDropdown />
+          <UserDropdown />
         </div>
         <Sheet>
           <SheetTrigger asChild>
