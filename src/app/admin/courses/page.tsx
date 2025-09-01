@@ -1,4 +1,7 @@
 
+'use client';
+
+import * as React from 'react';
 import {
   Card,
   CardContent,
@@ -17,139 +20,224 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { MoreHorizontal, PlusCircle, Upload, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
+import { useToast } from '@/hooks/use-toast';
+import * as XLSX from 'xlsx';
+import { format } from 'date-fns';
+import { CourseFormDialog, CourseFormValues } from '@/components/admin/courses/course-form-dialog';
+import { DeleteCourseDialog } from '@/components/admin/courses/delete-course-dialog';
 
-const instructors = [
-    { id: 'inst_1', name: 'Maria Garcia' },
-    { id: 'inst_2', name: 'Jean Dupont' },
-    { id: 'inst_3', name: 'Klaus Mueller' },
-    { id: 'inst_4', name: 'Giulia Rossi' },
-    { id: 'inst_5', name: 'Yuki Tanaka' },
-];
-
-const courses = Array.from({ length: 20 }, (_, i) => {
-    const instructor = instructors[i % instructors.length];
-    return {
+const generateDummyCourses = () => {
+    return Array.from({ length: 20 }, (_, i) => ({
         id: `course_${i + 1}`,
         title: `Language Course ${i + 1}`,
-        instructor: instructor.name,
-        instructorId: instructor.id,
-        enrollments: Math.floor(Math.random() * 200) + 50,
-        status: Math.random() > 0.3 ? 'Published' : 'Draft',
-        created: `2023-10-${String(i + 1).padStart(2, '0')}`,
-        image: `https://picsum.photos/seed/course${i+1}/600/400`,
-        imageHint: 'language education',
-    };
-});
+        description: `This is a comprehensive course for level ${i % 3 === 0 ? 'Beginner' : i % 3 === 1 ? 'Intermediate' : 'Advanced'}.`,
+        price: (Math.floor(Math.random() * 4000) + 1000).toString(),
+        duration: `${Math.floor(Math.random() * 10) + 2} Weeks`,
+        status: Math.random() > 0.3 ? 'Active' : 'Inactive',
+        createdAt: `2023-10-${String(i + 1).padStart(2, '0')}`,
+    }));
+};
 
+type Course = ReturnType<typeof generateDummyCourses>[0];
 
 export default function AdminCoursesPage() {
+  const [courses, setCourses] = React.useState<Course[]>([]);
+  const [selectedCourse, setSelectedCourse] = React.useState<Course | null>(null);
+  const [isFormOpen, setIsFormOpen] = React.useState(false);
+  const [isDeleteAlertOpen, setIsDeleteAlertOpen] = React.useState(false);
+  const { toast } = useToast();
+
+  React.useEffect(() => {
+    setCourses(generateDummyCourses());
+  }, []);
+
+  const handleAddCourse = () => {
+    setSelectedCourse(null);
+    setIsFormOpen(true);
+  };
+
+  const handleEditCourse = (course: Course) => {
+    setSelectedCourse(course);
+    setIsFormOpen(true);
+  };
+  
+  const handleDeleteCourse = (course: Course) => {
+    setSelectedCourse(course);
+    setIsDeleteAlertOpen(true);
+  };
+
+  const onCourseFormSave = (data: CourseFormValues) => {
+    if (selectedCourse) {
+        // Update course
+        setCourses(courses.map(c => c.id === selectedCourse.id ? { ...c, ...data } : c));
+        toast({ title: "Course updated successfully!"});
+    } else {
+        // Add new course
+        const newCourse: Course = {
+            id: `course_new_${Date.now()}`,
+            ...data,
+            createdAt: new Date().toLocaleDateString(),
+        };
+        setCourses([newCourse, ...courses]);
+        toast({ title: "Course created successfully!"});
+    }
+    setIsFormOpen(false);
+    setSelectedCourse(null);
+  }
+
+  const onCourseDelete = () => {
+    if (selectedCourse) {
+        setCourses(courses.filter(u => u.id !== selectedCourse.id));
+        toast({ title: "Course deleted successfully!", variant: 'destructive'});
+    }
+    setIsDeleteAlertOpen(false);
+    setSelectedCourse(null);
+  }
+
+  const handleExport = () => {
+    if (courses.length === 0) {
+      toast({
+        title: "No courses to export",
+        description: "There are no courses available to export.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    const dataToExport = courses.map(course => ({
+      ID: course.id,
+      Title: course.title,
+      Description: course.description,
+      Price: course.price,
+      Duration: course.duration,
+      Status: course.status,
+      'Created Date': course.createdAt,
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(dataToExport);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Courses');
+
+    const fileName = `courses_export_${format(new Date(), 'yyyy-MM-dd')}.xlsx`;
+    XLSX.writeFile(workbook, fileName);
+
+    toast({
+      title: "Export successful",
+      description: "The course data is being downloaded."
+    });
+  }
+
   return (
-    <div className="flex-1 bg-muted/40">
-      <main className="flex-1 p-4 sm:px-6 md:p-8">
-        <div className="mx-auto w-full max-w-screen-xl">
-         <div className="mb-8">
-            <h1 className="text-3xl font-bold tracking-tight">Courses</h1>
-            <p className="text-lg text-muted-foreground">Manage all available courses.</p>
-          </div>
-        <Card>
-          <CardHeader>
-            <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
-              <div className="relative">
-                 <Input placeholder="Search courses..." className="w-full sm:w-64 pl-10" />
-                 <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
-              </div>
-              <div className='flex gap-2 flex-wrap'>
-                <Button variant="outline">
-                  <Upload className="mr-2 h-5 w-5" />
-                  Export
-                </Button>
-                <Button>
-                  <PlusCircle className="mr-2 h-5 w-5" />
-                  Add Course
-                </Button>
-              </div>
+    <>
+      <CourseFormDialog 
+        isOpen={isFormOpen} 
+        onOpenChange={setIsFormOpen}
+        onSave={onCourseFormSave}
+        course={selectedCourse}
+      />
+      <DeleteCourseDialog
+        isOpen={isDeleteAlertOpen}
+        onOpenChange={setIsDeleteAlertOpen}
+        onDelete={onCourseDelete}
+        course={selectedCourse}
+      />
+      <div className="flex-1 bg-muted/40">
+        <main className="flex-1 p-4 sm:px-6 md:p-8">
+          <div className="mx-auto w-full max-w-screen-xl">
+            <div className="mb-8">
+              <h1 className="text-3xl font-bold tracking-tight">Courses</h1>
+              <p className="text-lg text-muted-foreground">Manage all available courses.</p>
             </div>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-[40px]">
-                     <Checkbox />
-                  </TableHead>
-                  <TableHead>Course</TableHead>
-                  <TableHead>Instructor</TableHead>
-                  <TableHead>Enrollments</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Created</TableHead>
-                  <TableHead>
-                    <span className="sr-only">Actions</span>
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {courses.map((course) => (
-                  <TableRow key={course.id}>
-                    <TableCell>
-                      <Checkbox />
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-3">
-                        <Image
-                          src={course.image}
-                          alt={course.title}
-                          width={64}
-                          height={42}
-                          className="rounded-md object-cover"
-                          data-ai-hint={course.imageHint}
-                        />
-                        <p className="font-medium">{course.title}</p>
-                      </div>
-                    </TableCell>
-                    <TableCell>{course.instructor}</TableCell>
-                    <TableCell>{course.enrollments}</TableCell>
-                    <TableCell>
-                      <Badge
-                        variant={course.status === 'Published' ? 'default' : 'secondary'}
-                      >
-                        {course.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>{course.created}</TableCell>
-                    <TableCell>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button aria-haspopup="true" size="icon" variant="ghost">
-                            <MoreHorizontal className="h-4 w-4" />
-                            <span className="sr-only">Toggle menu</span>
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                          <DropdownMenuItem>Edit</DropdownMenuItem>
-                          <DropdownMenuItem>View Enrollments</DropdownMenuItem>
-                          <DropdownMenuItem className="text-destructive">
-                            Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-        </div>
-      </main>
-    </div>
+            <Card>
+              <CardHeader>
+                <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
+                  <div className="relative">
+                    <Input placeholder="Search courses..." className="w-full sm:w-64 pl-10" />
+                    <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+                  </div>
+                  <div className='flex gap-2 flex-wrap'>
+                    <Button variant="outline" onClick={handleExport}>
+                      <Upload className="mr-2 h-5 w-5" />
+                      Export
+                    </Button>
+                    <Button onClick={handleAddCourse}>
+                      <PlusCircle className="mr-2 h-5 w-5" />
+                      Add Course
+                    </Button>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="w-[40px]">
+                        <Checkbox />
+                      </TableHead>
+                      <TableHead>Title</TableHead>
+                      <TableHead>Price</TableHead>
+                      <TableHead>Duration</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead>Created</TableHead>
+                      <TableHead>
+                        <span className="sr-only">Actions</span>
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {courses.map((course) => (
+                      <TableRow key={course.id}>
+                        <TableCell>
+                          <Checkbox />
+                        </TableCell>
+                        <TableCell>
+                          <p className="font-medium">{course.title}</p>
+                        </TableCell>
+                        <TableCell>${course.price}</TableCell>
+                        <TableCell>{course.duration}</TableCell>
+                        <TableCell>
+                          <Badge
+                            variant={course.status === 'Active' ? 'default' : 'secondary'}
+                          >
+                            {course.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell>{course.createdAt}</TableCell>
+                        <TableCell>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button aria-haspopup="true" size="icon" variant="ghost">
+                                <MoreHorizontal className="h-4 w-4" />
+                                <span className="sr-only">Toggle menu</span>
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                              <DropdownMenuItem onSelect={() => handleEditCourse(course)}>Edit</DropdownMenuItem>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem className="text-destructive" onSelect={() => handleDeleteCourse(course)}>
+                                Delete
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+          </div>
+        </main>
+      </div>
+    </>
   );
 }
