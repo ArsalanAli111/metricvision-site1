@@ -12,7 +12,7 @@ export function ScheduleCalendar() {
       mode="single"
       selected={date}
       onSelect={setDate}
-      className="rounded-md"
+      className="rounded-md w-full"
     />
   );
 }
