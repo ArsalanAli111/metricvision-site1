@@ -26,7 +26,7 @@ import {
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle, Search, Upload } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, Search, Upload, CheckCircle, XCircle } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { UserFormDialog, UserFormValues } from '@/components/admin/users/user-form-dialog';
@@ -48,7 +48,6 @@ const generateDummyUsers = () => {
         status: 'Active',
         lastLogin: '2024-10-26 09:00 AM',
         avatar: 'https://i.pravatar.cc/150?u=admin',
-        // NOTE: Using plain-text password for development/testing ease.
         password: 'adminpassword123',
     });
 
@@ -59,7 +58,7 @@ const generateDummyUsers = () => {
             name: `Instructor ${i}`,
             email: `instructor${i}@example.com`,
             role: 'Instructor',
-            status: 'Active',
+            status: i <= 3 ? 'Active' : 'Inactive', // Make some pending
             lastLogin: `2024-10-25 10:${i}0 AM`,
             avatar: `https://i.pravatar.cc/150?u=instructor${i}`,
             password: `instrpassword${i}`,
@@ -79,10 +78,6 @@ const generateDummyUsers = () => {
             password: `learnerpassword${i}`,
         });
     }
-    // Set some users to inactive for variety
-    users[2].status = 'Inactive';
-    users[5].status = 'Inactive';
-    users[10].status = 'Inactive';
 
     return users;
 };
@@ -119,6 +114,17 @@ export default function AdminUsersPage() {
   const handleDeleteUser = (user: User) => {
     setSelectedUser(user);
     setIsDeleteAlertOpen(true);
+  };
+  
+  const handleApproveInstructor = (user: User) => {
+    setUsers(users.map(u => u.id === user.id ? { ...u, status: 'Active' } : u));
+    toast({ title: "Instructor Approved", description: `${user.name} is now an active instructor.` });
+  };
+  
+  const handleRejectInstructor = (user: User) => {
+    // In a real app, this might set a "Rejected" status or simply delete the user.
+    // For now, we'll just show a toast.
+    toast({ title: "Instructor Rejected", description: `${user.name}'s request has been rejected.` });
   };
 
   const onUserFormSave = (data: UserFormValues) => {
@@ -228,7 +234,7 @@ export default function AdminUsersPage() {
         <div className="mx-auto w-full max-w-screen-xl">
             <div className="mb-8">
                 <h1 className="text-3xl font-bold tracking-tight">Users</h1>
-                <p className="text-lg text-muted-foreground">Manage all user accounts.</p>
+                <p className="text-lg text-muted-foreground">Manage all user accounts and instructor approvals.</p>
             </div>
             <Card>
                 <CardHeader>
@@ -284,7 +290,7 @@ export default function AdminUsersPage() {
                                 <TableCell>{user.role}</TableCell>
                                 <TableCell>
                                     <Badge variant={user.status === 'Active' ? 'default' : 'secondary'}>
-                                        {user.status}
+                                        {user.status === 'Inactive' && user.role === 'Instructor' ? 'Pending' : user.status}
                                     </Badge>
                                 </TableCell>
                                 <TableCell>{user.lastLogin}</TableCell>
@@ -298,10 +304,23 @@ export default function AdminUsersPage() {
                                         </DropdownMenuTrigger>
                                         <DropdownMenuContent align="end">
                                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                            <DropdownMenuItem onSelect={() => handleEditUser(user)}>Edit</DropdownMenuItem>
-                                            <DropdownMenuItem>View Logs</DropdownMenuItem>
-                                            <DropdownMenuSeparator />
-                                            <DropdownMenuItem className="text-destructive" onSelect={() => handleDeleteUser(user)}>Delete</DropdownMenuItem>
+                                            {user.role === 'Instructor' && user.status === 'Inactive' ? (
+                                                <>
+                                                    <DropdownMenuItem onSelect={() => handleApproveInstructor(user)} className="text-green-600 focus:text-green-600">
+                                                        <CheckCircle className="mr-2 h-4 w-4"/> Approve
+                                                    </DropdownMenuItem>
+                                                    <DropdownMenuItem onSelect={() => handleRejectInstructor(user)} className="text-destructive focus:text-destructive">
+                                                        <XCircle className="mr-2 h-4 w-4" /> Reject
+                                                    </DropdownMenuItem>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <DropdownMenuItem onSelect={() => handleEditUser(user)}>Edit</DropdownMenuItem>
+                                                    <DropdownMenuItem>View Logs</DropdownMenuItem>
+                                                    <DropdownMenuSeparator />
+                                                    <DropdownMenuItem className="text-destructive" onSelect={() => handleDeleteUser(user)}>Delete</DropdownMenuItem>
+                                                </>
+                                            )}
                                         </DropdownMenuContent>
                                     </DropdownMenu>
                                 </TableCell>

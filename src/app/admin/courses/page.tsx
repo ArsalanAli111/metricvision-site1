@@ -35,6 +35,7 @@ import { CourseFormDialog, CourseFormValues } from '@/components/admin/courses/c
 import { DeleteCourseDialog } from '@/components/admin/courses/delete-course-dialog';
 import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const generateDummyCourses = () => {
     return Array.from({ length: 20 }, (_, i) => ({
@@ -45,7 +46,9 @@ const generateDummyCourses = () => {
         duration: `${Math.floor(Math.random() * 10) + 2} Weeks`,
         status: Math.random() > 0.3 ? 'Active' : 'Inactive',
         createdAt: `2023-10-${String(i + 1).padStart(2, '0')}`,
-        image: `https://picsum.photos/seed/course${i+1}/150/100`
+        image: `https://picsum.photos/seed/course${i+1}/150/100`,
+        students: Math.floor(Math.random() * 150) + 20,
+        instructor: `Instructor ${i % 5 + 1}`
     }));
 };
 
@@ -95,6 +98,8 @@ export default function AdminCoursesPage() {
             ...data,
             createdAt: new Date().toLocaleDateString(),
             image: data.image || `https://picsum.photos/seed/new${Date.now()}/150/100`,
+            students: 0,
+            instructor: "Admin"
         };
         setCourses([newCourse, ...courses]);
         toast({ title: "Course created successfully!"});
@@ -131,6 +136,8 @@ export default function AdminCoursesPage() {
       Duration: course.duration,
       Status: course.status,
       'Created Date': course.createdAt,
+      'Enrolled Students': course.students,
+      'Instructor': course.instructor
     }));
 
     const worksheet = XLSX.utils.json_to_sheet(dataToExport);
@@ -154,6 +161,7 @@ export default function AdminCoursesPage() {
                 <TableCell><Skeleton className="h-5 w-48" /></TableCell>
                 <TableCell><Skeleton className="h-5 w-16" /></TableCell>
                 <TableCell><Skeleton className="h-5 w-20" /></TableCell>
+                <TableCell><Skeleton className="h-5 w-16" /></TableCell>
                 <TableCell><Skeleton className="h-6 w-16 rounded-full" /></TableCell>
                 <TableCell><Skeleton className="h-5 w-24" /></TableCell>
                 <TableCell><Skeleton className="h-8 w-8" /></TableCell>
@@ -186,9 +194,32 @@ export default function AdminCoursesPage() {
             <Card>
               <CardHeader>
                 <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
-                  <div className="relative">
-                    <Input placeholder="Search courses..." className="w-full sm:w-64 pl-10" />
-                    <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+                  <div className="flex gap-4">
+                    <div className="relative">
+                      <Input placeholder="Search courses..." className="w-full sm:w-64 pl-10" />
+                      <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+                    </div>
+                     <Select>
+                      <SelectTrigger className="w-[180px]">
+                        <SelectValue placeholder="Filter by status" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All Statuses</SelectItem>
+                        <SelectItem value="active">Active</SelectItem>
+                        <SelectItem value="inactive">Inactive</SelectItem>
+                      </SelectContent>
+                    </Select>
+                     <Select>
+                      <SelectTrigger className="w-[180px]">
+                        <SelectValue placeholder="Filter by instructor" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All Instructors</SelectItem>
+                        <SelectItem value="instructor1">Instructor 1</SelectItem>
+                        <SelectItem value="instructor2">Instructor 2</SelectItem>
+                        <SelectItem value="instructor3">Instructor 3</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                   <div className='flex gap-2 flex-wrap'>
                     <Button variant="outline" onClick={handleExport}>
@@ -212,7 +243,8 @@ export default function AdminCoursesPage() {
                       <TableHead>Image</TableHead>
                       <TableHead>Title</TableHead>
                       <TableHead>Price</TableHead>
-                      <TableHead>Duration</TableHead>
+                      <TableHead>Students</TableHead>
+                      <TableHead>Instructor</TableHead>
                       <TableHead>Status</TableHead>
                       <TableHead>Created</TableHead>
                       <TableHead>
@@ -233,7 +265,8 @@ export default function AdminCoursesPage() {
                           <p className="font-medium">{course.title}</p>
                         </TableCell>
                         <TableCell>${course.price}</TableCell>
-                        <TableCell>{course.duration}</TableCell>
+                        <TableCell>{course.students}</TableCell>
+                        <TableCell>{course.instructor}</TableCell>
                         <TableCell>
                           <Badge
                             variant={course.status === 'Active' ? 'default' : 'secondary'}

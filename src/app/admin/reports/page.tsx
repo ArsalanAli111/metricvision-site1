@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/chart';
 import { BarChart, Bar, ResponsiveContainer, XAxis, YAxis, PieChart, Pie, Cell } from 'recharts';
 import { Button } from '@/components/ui/button';
-import { Calendar as CalendarIcon } from "lucide-react"
+import { Calendar as CalendarIcon, DollarSign, Users } from "lucide-react"
 import { DateRange } from "react-day-picker"
 import { addDays, format, subDays } from "date-fns"
 import { cn } from "@/lib/utils"
@@ -41,12 +41,26 @@ const initialPlatformUsageData = [
     { name: 'Web', value: 65, fill: 'hsl(var(--chart-1))' }, { name: 'Mobile', value: 25, fill: 'hsl(var(--chart-2))' },
     { name: 'VR', value: 10, fill: 'hsl(var(--chart-3))' },
 ];
+const initialCourseRevenueData = [
+    { course: 'Spanish B2', revenue: 12500, fill: 'hsl(var(--chart-1))' }, { course: 'French A1', revenue: 8800, fill: 'hsl(var(--chart-2))' },
+    { course: 'German B1', revenue: 9500, fill: 'hsl(var(--chart-3))' }, { course: 'Italian A2', revenue: 11200, fill: 'hsl(var(--chart-4))' },
+    { course: 'Japanese N5', revenue: 7600, fill: 'hsl(var(--chart-5))' },
+];
+const initialCourseEnrollmentData = [
+    { course: 'Spanish B2', enrollments: 250, fill: 'hsl(var(--chart-1))' }, { course: 'French A1', enrollments: 180, fill: 'hsl(var(--chart-2))' },
+    { course: 'German B1', enrollments: 210, fill: 'hsl(var(--chart-3))' }, { course: 'Italian A2', enrollments: 230, fill: 'hsl(var(--chart-4))' },
+    { course: 'Japanese N5', enrollments: 150, fill: 'hsl(var(--chart-5))' },
+];
+
 
 // --- Chart Configurations ---
 const userGrowthChartConfig = { users: { label: 'New Users', color: 'hsl(var(--chart-1))' } } satisfies ChartConfig;
 const courseCompletionChartConfig = { value: { label: 'Completion Rate' }, ...Object.fromEntries(initialCourseCompletionData.map(d => [d.course, { label: d.course, color: d.fill }])) } satisfies ChartConfig;
 const revenueChartConfig = { revenue: { label: 'Revenue ($)', color: 'hsl(var(--chart-2))' } } satisfies ChartConfig;
 const platformUsageChartConfig = { value: { label: 'Platform Usage' }, ...Object.fromEntries(initialPlatformUsageData.map(d => [d.name, { label: d.name, color: d.fill }])) } satisfies ChartConfig;
+const courseRevenueChartConfig = { revenue: { label: 'Revenue', color: 'hsl(var(--chart-3))' } } satisfies ChartConfig;
+const courseEnrollmentChartConfig = { enrollments: { label: 'Enrollments', color: 'hsl(var(--chart-4))' } } satisfies ChartConfig;
+
 
 // --- Data Generation for Filters ---
 const generateRandomizedData = () => ({
@@ -54,6 +68,8 @@ const generateRandomizedData = () => ({
   revenue: initialRevenueData.map(d => ({ ...d, revenue: d.revenue + Math.floor(Math.random() * 1000) - 500 })),
   courseCompletion: initialCourseCompletionData.map(d => ({ ...d, value: Math.min(100, d.value + Math.floor(Math.random() * 20) - 10) })),
   platformUsage: initialPlatformUsageData.map(d => ({ ...d, value: d.value + Math.floor(Math.random() * 10) - 5 })),
+  courseRevenue: initialCourseRevenueData.map(d => ({ ...d, revenue: d.revenue + Math.floor(Math.random() * 2000) - 1000 })),
+  courseEnrollment: initialCourseEnrollmentData.map(d => ({ ...d, enrollments: d.enrollments + Math.floor(Math.random() * 50) - 25 })),
 });
 
 
@@ -67,6 +83,8 @@ export default function AdminReportsPage() {
   const [revenueData, setRevenueData] = React.useState<typeof initialRevenueData>([]);
   const [courseCompletionData, setCourseCompletionData] = React.useState<typeof initialCourseCompletionData>([]);
   const [platformUsageData, setPlatformUsageData] = React.useState<typeof initialPlatformUsageData>([]);
+  const [courseRevenueData, setCourseRevenueData] = React.useState<typeof initialCourseRevenueData>([]);
+  const [courseEnrollmentData, setCourseEnrollmentData] = React.useState<typeof initialCourseEnrollmentData>([]);
 
   React.useEffect(() => {
     // Set initial date range on the client to avoid hydration mismatch
@@ -78,6 +96,8 @@ export default function AdminReportsPage() {
       setRevenueData(initialRevenueData);
       setCourseCompletionData(initialCourseCompletionData);
       setPlatformUsageData(initialPlatformUsageData);
+      setCourseRevenueData(initialCourseRevenueData);
+      setCourseEnrollmentData(initialCourseEnrollmentData);
       setIsLoading(false);
     }, 1500);
 
@@ -94,6 +114,8 @@ export default function AdminReportsPage() {
       setRevenueData(newData.revenue);
       setCourseCompletionData(newData.courseCompletion);
       setPlatformUsageData(newData.platformUsage);
+      setCourseRevenueData(newData.courseRevenue);
+      setCourseEnrollmentData(newData.courseEnrollment);
       setIsLoading(false);
     }, 1000);
   };
@@ -178,6 +200,8 @@ export default function AdminReportsPage() {
             <div className="grid gap-6 grid-cols-1 lg:grid-cols-2">
                 {isLoading ? (
                   <>
+                    {renderChartSkeleton()}
+                    {renderChartSkeleton()}
                     {renderChartSkeleton()}
                     {renderChartSkeleton()}
                     {renderChartSkeleton()}
@@ -271,6 +295,56 @@ export default function AdminReportsPage() {
                                   </PieChart>
                               </ResponsiveContainer>
                             </ChartContainer>
+                          </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card>
+                      <CardHeader>
+                          <CardTitle className="flex items-center gap-2"><DollarSign className="h-5 w-5" />Revenue by Course</CardTitle>
+                          <CardDescription>Total revenue generated by each course.</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                          <div className="h-[300px] w-full pl-2">
+                              <ChartContainer config={courseRevenueChartConfig} className="h-full w-full">
+                                  <ResponsiveContainer width="100%" height="100%">
+                                  <BarChart layout="vertical" data={courseRevenueData} margin={{ top: 0, right: 30, left: -20, bottom: 0 }}>
+                                      <XAxis type="number" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value/1000}k`} />
+                                      <YAxis type="category" dataKey="course" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} width={100} />
+                                      <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+                                      <Bar dataKey="revenue" radius={[0, 4, 4, 0]}>
+                                          {courseRevenueData.map((entry, index) => (
+                                              <Cell key={`cell-${index}`} fill={entry.fill} />
+                                          ))}
+                                      </Bar>
+                                  </BarChart>
+                                  </ResponsiveContainer>
+                              </ChartContainer>
+                          </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card>
+                      <CardHeader>
+                          <CardTitle className="flex items-center gap-2"><Users className="h-5 w-5" />Enrollments by Course</CardTitle>
+                          <CardDescription>Total number of students enrolled in each course.</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                          <div className="h-[300px] w-full pl-2">
+                              <ChartContainer config={courseEnrollmentChartConfig} className="h-full w-full">
+                                  <ResponsiveContainer width="100%" height="100%">
+                                  <BarChart data={courseEnrollmentData} margin={{ top: 20, right: 20, left: -10, bottom: 0 }}>
+                                      <XAxis dataKey="course" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                                      <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                                      <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+                                      <Bar dataKey="enrollments" radius={[4, 4, 0, 0]}>
+                                        {courseEnrollmentData.map((entry, index) => (
+                                            <Cell key={`cell-${index}`} fill={entry.fill} />
+                                        ))}
+                                      </Bar>
+                                  </BarChart>
+                                  </ResponsiveContainer>
+                              </ChartContainer>
                           </div>
                       </CardContent>
                     </Card>

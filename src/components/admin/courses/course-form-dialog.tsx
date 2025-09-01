@@ -43,6 +43,7 @@ interface CourseFormDialogProps {
         duration: string;
         status: string;
         image: string;
+        instructor: string;
     } | null;
 }
 
@@ -134,23 +135,40 @@ export function CourseFormDialog({ isOpen, onOpenChange, onSave, course }: Cours
                                 <Input id="duration" {...register('duration')} placeholder="e.g., 8 Weeks" />
                             </div>
                         </div>
-                        <div className="space-y-2">
-                            <Label htmlFor="status">Status</Label>
-                            <Controller
-                                name="status"
-                                control={control}
-                                render={({ field }) => (
-                                    <Select onValueChange={field.onChange} value={field.value} defaultValue={field.value}>
-                                        <SelectTrigger>
-                                            <SelectValue placeholder="Select a status" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="Active">Active</SelectItem>
-                                            <SelectItem value="Inactive">Inactive</SelectItem>
-                                        </SelectContent>
-                                    </Select>
-                                )}
-                            />
+                        <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                                <Label htmlFor="status">Status</Label>
+                                <Controller
+                                    name="status"
+                                    control={control}
+                                    render={({ field }) => (
+                                        <Select onValueChange={field.onChange} value={field.value} defaultValue={field.value}>
+                                            <SelectTrigger>
+                                                <SelectValue placeholder="Select a status" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="Active">Active</SelectItem>
+                                                <SelectItem value="Inactive">Inactive</SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                    )}
+                                />
+                            </div>
+                             <div className="space-y-2">
+                                <Label htmlFor="instructor">Instructor</Label>
+                                 <Select defaultValue={course?.instructor || 'Instructor 1'}>
+                                  <SelectTrigger>
+                                    <SelectValue placeholder="Select instructor" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="Instructor 1">Instructor 1</SelectItem>
+                                    <SelectItem value="Instructor 2">Instructor 2</SelectItem>
+                                    <SelectItem value="Instructor 3">Instructor 3</SelectItem>
+                                    <SelectItem value="Instructor 4">Instructor 4</SelectItem>
+                                    <SelectItem value="Instructor 5">Instructor 5</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                            </div>
                         </div>
                     </div>
                     <DialogFooter>
@@ -162,3 +180,4 @@ export function CourseFormDialog({ isOpen, onOpenChange, onSave, course }: Cours
         </Dialog>
     );
 }
+
