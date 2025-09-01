@@ -14,7 +14,6 @@ import {
   LogIn,
   HelpCircle,
 } from 'lucide-react';
-import { AdminHeader } from '@/components/admin/layout/header';
 import { UserActivityChart } from '@/components/admin/dashboard/user-activity-chart';
 
 const stats = [
@@ -87,8 +86,11 @@ const recentActivities = [
 export default function AdminDashboardPage() {
   return (
     <div className="flex h-full flex-col bg-muted/40">
-      <AdminHeader title="Dashboard" />
       <main className="flex-1 p-4 sm:px-6 md:p-8">
+        <div className="mb-8">
+            <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
+            <p className="text-lg text-muted-foreground">Welcome back, Admin!</p>
+        </div>
         <div className="grid gap-6">
           {/* Quick Stats */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">

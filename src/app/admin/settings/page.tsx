@@ -1,4 +1,3 @@
-import { AdminHeader } from '@/components/admin/layout/header';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -23,8 +22,11 @@ import { Textarea } from '@/components/ui/textarea';
 export default function AdminSettingsPage() {
   return (
     <div className="flex h-full flex-col bg-muted/40">
-      <AdminHeader title="Settings" />
       <main className="flex-1 p-4 sm:px-6 md:p-8">
+        <div className="mb-8">
+            <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
+            <p className="text-lg text-muted-foreground">Configure application settings.</p>
+        </div>
         <div className="grid gap-6">
           <Card>
             <CardHeader>

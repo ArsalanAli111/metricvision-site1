@@ -1,12 +1,14 @@
-import { AdminHeader } from '@/components/admin/layout/header';
 import { ChatWindow } from '@/components/message/chat-window';
 
 export default function AdminMessagesPage() {
   return (
     <div className="flex h-screen flex-col bg-muted/40">
-      <AdminHeader title="Messages & Support" />
       <main className="flex-1 overflow-hidden p-4 sm:px-6 md:p-8">
-        <div className="h-full max-h-[calc(100vh-10rem)]">
+        <div className="mb-8">
+            <h1 className="text-3xl font-bold tracking-tight">Messages & Support</h1>
+            <p className="text-lg text-muted-foreground">Respond to user queries and messages.</p>
+        </div>
+        <div className="h-full max-h-[calc(100vh-14rem)]">
           <ChatWindow />
         </div>
       </main>

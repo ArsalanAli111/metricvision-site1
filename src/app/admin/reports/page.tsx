@@ -1,4 +1,3 @@
-import { AdminHeader } from '@/components/admin/layout/header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   ChartContainer,
@@ -61,8 +60,11 @@ const platformUsageData = [
 export default function AdminReportsPage() {
   return (
     <div className="flex h-full flex-col bg-muted/40">
-      <AdminHeader title="Reports & Analytics" />
       <main className="flex-1 p-4 sm:px-6 md:p-8">
+        <div className="mb-8">
+            <h1 className="text-3xl font-bold tracking-tight">Reports & Analytics</h1>
+            <p className="text-lg text-muted-foreground">Analyze trends and key metrics.</p>
+        </div>
         <div className="grid gap-6 grid-cols-1 lg:grid-cols-2">
             <Card>
               <CardHeader>

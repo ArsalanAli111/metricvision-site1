@@ -1,5 +1,5 @@
-import { AdminSidebar } from '@/components/admin/layout/sidebar';
-import { SidebarProvider } from '@/components/ui/sidebar';
+import { Header } from '@/components/layout/header';
+import { AdminHeader } from '@/components/admin/layout/header';
 
 export default function AdminLayout({
   children,
@@ -7,13 +7,9 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <SidebarProvider>
-      <div className="flex min-h-screen">
-        <div className="hidden md:block">
-            <AdminSidebar />
-        </div>
-        <main className="flex-1">{children}</main>
-      </div>
-    </SidebarProvider>
+    <div className="flex min-h-screen flex-col">
+      <AdminHeader />
+      <main className="flex-1">{children}</main>
+    </div>
   );
 }

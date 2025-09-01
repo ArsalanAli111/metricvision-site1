@@ -5,7 +5,6 @@ import {
   CardTitle,
   CardDescription,
 } from '@/components/ui/card';
-import { AdminHeader } from '@/components/admin/layout/header';
 import {
   Table,
   TableBody,
@@ -26,7 +25,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { Progress } from '@/components/ui/progress';
 
 const courses = [
   {
@@ -70,22 +68,22 @@ const courses = [
 export default function AdminCoursesPage() {
   return (
     <div className="flex h-full flex-col bg-muted/40">
-      <AdminHeader title="Course Management" />
       <main className="flex-1 p-4 sm:px-6 md:p-8">
+         <div className="mb-8">
+            <h1 className="text-3xl font-bold tracking-tight">Courses</h1>
+            <p className="text-lg text-muted-foreground">Manage all available courses.</p>
+          </div>
         <Card>
           <CardHeader>
             <div className="flex justify-between items-center">
-              <div>
-                <CardTitle>Courses</CardTitle>
-                <CardDescription>Manage all courses.</CardDescription>
+              <div className="relative">
+                 <Input placeholder="Search courses..." className="w-64 pl-10" />
+                 <MoreHorizontal className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
               </div>
-              <div className="flex items-center gap-2">
-                <Input placeholder="Search courses..." className="w-64" />
-                <Button>
-                  <PlusCircle className="mr-2 h-5 w-5" />
-                  Add Course
-                </Button>
-              </div>
+              <Button>
+                <PlusCircle className="mr-2 h-5 w-5" />
+                Add Course
+              </Button>
             </div>
           </CardHeader>
           <CardContent>
