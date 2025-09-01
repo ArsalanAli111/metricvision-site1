@@ -85,7 +85,7 @@ const recentActivities = [
 
 export default function AdminDashboardPage() {
   return (
-    <div className="flex h-full flex-col bg-muted/40">
+    <div className="bg-muted/40">
       <main className="flex-1 p-4 sm:px-6 md:p-8">
         <div className="mb-8">
             <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
