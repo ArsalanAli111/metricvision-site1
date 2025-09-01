@@ -53,8 +53,8 @@ export default function SchedulePage() {
             </TabsContent>
              <TabsContent value="month">
                 <Card className="rounded-2xl shadow-sm">
-                    <CardContent className="p-0">
-                        <ScheduleCalendar className="w-full p-4" />
+                    <CardContent className="flex justify-center p-4">
+                        <ScheduleCalendar className="w-full max-w-screen-md" />
                     </CardContent>
                 </Card>
             </TabsContent>
