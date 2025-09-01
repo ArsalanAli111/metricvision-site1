@@ -7,7 +7,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import {
   Accordion,
   AccordionContent,
@@ -30,14 +29,13 @@ import Link from 'next/link';
 
 const faqSections = [
   {
-    value: 'knowledge-base',
-    title: 'Knowledge Base',
+    value: 'getting-started',
+    title: 'Getting Started',
     icon: LifeBuoy,
     subtopics: [
-      'Getting Started',
-      'Account Setup & Login',
-      'Troubleshooting Common Issues',
-      'Feature Guides',
+      { title: 'Creating your LangLearn Account', slug: 'creating-your-account' },
+      { title: 'Navigating the Dashboard', slug: 'navigating-the-dashboard' },
+      { title: 'How to Enroll in Your First Course', slug: 'enrolling-in-a-course' },
     ],
   },
   {
@@ -45,10 +43,9 @@ const faqSections = [
     title: 'Account',
     icon: User,
     subtopics: [
-      'Update Profile Information',
-      'Change Password',
-      'Two-Factor Authentication',
-      'Account Deactivation',
+      { title: 'Update Profile Information', slug: 'setting-up-your-profile' },
+      { title: 'Change Password', slug: 'changing-your-password' },
+      { title: 'Two-Factor Authentication', slug: 'enabling-2fa' },
     ],
   },
   {
@@ -56,10 +53,8 @@ const faqSections = [
     title: 'Billing',
     icon: CreditCard,
     subtopics: [
-      'Payment Methods',
-      'Invoice History',
-      'Subscription Plans',
-      'Refund Requests',
+      { title: 'Payment Methods', slug: '#' },
+      { title: 'Invoice History', slug: '#' },
     ],
   },
   {
@@ -67,10 +62,8 @@ const faqSections = [
     title: 'Courses',
     icon: BookOpen,
     subtopics: [
-      'Course Enrollment',
-      'Progress Tracking',
-      'Course Materials',
-      'Certificate & Completion',
+      { title: 'Course Enrollment', slug: 'enrolling-in-a-course' },
+      { title: 'Progress Tracking', slug: '#' },
     ],
   },
   {
@@ -78,10 +71,8 @@ const faqSections = [
     title: 'Technical Issues',
     icon: Settings,
     subtopics: [
-      'Reporting a Bug',
-      'Troubleshooting App Errors',
-      'Connectivity Issues',
-      'Device Compatibility',
+      { title: 'Video Playback Issues', slug: 'video-playback-issues' },
+      { title: 'Reporting a Bug', slug: '#' },
     ],
   },
 ];
@@ -144,7 +135,7 @@ export default function SupportPage() {
                     type="single"
                     collapsible
                     className="w-full"
-                    defaultValue="knowledge-base"
+                    defaultValue="getting-started"
                   >
                     {faqSections.map((section) => (
                       <AccordionItem
@@ -160,12 +151,12 @@ export default function SupportPage() {
                         <AccordionContent className="pl-8">
                           <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
                             {section.subtopics.map((subtopic) => (
-                              <li key={subtopic}>
+                              <li key={subtopic.title}>
                                 <Link
-                                  href="#"
+                                  href={`/knowledge-base/${subtopic.slug}`}
                                   className="hover:text-primary hover:underline"
                                 >
-                                  {subtopic}
+                                  {subtopic.title}
                                 </Link>
                               </li>
                             ))}

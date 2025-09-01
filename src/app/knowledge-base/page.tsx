@@ -8,51 +8,9 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { knowledgeBaseSections } from '@/lib/kb-articles';
 import { FileText, Search } from 'lucide-react';
 import Link from 'next/link';
-
-const knowledgeBaseSections = [
-  {
-    title: 'Getting Started',
-    description: 'Step-by-step guides to get you up and running.',
-    articles: [
-      { title: 'Creating your LangLearn Account', href: '#' },
-      { title: 'Navigating the Dashboard', href: '#' },
-      { title: 'How to Enroll in Your First Course', href: '#' },
-      { title: 'Setting Up Your Profile', href: '#' },
-    ],
-  },
-  {
-    title: 'Account Setup & Login',
-    description: 'Manage your account and security settings.',
-    articles: [
-      { title: 'How to Change Your Password', href: '#' },
-      { title: 'Enabling Two-Factor Authentication', href: '#' },
-      { title: 'What to Do if You Can\'t Log In', href: '#' },
-      { title: 'Updating Your Email Address', href: '#' },
-    ],
-  },
-  {
-    title: 'Troubleshooting Common Issues',
-    description: 'Find solutions to frequent problems.',
-    articles: [
-      { title: 'Video Playback Issues', href: '#' },
-      { title: 'Problems with Lesson Scheduling', href: '#' },
-      { title: 'Fixing Notification Errors', href: '#' },
-      { title: 'Resolving Payment Failures', href: '#' },
-    ],
-  },
-  {
-    title: 'Feature Guides',
-    description: 'Learn how to use all of our features.',
-    articles: [
-      { title: 'Using the Messaging System', href: '#' },
-      { title: 'Tracking Your Progress with Charts', href: '#' },
-      { title: 'How the Leaderboard Works', href: '#' },
-      { title: 'Downloading Course Certificates', href: '#' },
-    ],
-  },
-];
 
 export default function KnowledgeBasePage() {
   return (
@@ -86,7 +44,7 @@ export default function KnowledgeBasePage() {
                     {section.articles.map((article) => (
                       <li key={article.title}>
                         <Link
-                          href={article.href}
+                          href={`/knowledge-base/${article.slug}`}
                           className="group flex items-center gap-3 rounded-md p-2 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-primary"
                         >
                           <FileText className="h-5 w-5 shrink-0" />
