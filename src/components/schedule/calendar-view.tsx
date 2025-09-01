@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { cn } from '@/lib/utils';
 
 const allDays = [
   { name: 'Sun', date: 20, isToday: false },
@@ -71,7 +72,12 @@ export function CalendarView() {
     <Card className="rounded-2xl shadow-sm">
       <CardContent className="p-0">
         <ScrollArea className="w-full whitespace-nowrap">
-        <div className="grid grid-cols-[auto_repeat(7,1fr)]">
+        <div 
+          className={cn(
+            "grid",
+            isMobile ? "grid-cols-[auto_repeat(3,1fr)]" : "grid-cols-[auto_repeat(7,1fr)]"
+          )}
+        >
           {/* Time Gutter */}
           <div className="flex flex-col border-r">
             <div className="h-20 border-b"></div>
