@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { Video } from 'lucide-react';
+import { Video, Calendar, Clock } from 'lucide-react';
 
 const scheduleItems = [
   {
@@ -30,10 +30,6 @@ export function UpcomingSchedule() {
       <CardContent className="grid gap-4">
         {scheduleItems.map((item) => (
           <div key={item.course} className="flex items-center gap-4">
-            <div className="flex h-12 w-12 flex-col items-center justify-center rounded-lg bg-muted">
-              <p className="text-sm font-semibold">{item.date}</p>
-              <p className="text-xs text-muted-foreground">{item.time}</p>
-            </div>
             <div className="flex-1">
               <p className="font-semibold">{item.course}</p>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -42,6 +38,16 @@ export function UpcomingSchedule() {
                     <AvatarFallback>{item.mentorName.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <span>{item.mentorName}</span>
+              </div>
+              <div className="mt-2 flex items-center gap-4 text-xs text-muted-foreground">
+                <div className="flex items-center gap-1.5">
+                    <Calendar className="h-3.5 w-3.5" />
+                    <span>{item.date}</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5" />
+                    <span>{item.time}</span>
+                </div>
               </div>
             </div>
             <Button variant="ghost" size="icon">
