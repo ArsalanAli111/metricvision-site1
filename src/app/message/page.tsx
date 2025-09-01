@@ -1,5 +1,8 @@
+
+'use client';
+
+import * as React from 'react';
 import { Header } from '@/components/layout/header';
-import { ConversationList } from '@/components/message/conversation-list';
 import { ChatWindow } from '@/components/message/chat-window';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
@@ -17,8 +20,15 @@ import {
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { Skeleton } from '@/components/ui/skeleton';
 
-const announcements = [
+interface Announcement {
+    title: string;
+    content: string;
+    time: string;
+}
+
+const generateDummyAnnouncements = (): Announcement[] => [
     {
         title: 'Scheduled Maintenance',
         content: 'Our platform will be undergoing scheduled maintenance on Sunday from 2:00 AM to 4:00 AM EST. The service may be temporarily unavailable.',
@@ -29,9 +39,35 @@ const announcements = [
         content: 'We are excited to launch our new VR practice rooms! Immerse yourself in virtual environments to practice your language skills. Available now for all Pro members.',
         time: '1 week ago'
     }
-]
+];
 
 export default function MessagePage() {
+  const [isLoading, setIsLoading] = React.useState(true);
+  const [announcements, setAnnouncements] = React.useState<Announcement[]>([]);
+  
+  React.useEffect(() => {
+    // Simulate fetching announcements
+    const timer = setTimeout(() => {
+        setAnnouncements(generateDummyAnnouncements());
+        setIsLoading(false);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const renderAnnouncementSkeletons = () => {
+    return Array.from({length: 2}).map((_, i) => (
+        <div key={i} className="flex items-start gap-4 rounded-lg border p-4">
+            <Skeleton className="h-10 w-10 rounded-lg" />
+            <div className="flex-1 space-y-2">
+                <Skeleton className="h-5 w-1/2" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="mt-2 h-3 w-20" />
+            </div>
+        </div>
+    ));
+  }
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <Header />
@@ -44,59 +80,29 @@ export default function MessagePage() {
                     <TabsTrigger value="announcements">Announcements</TabsTrigger>
                 </TabsList>
                  <Dialog>
-                    <DialogTrigger asChild>
-                        <Button>
-                            <PenSquare className="mr-2 h-5 w-5" />
-                            Compose
-                        </Button>
-                    </DialogTrigger>
+                    <DialogTrigger asChild><Button><PenSquare className="mr-2 h-5 w-5" />Compose</Button></DialogTrigger>
                     <DialogContent>
-                        <DialogHeader>
-                            <DialogTitle>Compose New Message</DialogTitle>
-                            <DialogDescription>
-                                Send a message to an instructor or peer.
-                            </DialogDescription>
-                        </DialogHeader>
+                        <DialogHeader><DialogTitle>Compose New Message</DialogTitle><DialogDescription>Send a message to an instructor or peer.</DialogDescription></DialogHeader>
                         <div className="grid gap-4 py-4">
-                            <div className="grid grid-cols-4 items-center gap-4">
-                                <Label htmlFor="recipient" className="text-right">
-                                Recipient
-                                </Label>
-                                <Input id="recipient" placeholder="Search for a user..." className="col-span-3" />
-                            </div>
-                            <div className="grid grid-cols-4 items-center gap-4">
-                                <Label htmlFor="subject" className="text-right">
-                                Subject
-                                </Label>
-                                <Input id="subject" placeholder="Enter message subject" className="col-span-3" />
-                            </div>
-                             <div className="grid grid-cols-1 items-center gap-2">
-                                <Label htmlFor="message-body" className="">
-                                Message
-                                </Label>
-                                <Textarea id="message-body" placeholder="Type your message here." className="min-h-32" />
-                            </div>
+                            <div className="grid grid-cols-4 items-center gap-4"><Label htmlFor="recipient" className="text-right">Recipient</Label><Input id="recipient" placeholder="Search for a user..." className="col-span-3" /></div>
+                            <div className="grid grid-cols-4 items-center gap-4"><Label htmlFor="subject" className="text-right">Subject</Label><Input id="subject" placeholder="Enter message subject" className="col-span-3" /></div>
+                            <div className="grid grid-cols-1 items-center gap-2"><Label htmlFor="message-body" className="">Message</Label><Textarea id="message-body" placeholder="Type your message here." className="min-h-32" /></div>
                         </div>
-                        <DialogFooter>
-                            <Button type="submit">Send Message</Button>
-                        </DialogFooter>
+                        <DialogFooter><Button type="submit">Send Message</Button></DialogFooter>
                     </DialogContent>
                 </Dialog>
             </div>
             <TabsContent value="inbox" className="flex-1">
+                {/* ChatWindow is already a dynamic client component */}
                 <ChatWindow />
             </TabsContent>
             <TabsContent value="announcements">
                 <Card className="rounded-2xl shadow-sm">
-                    <CardHeader>
-                        <CardTitle>Announcements</CardTitle>
-                    </CardHeader>
+                    <CardHeader><CardTitle>Announcements</CardTitle></CardHeader>
                     <CardContent className="space-y-4">
-                        {announcements.map((announcement, index) => (
+                        {isLoading ? renderAnnouncementSkeletons() : announcements.map((announcement, index) => (
                            <div key={index} className="flex items-start gap-4 rounded-lg border p-4">
-                                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                                    <Bell className="h-6 w-6 text-primary" />
-                                </div>
+                                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10"><Bell className="h-6 w-6 text-primary" /></div>
                                 <div className="flex-1">
                                     <p className="font-semibold">{announcement.title}</p>
                                     <p className="text-sm text-muted-foreground">{announcement.content}</p>

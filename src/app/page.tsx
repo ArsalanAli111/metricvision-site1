@@ -1,3 +1,7 @@
+
+'use client';
+
+import * as React from 'react';
 import { Header } from '@/components/layout/header';
 import { ActivityChart } from '@/components/dashboard/activity-chart';
 import { PlatformStats } from '@/components/dashboard/platform-stats';
@@ -15,8 +19,19 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 
-const notifications = [
+// --- Mock Data Types ---
+interface Notification {
+  icon: React.ElementType;
+  title: string;
+  description: string;
+  time: string;
+  read: boolean;
+}
+
+// --- Mock Data Generation ---
+const generateDummyNotifications = (): Notification[] => [
   {
     icon: Bell,
     title: 'Upcoming Lesson Reminder',
@@ -40,8 +55,32 @@ const notifications = [
   },
 ];
 
-
 export default function DashboardPage() {
+  const [isLoading, setIsLoading] = React.useState(true);
+  const [notifications, setNotifications] = React.useState<Notification[]>([]);
+
+  React.useEffect(() => {
+    // Simulate fetching data
+    const timer = setTimeout(() => {
+      setNotifications(generateDummyNotifications());
+      setIsLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const renderNotificationSkeletons = () => {
+    return Array.from({ length: 3 }).map((_, i) => (
+      <div key={`skel-notify-${i}`} className="flex items-start gap-4 p-4">
+        <Skeleton className="h-10 w-10 rounded-lg" />
+        <div className="flex-1 space-y-2">
+          <Skeleton className="h-5 w-3/4" />
+          <Skeleton className="h-4 w-full" />
+        </div>
+        <Skeleton className="h-4 w-12" />
+      </div>
+    ));
+  }
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <Header />
@@ -57,7 +96,7 @@ export default function DashboardPage() {
               <TabsTrigger value="notifications">Notifications</TabsTrigger>
             </TabsList>
             <TabsContent value="overview">
-               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
                 {/* Column 1 */}
                 <div className="grid auto-rows-max items-start gap-6 md:gap-8 lg:col-span-1">
                   <ActivityChart />
@@ -76,36 +115,36 @@ export default function DashboardPage() {
               </div>
             </TabsContent>
             <TabsContent value="notifications">
-                 <Card className="rounded-2xl shadow-sm">
-                    <CardHeader className="flex flex-row items-center justify-between">
-                        <div>
-                            <CardTitle>Notifications</CardTitle>
-                            <CardDescription>Review your recent alerts and updates.</CardDescription>
-                        </div>
-                        <Button variant="outline">Mark all as read</Button>
-                    </CardHeader>
-                    <CardContent className="divide-y divide-border">
-                        {notifications.map((notification, index) => (
-                        <div key={index} className={`flex items-start gap-4 p-4 ${!notification.read ? 'bg-accent/50' : ''}`}>
-                            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                                <notification.icon className="h-6 w-6 text-primary" />
-                            </div>
-                            <div className="flex-1">
-                            <p className="font-semibold">{notification.title}</p>
-                            <p className="text-sm text-muted-foreground">{notification.description}</p>
-                            </div>
-                            <div className="text-right text-xs text-muted-foreground">
-                            <p>{notification.time}</p>
-                            {!notification.read && (
-                                <div className="mt-2 flex justify-end">
-                                <span className="flex h-2 w-2 rounded-full bg-primary"></span>
-                                </div>
-                            )}
-                            </div>
-                        </div>
-                        ))}
-                    </CardContent>
-                </Card>
+              <Card className="rounded-2xl shadow-sm">
+                <CardHeader className="flex flex-row items-center justify-between">
+                  <div>
+                    <CardTitle>Notifications</CardTitle>
+                    <CardDescription>Review your recent alerts and updates.</CardDescription>
+                  </div>
+                  <Button variant="outline">Mark all as read</Button>
+                </CardHeader>
+                <CardContent className="divide-y divide-border">
+                  {isLoading ? renderNotificationSkeletons() : notifications.map((notification, index) => (
+                    <div key={index} className={`flex items-start gap-4 p-4 ${!notification.read ? 'bg-accent/50' : ''}`}>
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                        <notification.icon className="h-6 w-6 text-primary" />
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-semibold">{notification.title}</p>
+                        <p className="text-sm text-muted-foreground">{notification.description}</p>
+                      </div>
+                      <div className="text-right text-xs text-muted-foreground">
+                        <p>{notification.time}</p>
+                        {!notification.read && (
+                          <div className="mt-2 flex justify-end">
+                            <span className="flex h-2 w-2 rounded-full bg-primary"></span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
             </TabsContent>
           </Tabs>
         </div>

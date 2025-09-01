@@ -1,3 +1,7 @@
+
+'use client';
+
+import * as React from 'react';
 import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -8,6 +12,10 @@ import { UpcomingLessons } from '@/components/schedule/upcoming-lessons';
 import { CalendarView } from '@/components/schedule/calendar-view';
 
 export default function SchedulePage() {
+  // State for the calendar view can be managed within the respective components
+  // as they are already client components. No top-level state needed here unless
+  // we want to sync the calendar date with the upcoming lessons list, which is
+  // a good future enhancement.
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <Header />
@@ -54,6 +62,7 @@ export default function SchedulePage() {
              <TabsContent value="month">
                 <Card className="rounded-2xl shadow-sm">
                     <CardContent className="flex justify-center p-4">
+                        {/* The calendar component is already dynamic and can handle its own state */}
                         <ScheduleCalendar />
                     </CardContent>
                 </Card>
