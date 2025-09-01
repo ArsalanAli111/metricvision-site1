@@ -36,7 +36,7 @@ export default function SchedulePage() {
                   </div>
 
                   {/* Right Sidebar */}
-                  <div className="w-full md:w-[320px] shrink-0">
+                  <div className="w-full shrink-0 md:w-[320px]">
                     <div className="grid auto-rows-max items-start gap-6">
                       <Card className="rounded-2xl shadow-sm">
                           <CardHeader>
