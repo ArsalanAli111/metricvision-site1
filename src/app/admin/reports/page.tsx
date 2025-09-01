@@ -57,10 +57,7 @@ const generateRandomizedData = () => ({
 
 
 export default function AdminReportsPage() {
-  const [date, setDate] = React.useState<DateRange | undefined>({
-    from: subDays(new Date(), 29),
-    to: new Date(),
-  });
+  const [date, setDate] = React.useState<DateRange | undefined>(undefined);
   const [activeFilter, setActiveFilter] = React.useState<string>('30');
   
   // State for chart data
@@ -68,6 +65,15 @@ export default function AdminReportsPage() {
   const [revenueData, setRevenueData] = React.useState(initialRevenueData);
   const [courseCompletionData, setCourseCompletionData] = React.useState(initialCourseCompletionData);
   const [platformUsageData, setPlatformUsageData] = React.useState(initialPlatformUsageData);
+
+  React.useEffect(() => {
+    // Set initial date range on the client to avoid hydration mismatch
+    setDate({
+        from: subDays(new Date(), 29),
+        to: new Date(),
+    });
+  }, []);
+
 
   const applyFilters = () => {
     const newData = generateRandomizedData();
