@@ -4,7 +4,6 @@ import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recha
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -15,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { ChartTooltipContent } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
 
 const data = [
   { day: 'Mon', hours: 2.5 },
@@ -26,6 +25,13 @@ const data = [
   { day: 'Sat', hours: 6 },
   { day: 'Sun', hours: 1.9 },
 ];
+
+const chartConfig = {
+  hours: {
+    label: 'Hours',
+    color: 'hsl(var(--primary))',
+  },
+} satisfies ChartConfig;
 
 export function ActivityChart() {
   return (
@@ -48,21 +54,23 @@ export function ActivityChart() {
       </CardHeader>
       <CardContent>
         <div className="h-[250px]">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={data}>
-              <XAxis dataKey="day" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-              <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}h`} />
-              <Tooltip
-                cursor={{ fill: 'hsl(var(--primary)/0.1)' }}
-                content={<ChartTooltipContent
-                  formatter={(value) => `${value} hours`}
-                  indicator='dot'
-                  hideLabel
-                />}
-              />
-              <Bar dataKey="hours" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+          <ChartContainer config={chartConfig} className="h-full w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <XAxis dataKey="day" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}h`} />
+                <Tooltip
+                  cursor={{ fill: 'hsl(var(--primary)/0.1)' }}
+                  content={<ChartTooltipContent
+                    formatter={(value) => `${value} hours`}
+                    indicator='dot'
+                    hideLabel
+                  />}
+                />
+                <Bar dataKey="hours" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </ChartContainer>
         </div>
       </CardContent>
     </Card>
