@@ -17,10 +17,12 @@ import { ChromeIcon, GithubIcon } from "lucide-react"
 import React from "react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/context/auth-context";
 
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { login } = useAuth();
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
   
@@ -37,21 +39,15 @@ export default function LoginPage() {
     }
 
     // --- Mock Authentication Logic ---
-    // In a real application, this would be an API call to your backend.
-    let userRole = 'student';
-    let destination = '/';
-
-    if (email.startsWith('admin')) {
-        userRole = 'admin';
-        destination = '/admin/dashboard';
-    } else if (email.startsWith('instructor')) {
-        userRole = 'instructor';
-        destination = '/instructor/dashboard';
+    let userRole = 'Student'; // Default role
+    if (email.toLowerCase().startsWith('admin')) {
+        userRole = 'Admin';
+    } else if (email.toLowerCase().startsWith('instructor')) {
+        userRole = 'Instructor';
     }
-    
-    // Simulate a session by storing user info in localStorage
-    localStorage.setItem('user', JSON.stringify({ email, role: userRole }));
 
+    const destination = login({ email, role: userRole });
+    
     toast({
         title: "Login Successful!",
         description: `Redirecting to ${userRole} dashboard...`,
@@ -103,6 +99,7 @@ export default function LoginPage() {
                   required 
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  placeholder="password"
                 />
               </div>
               <Button type="submit" className="w-full">
