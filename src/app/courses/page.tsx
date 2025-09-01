@@ -23,7 +23,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
-import { Search, Download, Award } from 'lucide-react';
+import { Search, Download, Award, BookOpen } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -160,31 +160,48 @@ export default function CoursesPage() {
                 <TabsTrigger value="certificates">Certificates</TabsTrigger>
             </TabsList>
             <TabsContent value="my-courses">
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {isLoading ? renderCourseSkeletons(4) : myCourses.map((course) => (
-                      <Card key={course.id} className="flex flex-col overflow-hidden rounded-2xl shadow-sm transition-all hover:shadow-lg">
-                        <CardHeader className="relative h-48 w-full p-0">
-                          <Image src={course.image} alt={course.title} fill className="object-cover" data-ai-hint={course.imageHint} />
-                        </CardHeader>
-                        <CardContent className="flex flex-1 flex-col p-4">
-                          <h3 className="mb-2 text-lg font-bold">{course.title}</h3>
-                          <div className="mb-4 flex items-center gap-2">
-                            <Avatar className="h-8 w-8"><Image src={course.avatar} alt={course.instructor} width={32} height={32} data-ai-hint="person" /><AvatarFallback>{course.instructor.charAt(0)}</AvatarFallback></Avatar>
-                            <span className="text-sm text-muted-foreground">{course.instructor}</span>
-                          </div>
-                          <div className="mt-auto">
-                            <div className="mb-2 flex justify-between text-sm"><span className="font-medium">Progress</span><span className="font-bold">{course.progress}%</span></div>
-                            <Progress value={course.progress} className="h-2" />
-                          </div>
-                        </CardContent>
-                        <CardFooter className="p-4 pt-0">
-                          <Button asChild className="w-full">
-                            <Link href={`/courses/${course.id}`}>Continue Learning</Link>
-                          </Button>
-                        </CardFooter>
-                      </Card>
-                    ))}
-                </div>
+                {isLoading && (
+                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {renderCourseSkeletons(3)}
+                     </div>
+                )}
+                {!isLoading && myCourses.length > 0 && (
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {myCourses.map((course) => (
+                          <Card key={course.id} className="flex flex-col overflow-hidden rounded-2xl shadow-sm transition-all hover:shadow-lg">
+                            <CardHeader className="relative h-48 w-full p-0">
+                              <Image src={course.image} alt={course.title} fill className="object-cover" data-ai-hint={course.imageHint} />
+                            </CardHeader>
+                            <CardContent className="flex flex-1 flex-col p-4">
+                              <h3 className="mb-2 text-lg font-bold">{course.title}</h3>
+                              <div className="mb-4 flex items-center gap-2">
+                                <Avatar className="h-8 w-8"><Image src={course.avatar} alt={course.instructor} width={32} height={32} data-ai-hint="person" /><AvatarFallback>{course.instructor.charAt(0)}</AvatarFallback></Avatar>
+                                <span className="text-sm text-muted-foreground">{course.instructor}</span>
+                              </div>
+                              <div className="mt-auto">
+                                <div className="mb-2 flex justify-between text-sm"><span className="font-medium">Progress</span><span className="font-bold">{course.progress}%</span></div>
+                                <Progress value={course.progress} className="h-2" />
+                              </div>
+                            </CardContent>
+                            <CardFooter className="p-4 pt-0">
+                              <Button asChild className="w-full">
+                                <Link href={`/courses/${course.id}`}>Continue Learning</Link>
+                              </Button>
+                            </CardFooter>
+                          </Card>
+                        ))}
+                    </div>
+                )}
+                 {!isLoading && myCourses.length === 0 && (
+                    <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-muted bg-background/50 py-24 text-center">
+                        <BookOpen className="h-16 w-16 text-muted-foreground/50" />
+                        <h3 className="mt-6 text-2xl font-semibold">No Courses Yet</h3>
+                        <p className="mt-2 text-muted-foreground">You haven&apos;t enrolled in any courses. Let&apos;s find one for you!</p>
+                        <Button asChild className="mt-6">
+                            <Link href="/courses?tab=all-courses">Browse Courses</Link>
+                        </Button>
+                    </div>
+                )}
             </TabsContent>
             <TabsContent value="all-courses">
               <div className="grid gap-8 md:grid-cols-[280px_1fr]">
@@ -208,7 +225,15 @@ export default function CoursesPage() {
                            <div className="mb-4 flex items-center gap-2"><Avatar className="h-8 w-8"><Image src={course.avatar} alt={course.instructor} width={32} height={32} data-ai-hint="person" /><AvatarFallback>{course.instructor.charAt(0)}</AvatarFallback></Avatar><span className="text-sm text-muted-foreground">{course.instructor}</span></div>
                           <div className="mt-auto">{course.progress > 0 ? (<><div className="mb-2 flex justify-between text-sm"><span className="font-medium">Progress</span><span className="font-bold">{course.progress}%</span></div><Progress value={course.progress} className="h-2" /></>) : (<p className="text-sm text-muted-foreground">Not started</p>)}</div>
                         </CardContent>
-                        <CardFooter className="p-4 pt-0"><Button variant={course.progress > 0 ? 'secondary' : 'default'} className="w-full">{course.progress > 0 ? 'Continue' : 'Enroll Now'}</Button></CardFooter>
+                        <CardFooter className="p-4 pt-0">
+                            <Button asChild className="w-full" variant={course.progress > 0 ? 'secondary' : 'default'}>
+                                {course.progress > 0 ? (
+                                    <Link href={`/courses/${course.id}`}>Continue</Link>
+                                ) : (
+                                    <Link href="#">Enroll Now</Link> 
+                                )}
+                            </Button>
+                        </CardFooter>
                       </Card>
                     ))}
                 </div>
@@ -245,3 +270,5 @@ export default function CoursesPage() {
     </div>
   );
 }
+
+    
