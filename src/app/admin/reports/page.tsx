@@ -21,6 +21,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import * as React from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 // --- Initial Data Sets ---
 const initialUserGrowthData = [
@@ -59,28 +60,42 @@ const generateRandomizedData = () => ({
 export default function AdminReportsPage() {
   const [date, setDate] = React.useState<DateRange | undefined>(undefined);
   const [activeFilter, setActiveFilter] = React.useState<string>('30');
+  const [isLoading, setIsLoading] = React.useState(true);
   
   // State for chart data
-  const [userGrowthData, setUserGrowthData] = React.useState(initialUserGrowthData);
-  const [revenueData, setRevenueData] = React.useState(initialRevenueData);
-  const [courseCompletionData, setCourseCompletionData] = React.useState(initialCourseCompletionData);
-  const [platformUsageData, setPlatformUsageData] = React.useState(initialPlatformUsageData);
+  const [userGrowthData, setUserGrowthData] = React.useState<typeof initialUserGrowthData>([]);
+  const [revenueData, setRevenueData] = React.useState<typeof initialRevenueData>([]);
+  const [courseCompletionData, setCourseCompletionData] = React.useState<typeof initialCourseCompletionData>([]);
+  const [platformUsageData, setPlatformUsageData] = React.useState<typeof initialPlatformUsageData>([]);
 
   React.useEffect(() => {
     // Set initial date range on the client to avoid hydration mismatch
-    setDate({
-        from: subDays(new Date(), 29),
-        to: new Date(),
-    });
+    setDate({ from: subDays(new Date(), 29), to: new Date() });
+    
+    // Simulate initial data fetch
+    const timer = setTimeout(() => {
+      setUserGrowthData(initialUserGrowthData);
+      setRevenueData(initialRevenueData);
+      setCourseCompletionData(initialCourseCompletionData);
+      setPlatformUsageData(initialPlatformUsageData);
+      setIsLoading(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
   }, []);
 
 
   const applyFilters = () => {
-    const newData = generateRandomizedData();
-    setUserGrowthData(newData.userGrowth);
-    setRevenueData(newData.revenue);
-    setCourseCompletionData(newData.courseCompletion);
-    setPlatformUsageData(newData.platformUsage);
+    setIsLoading(true);
+    // Simulate fetching new data based on filters
+    setTimeout(() => {
+      const newData = generateRandomizedData();
+      setUserGrowthData(newData.userGrowth);
+      setRevenueData(newData.revenue);
+      setCourseCompletionData(newData.courseCompletion);
+      setPlatformUsageData(newData.platformUsage);
+      setIsLoading(false);
+    }, 1000);
   };
   
   const handleFilterClick = (days: number) => {
@@ -93,6 +108,18 @@ export default function AdminReportsPage() {
     setActiveFilter('custom');
     applyFilters();
   }
+  
+  const renderChartSkeleton = () => (
+    <Card>
+      <CardHeader>
+        <Skeleton className="h-6 w-1/2" />
+        <Skeleton className="h-4 w-3/4" />
+      </CardHeader>
+      <CardContent>
+        <Skeleton className="h-[300px] w-full" />
+      </CardContent>
+    </Card>
+  )
 
   return (
     <div className="flex-1 bg-muted/40">
@@ -113,6 +140,7 @@ export default function AdminReportsPage() {
                         "w-[300px] justify-start text-left font-normal",
                         !date && "text-muted-foreground"
                       )}
+                      disabled={isLoading}
                     >
                       <CalendarIcon className="mr-2 h-4 w-4" />
                       {date?.from ? (
@@ -141,104 +169,116 @@ export default function AdminReportsPage() {
                   </PopoverContent>
                 </Popover>
                 <div className="flex items-center gap-2">
-                    <Button variant={activeFilter === '7' ? 'default' : 'outline'} onClick={() => handleFilterClick(7)}>Last 7 Days</Button>
-                    <Button variant={activeFilter === '30' ? 'default' : 'outline'} onClick={() => handleFilterClick(30)}>Last 30 Days</Button>
-                    <Button variant={activeFilter === 'custom' ? 'default' : 'outline'} onClick={handleDateApply}>Apply</Button>
+                    <Button variant={activeFilter === '7' ? 'default' : 'outline'} onClick={() => handleFilterClick(7)} disabled={isLoading}>Last 7 Days</Button>
+                    <Button variant={activeFilter === '30' ? 'default' : 'outline'} onClick={() => handleFilterClick(30)} disabled={isLoading}>Last 30 Days</Button>
+                    <Button variant={activeFilter === 'custom' ? 'default' : 'outline'} onClick={handleDateApply} disabled={isLoading}>Apply</Button>
                 </div>
             </div>
 
             <div className="grid gap-6 grid-cols-1 lg:grid-cols-2">
-                <Card>
-                <CardHeader>
-                    <CardTitle>User Growth</CardTitle>
-                    <CardDescription>New users over the selected period.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div className="h-[300px] w-full pl-2">
-                    <ChartContainer config={userGrowthChartConfig} className="h-full w-full">
-                        <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={userGrowthData} margin={{ top: 20, right: 20, left: -10, bottom: 0 }}>
-                            <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                            <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
-                            <Bar dataKey="users" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} />
-                        </BarChart>
-                        </ResponsiveContainer>
-                    </ChartContainer>
-                    </div>
-                </CardContent>
-                </Card>
+                {isLoading ? (
+                  <>
+                    {renderChartSkeleton()}
+                    {renderChartSkeleton()}
+                    {renderChartSkeleton()}
+                    {renderChartSkeleton()}
+                  </>
+                ) : (
+                  <>
+                    <Card>
+                      <CardHeader>
+                          <CardTitle>User Growth</CardTitle>
+                          <CardDescription>New users over the selected period.</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                          <div className="h-[300px] w-full pl-2">
+                          <ChartContainer config={userGrowthChartConfig} className="h-full w-full">
+                              <ResponsiveContainer width="100%" height="100%">
+                              <BarChart data={userGrowthData} margin={{ top: 20, right: 20, left: -10, bottom: 0 }}>
+                                  <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                                  <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                                  <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+                                  <Bar dataKey="users" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} />
+                              </BarChart>
+                              </ResponsiveContainer>
+                          </ChartContainer>
+                          </div>
+                      </CardContent>
+                    </Card>
 
-                <Card>
-                <CardHeader>
-                    <CardTitle>Course Completion Rates</CardTitle>
-                    <CardDescription>Average completion rate across top courses.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div className="h-[300px] w-full pl-2">
-                        <ChartContainer config={courseCompletionChartConfig} className="h-full w-full">
-                            <ResponsiveContainer width="100%" height="100%">
-                            <BarChart layout="vertical" data={courseCompletionData} margin={{ top: 0, right: 30, left: -20, bottom: 0 }}>
-                                <XAxis type="number" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}%`} />
-                                <YAxis type="category" dataKey="course" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} width={100} />
-                                <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
-                                <Bar dataKey="value" radius={[0, 4, 4, 0]}>
-                                    {courseCompletionData.map((entry, index) => (
-                                        <Cell key={`cell-${index}`} fill={entry.fill} />
-                                    ))}
-                                </Bar>
-                            </BarChart>
-                            </ResponsiveContainer>
-                        </ChartContainer>
-                    </div>
-                </CardContent>
-                </Card>
+                    <Card>
+                      <CardHeader>
+                          <CardTitle>Course Completion Rates</CardTitle>
+                          <CardDescription>Average completion rate across top courses.</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                          <div className="h-[300px] w-full pl-2">
+                              <ChartContainer config={courseCompletionChartConfig} className="h-full w-full">
+                                  <ResponsiveContainer width="100%" height="100%">
+                                  <BarChart layout="vertical" data={courseCompletionData} margin={{ top: 0, right: 30, left: -20, bottom: 0 }}>
+                                      <XAxis type="number" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}%`} />
+                                      <YAxis type="category" dataKey="course" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} width={100} />
+                                      <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+                                      <Bar dataKey="value" radius={[0, 4, 4, 0]}>
+                                          {courseCompletionData.map((entry, index) => (
+                                              <Cell key={`cell-${index}`} fill={entry.fill} />
+                                          ))}
+                                      </Bar>
+                                  </BarChart>
+                                  </ResponsiveContainer>
+                              </ChartContainer>
+                          </div>
+                      </CardContent>
+                    </Card>
 
-                <Card>
-                <CardHeader>
-                    <CardTitle>Monthly Revenue</CardTitle>
-                    <CardDescription>Revenue from course subscriptions.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div className="h-[300px] w-full pl-2">
-                    <ChartContainer config={revenueChartConfig} className="h-full w-full">
-                        <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={revenueData} margin={{ top: 20, right: 20, left: -10, bottom: 0 }}>
-                            <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                            <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value/1000}k`} />
-                            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
-                            <Bar dataKey="revenue" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} />
-                        </BarChart>
-                        </ResponsiveContainer>
-                    </ChartContainer>
-                    </div>
-                </CardContent>
-                </Card>
-                
-                <Card>
-                <CardHeader>
-                    <CardTitle>Platform Usage</CardTitle>
-                    <CardDescription>Distribution of users across platforms.</CardDescription>
-                </CardHeader>
-                <CardContent className='flex justify-center'>
-                    <div className="h-[300px] w-[300px]">
-                      <ChartContainer config={platformUsageChartConfig} className="h-full w-full">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <PieChart>
-                                <Pie data={platformUsageData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={120} label>
-                                    {platformUsageData.map((entry, index) => (
-                                        <Cell key={`cell-${index}`} fill={entry.fill} />
-                                    ))}
-                                </Pie>
-                                <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" hideLabel />} />
-                            </PieChart>
-                        </ResponsiveContainer>
-                      </ChartContainer>
-                    </div>
-                </CardContent>
-                </Card>
+                    <Card>
+                      <CardHeader>
+                          <CardTitle>Monthly Revenue</CardTitle>
+                          <CardDescription>Revenue from course subscriptions.</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                          <div className="h-[300px] w-full pl-2">
+                          <ChartContainer config={revenueChartConfig} className="h-full w-full">
+                              <ResponsiveContainer width="100%" height="100%">
+                              <BarChart data={revenueData} margin={{ top: 20, right: 20, left: -10, bottom: 0 }}>
+                                  <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                                  <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value/1000}k`} />
+                                  <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+                                  <Bar dataKey="revenue" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} />
+                              </BarChart>
+                              </ResponsiveContainer>
+                          </ChartContainer>
+                          </div>
+                      </CardContent>
+                    </Card>
+                    
+                    <Card>
+                      <CardHeader>
+                          <CardTitle>Platform Usage</CardTitle>
+                          <CardDescription>Distribution of users across platforms.</CardDescription>
+                      </CardHeader>
+                      <CardContent className='flex justify-center'>
+                          <div className="h-[300px] w-[300px]">
+                            <ChartContainer config={platformUsageChartConfig} className="h-full w-full">
+                              <ResponsiveContainer width="100%" height="100%">
+                                  <PieChart>
+                                      <Pie data={platformUsageData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={120} label>
+                                          {platformUsageData.map((entry, index) => (
+                                              <Cell key={`cell-${index}`} fill={entry.fill} />
+                                          ))}
+                                      </Pie>
+                                      <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" hideLabel />} />
+                                  </PieChart>
+                              </ResponsiveContainer>
+                            </ChartContainer>
+                          </div>
+                      </CardContent>
+                    </Card>
+                  </>
+                )}
             </div>
         </div>
       </main>
     </div>
   );
+}
