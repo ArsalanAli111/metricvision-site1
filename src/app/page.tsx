@@ -15,18 +15,18 @@ export default function DashboardPage() {
             <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
             <p className="text-lg text-muted-foreground">Welcome back! Here's a summary of your activity.</p>
           </div>
-          <div className="grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
             {/* Column 1 */}
-            <div className="grid auto-rows-max items-start gap-6 md:gap-8">
+            <div className="grid auto-rows-max items-start gap-6 md:gap-8 lg:col-span-1">
               <ActivityChart />
               <PlatformStats />
             </div>
             {/* Column 2 */}
-            <div className="grid auto-rows-max items-start gap-6 md:gap-8">
+            <div className="grid auto-rows-max items-start gap-6 md:gap-8 lg:col-span-1">
               <RecentCourses />
             </div>
             {/* Column 3 */}
-            <div className="grid auto-rows-max items-start gap-6 md:gap-8">
+            <div className="grid auto-rows-max items-start gap-6 md:gap-8 lg:col-span-1">
               <UpcomingSchedule />
               <Leaderboard />
             </div>
