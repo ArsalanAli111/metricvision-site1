@@ -11,7 +11,6 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
 import React from 'react';
 import {
-  addDays,
   startOfWeek,
   eachDayOfInterval,
   format,
@@ -35,12 +34,12 @@ export interface ScheduleItem {
 }
 
 interface CalendarViewProps {
-  events: ScheduleItem[];
-  onEventClick: (event: ScheduleItem) => void;
+  events?: ScheduleItem[];
+  onEventClick?: (event: ScheduleItem) => void;
 }
 
 
-export function CalendarView({ events, onEventClick }: CalendarViewProps) {
+export function CalendarView({ events = [], onEventClick = () => {} }: CalendarViewProps) {
   const [currentDate, setCurrentDate] = React.useState(new Date());
   const timeSlots = Array.from({ length: 12 }, (_, i) => `${8 + i}:00`);
   const isMobile = useIsMobile();

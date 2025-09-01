@@ -9,13 +9,79 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Plus } from 'lucide-react';
 import { ScheduleCalendar } from '@/components/schedule/schedule-calendar';
 import { UpcomingLessons } from '@/components/schedule/upcoming-lessons';
-import { CalendarView } from '@/components/schedule/calendar-view';
+import { CalendarView, ScheduleItem } from '@/components/schedule/calendar-view';
+import { Skeleton } from '@/components/ui/skeleton';
+
+const generateDummyEvents = (): ScheduleItem[] => ([
+    {
+      id: 'event-1',
+      day: '23',
+      time: '10:00 - 11:00',
+      course: 'Spanish B2',
+      level: 'Advanced',
+      mentorAvatar: 'https://picsum.photos/id/1027/100/100',
+      mentorName: 'Maria Garcia',
+      bgColor: 'bg-purple-100 dark:bg-purple-900/40',
+      borderColor: 'border-purple-500',
+    },
+    {
+      id: 'event-2',
+      day: '25',
+      time: '14:30 - 15:30',
+      course: 'French A1',
+      level: 'Beginner',
+      mentorAvatar: 'https://picsum.photos/id/1005/100/100',
+      mentorName: 'Jean Dupont',
+      bgColor: 'bg-blue-100 dark:bg-blue-900/40',
+      borderColor: 'border-blue-500',
+    },
+    {
+      id: 'event-3',
+      day: '25',
+      time: '16:00 - 17:00',
+      course: 'German B1',
+      level: 'Intermediate',
+      mentorAvatar: 'https://picsum.photos/id/1011/100/100',
+      mentorName: 'Klaus Mueller',
+      bgColor: 'bg-green-100 dark:bg-green-900/40',
+      borderColor: 'border-green-500',
+    },
+]);
 
 export default function SchedulePage() {
-  // State for the calendar view can be managed within the respective components
-  // as they are already client components. No top-level state needed here unless
-  // we want to sync the calendar date with the upcoming lessons list, which is
-  // a good future enhancement.
+  const [events, setEvents] = React.useState<ScheduleItem[]>([]);
+  const [isLoading, setIsLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    // Simulate fetching events
+    const timer = setTimeout(() => {
+      setEvents(generateDummyEvents());
+      setIsLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleEventClick = (event: ScheduleItem) => {
+    console.log('Event clicked:', event);
+    // Here you would typically open a dialog to edit or view the event
+  };
+  
+  const renderCalendarSkeleton = () => (
+    <Card className="rounded-2xl shadow-sm">
+      <CardContent className="p-0">
+        <div className="flex items-center justify-between border-b p-4">
+          <div className="flex items-center gap-2">
+            <Skeleton className="h-9 w-20" />
+            <Skeleton className="h-9 w-9" />
+            <Skeleton className="h-9 w-9" />
+          </div>
+          <Skeleton className="h-6 w-32" />
+        </div>
+        <Skeleton className="h-[768px] w-full" />
+      </CardContent>
+    </Card>
+  );
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <Header />
@@ -40,7 +106,7 @@ export default function SchedulePage() {
             <TabsContent value="week">
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_auto]">
                   <div className="min-w-0">
-                    <CalendarView />
+                    {isLoading ? renderCalendarSkeleton() : <CalendarView events={events} onEventClick={handleEventClick} />}
                   </div>
 
                   {/* Right Sidebar */}
@@ -62,7 +128,6 @@ export default function SchedulePage() {
              <TabsContent value="month">
                 <Card className="rounded-2xl shadow-sm">
                     <CardContent className="flex justify-center p-4">
-                        {/* The calendar component is already dynamic and can handle its own state */}
                         <ScheduleCalendar />
                     </CardContent>
                 </Card>
