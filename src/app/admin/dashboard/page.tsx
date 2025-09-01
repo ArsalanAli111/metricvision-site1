@@ -20,6 +20,7 @@ import {
   Server,
   CheckCircle2,
   ChevronLeft,
+  type LucideIcon,
 } from 'lucide-react';
 import { UserActivityChart } from '@/components/admin/dashboard/user-activity-chart';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -27,33 +28,15 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getDashboardStats, DashboardStat } from '@/ai/flows/dashboard-stats-flow';
+import { useToast } from '@/hooks/use-toast';
 
-const initialStats = [
-  {
-    title: 'Total Users',
-    value: '1,250',
-    icon: Users,
-    change: '+12.5%',
-  },
-  {
-    title: 'Active Courses',
-    value: '48',
-    icon: BookOpen,
-    change: '+5',
-  },
-  {
-    title: 'Upcoming Events',
-    value: '12',
-    icon: Calendar,
-    change: '-2',
-  },
-  {
-    title: 'Support Queries',
-    value: '6',
-    icon: MessageSquare,
-    change: '+3',
-  },
-];
+const iconMap: { [key: string]: LucideIcon } = {
+  Users: Users,
+  BookOpen: BookOpen,
+  Calendar: Calendar,
+  MessageSquare: MessageSquare,
+};
 
 const initialRecentActivities = [
   {
@@ -113,21 +96,33 @@ const initialTrendingCourses = [
 
 export default function AdminDashboardPage() {
   const [isLoading, setIsLoading] = React.useState(true);
-  const [stats, setStats] = React.useState<typeof initialStats>([]);
+  const [stats, setStats] = React.useState<DashboardStat[]>([]);
   const [recentActivities, setRecentActivities] = React.useState<typeof initialRecentActivities>([]);
   const [trendingCourses, setTrendingCourses] = React.useState<typeof initialTrendingCourses>([]);
+  const { toast } = useToast();
 
   React.useEffect(() => {
-    // Simulate data fetching
-    const timer = setTimeout(() => {
-        setStats(initialStats);
+    const fetchStats = async () => {
+      try {
+        setIsLoading(true);
+        const fetchedStats = await getDashboardStats();
+        setStats(fetchedStats);
         setRecentActivities(initialRecentActivities);
         setTrendingCourses(initialTrendingCourses);
+      } catch (error) {
+        console.error("Failed to fetch dashboard stats:", error);
+        toast({
+            title: "Error",
+            description: "Failed to load dashboard data.",
+            variant: "destructive"
+        })
+      } finally {
         setIsLoading(false);
-    }, 1500);
-
-    return () => clearTimeout(timer);
-  }, []);
+      }
+    };
+    
+    fetchStats();
+  }, [toast]);
 
   return (
     <div className="flex-1 bg-muted/40">
@@ -162,22 +157,25 @@ export default function AdminDashboardPage() {
                     </Card>
                   ))
               ) : (
-                stats.map((stat) => (
-                    <Card key={stat.title}>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">
-                        {stat.title}
-                        </CardTitle>
-                        <stat.icon className="h-5 w-5 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">{stat.value}</div>
-                        <p className="text-xs text-muted-foreground">
-                        {stat.change} from last month
-                        </p>
-                    </CardContent>
-                    </Card>
-                ))
+                stats.map((stat) => {
+                    const Icon = iconMap[stat.icon] || Users;
+                    return (
+                        <Card key={stat.title}>
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">
+                            {stat.title}
+                            </CardTitle>
+                            <Icon className="h-5 w-5 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">{stat.value}</div>
+                            <p className="text-xs text-muted-foreground">
+                            {stat.change}
+                            </p>
+                        </CardContent>
+                        </Card>
+                    )
+                })
               )}
             </div>
 
