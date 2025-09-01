@@ -30,6 +30,7 @@ import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
 import { EventFormDialog, EventFormValues } from '@/components/admin/schedule/event-form-dialog';
 import { DeleteEventDialog } from '@/components/admin/schedule/delete-event-dialog';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const generateDummyEvents = () => {
     return Array.from({ length: 10 }, (_, i) => ({
@@ -50,13 +51,19 @@ type Event = ReturnType<typeof generateDummyEvents>[0];
 
 export default function AdminSchedulePage() {
   const [events, setEvents] = React.useState<Event[]>([]);
+  const [isLoading, setIsLoading] = React.useState(true);
   const [selectedEvent, setSelectedEvent] = React.useState<Event | null>(null);
   const [isFormOpen, setIsFormOpen] = React.useState(false);
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = React.useState(false);
   const { toast } = useToast();
 
   React.useEffect(() => {
-    setEvents(generateDummyEvents());
+    // Simulate fetching events
+    const timer = setTimeout(() => {
+        setEvents(generateDummyEvents());
+        setIsLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleAddEvent = () => {
@@ -100,6 +107,19 @@ export default function AdminSchedulePage() {
     }
     setIsDeleteAlertOpen(false);
     setSelectedEvent(null);
+  }
+
+  const renderSkeletons = () => {
+    return Array.from({ length: 5 }).map((_, i) => (
+        <TableRow key={`skeleton-event-${i}`}>
+            <TableCell><Skeleton className="h-5 w-48" /></TableCell>
+            <TableCell><Skeleton className="h-5 w-32" /></TableCell>
+            <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+            <TableCell><Skeleton className="h-5 w-20" /></TableCell>
+            <TableCell><Skeleton className="h-6 w-24 rounded-full" /></TableCell>
+            <TableCell><Skeleton className="h-8 w-8" /></TableCell>
+        </TableRow>
+    ));
   }
 
   return (
@@ -148,7 +168,7 @@ export default function AdminSchedulePage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {events.map((event) => (
+                            {isLoading ? renderSkeletons() : events.map((event) => (
                             <TableRow key={event.id}>
                                 <TableCell className="font-medium">{event.title}</TableCell>
                                 <TableCell>{format(new Date(event.date), 'PPP')} at {event.time}</TableCell>

@@ -34,6 +34,7 @@ import { format } from 'date-fns';
 import { CourseFormDialog, CourseFormValues } from '@/components/admin/courses/course-form-dialog';
 import { DeleteCourseDialog } from '@/components/admin/courses/delete-course-dialog';
 import Image from 'next/image';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const generateDummyCourses = () => {
     return Array.from({ length: 20 }, (_, i) => ({
@@ -52,13 +53,19 @@ type Course = ReturnType<typeof generateDummyCourses>[0];
 
 export default function AdminCoursesPage() {
   const [courses, setCourses] = React.useState<Course[]>([]);
+  const [isLoading, setIsLoading] = React.useState(true);
   const [selectedCourse, setSelectedCourse] = React.useState<Course | null>(null);
   const [isFormOpen, setIsFormOpen] = React.useState(false);
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = React.useState(false);
   const { toast } = useToast();
 
   React.useEffect(() => {
-    setCourses(generateDummyCourses());
+    // Simulate fetching courses
+    const timer = setTimeout(() => {
+        setCourses(generateDummyCourses());
+        setIsLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleAddCourse = () => {
@@ -138,6 +145,22 @@ export default function AdminCoursesPage() {
       description: "The course data is being downloaded."
     });
   }
+  
+    const renderSkeletons = () => {
+        return Array.from({ length: 5 }).map((_, i) => (
+            <TableRow key={`skeleton-course-${i}`}>
+                <TableCell><Checkbox disabled /></TableCell>
+                <TableCell><Skeleton className="h-[53px] w-[80px] rounded-md" /></TableCell>
+                <TableCell><Skeleton className="h-5 w-48" /></TableCell>
+                <TableCell><Skeleton className="h-5 w-16" /></TableCell>
+                <TableCell><Skeleton className="h-5 w-20" /></TableCell>
+                <TableCell><Skeleton className="h-6 w-16 rounded-full" /></TableCell>
+                <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                <TableCell><Skeleton className="h-8 w-8" /></TableCell>
+            </TableRow>
+        ));
+    }
+
 
   return (
     <>
@@ -198,7 +221,7 @@ export default function AdminCoursesPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {courses.map((course) => (
+                    {isLoading ? renderSkeletons() : courses.map((course) => (
                       <TableRow key={course.id}>
                         <TableCell>
                           <Checkbox />
