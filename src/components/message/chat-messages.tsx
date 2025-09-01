@@ -1,6 +1,7 @@
 
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Skeleton } from "../ui/skeleton";
+import type { Conversation } from "./conversation-list";
 
 const messages = [
     { from: 'other', text: 'Hey! How are you doing with the Spanish lessons?', time: '10:00 AM' },
@@ -17,7 +18,7 @@ const messages = [
 ];
 
 
-export function ChatMessages({ isLoading, activeConversation }: { isLoading: boolean, activeConversation: any }) {
+export function ChatMessages({ isLoading, activeConversation }: { isLoading: boolean, activeConversation: Conversation | null }) {
     if (isLoading) {
         return (
              <div className="flex flex-1 flex-col gap-4 p-4">

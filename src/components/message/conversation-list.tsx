@@ -1,7 +1,7 @@
 
 'use client'
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -10,64 +10,22 @@ import { Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '../ui/skeleton';
 
-const mockConversations = [
-  {
-    name: 'Maria Garcia',
-    avatar: 'https://picsum.photos/id/1027/100/100',
-    lastMessage: 'Perfect. Just send me a message anytime.',
-    time: '10:04 AM',
-    unread: 0,
-  },
-  {
-    name: 'Jean Dupont',
-    avatar: 'https://picsum.photos/id/1005/100/100',
-    lastMessage: 'Let\'s reschedule for Friday.',
-    time: 'Yesterday',
-    unread: 2,
-  },
-  {
-    name: 'Klaus Mueller',
-    avatar: 'https://picsum.photos/id/1011/100/100',
-    lastMessage: 'Did you finish the assignment?',
-    time: '2 days ago',
-    unread: 0,
-  },
-  {
-    name: 'Giulia Rossi',
-    avatar: 'https://picsum.photos/id/1025/100/100',
-    lastMessage: 'Can you send me the notes?',
-    time: 'Oct 18',
-    unread: 0,
-  },
-    {
-    name: 'Yuki Tanaka',
-    avatar: 'https://picsum.photos/id/1035/100/100',
-    lastMessage: 'See you in the group session!',
-    time: 'Oct 15',
-    unread: 0,
-  },
-];
-
-interface ConversationListProps {
-    onSelectConversation: (conversation: any) => void;
-    activeConversation: any;
+export interface Conversation {
+  name: string;
+  avatar: string;
+  lastMessage: string;
+  time: string;
+  unread: number;
 }
 
-export function ConversationList({ onSelectConversation, activeConversation }: ConversationListProps) {
-    const [isLoading, setIsLoading] = useState(true);
-    const [conversations, setConversations] = useState<any[]>([]);
+interface ConversationListProps {
+    conversations: Conversation[];
+    isLoading: boolean;
+    onSelectConversation: (conversation: Conversation) => void;
+    activeConversation: Conversation | null;
+}
 
-    useEffect(() => {
-        // Simulate fetching conversations from an API
-        setTimeout(() => {
-            setConversations(mockConversations);
-            setIsLoading(false);
-            // Auto-select the first conversation
-            if (mockConversations.length > 0) {
-              onSelectConversation(mockConversations[0]);
-            }
-        }, 1000);
-    }, [onSelectConversation]);
+export function ConversationList({ conversations, isLoading, onSelectConversation, activeConversation }: ConversationListProps) {
 
     const renderSkeletons = () => {
         return Array.from({ length: 5 }).map((_, i) => (
@@ -99,7 +57,7 @@ export function ConversationList({ onSelectConversation, activeConversation }: C
                         onClick={() => onSelectConversation(convo)}
                         className={cn(
                             "flex w-full items-center gap-4 rounded-lg p-3 text-left transition-colors hover:bg-muted",
-                            activeConversation?.name === convo.name && "bg-primary/10 text-primary"
+                            activeConversation?.name === convo.name && "bg-primary/10"
                         )}
                     >
                         <Avatar>
