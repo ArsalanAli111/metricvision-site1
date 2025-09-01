@@ -2,7 +2,6 @@
 'use client';
 
 import * as React from 'react';
-import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -103,7 +102,6 @@ export default function SettingsPage() {
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
-      <Header />
       <main className="flex-1 p-4 sm:px-6 md:gap-8 md:p-8">
         <div className="mx-auto w-full max-w-screen-md">
           <div className="mb-8">
