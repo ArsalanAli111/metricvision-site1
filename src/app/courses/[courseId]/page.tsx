@@ -149,29 +149,32 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
                   <ScrollArea className="h-[60vh]">
                     <div className="flex flex-col">
                       {course.lessons.map(lesson => (
-                        <button
+                        <div
                           key={lesson.id}
-                          disabled={lesson.locked}
-                          onClick={() => handleLessonSelect(lesson)}
-                          className={`flex items-center gap-4 p-4 text-left transition-colors hover:bg-muted/50 disabled:cursor-not-allowed disabled:opacity-50 ${activeLesson?.id === lesson.id ? 'bg-muted' : ''}`}
+                          className={`flex items-center gap-2 p-4 transition-colors ${activeLesson?.id === lesson.id ? 'bg-muted' : ''} ${lesson.locked ? 'opacity-50' : 'hover:bg-muted/50'}`}
                         >
-                          <div>
-                            {lesson.completed ? <CheckCircle2 className="h-6 w-6 text-green-500" /> : 
-                            lesson.locked ? <Lock className="h-6 w-6 text-muted-foreground" /> :
-                            <PlayCircle className="h-6 w-6 text-primary" />}
-                          </div>
-                          <div className="flex-1">
-                            <p className="font-medium">{lesson.title}</p>
-                            <p className="text-xs text-muted-foreground">{lesson.duration}</p>
-                          </div>
+                          <button
+                            disabled={lesson.locked}
+                            onClick={() => handleLessonSelect(lesson)}
+                            className="flex flex-1 items-center gap-4 text-left disabled:cursor-not-allowed"
+                          >
+                            <div>
+                              {lesson.completed ? <CheckCircle2 className="h-6 w-6 text-green-500" /> : 
+                              lesson.locked ? <Lock className="h-6 w-6 text-muted-foreground" /> :
+                              <PlayCircle className="h-6 w-6 text-primary" />}
+                            </div>
+                            <div className="flex-1">
+                              <p className="font-medium">{lesson.title}</p>
+                              <p className="text-xs text-muted-foreground">{lesson.duration}</p>
+                            </div>
+                          </button>
                           {!lesson.locked && (
                             <Checkbox 
                                 checked={lesson.completed} 
                                 onCheckedChange={(checked) => handleCompleteLesson(lesson.id, !!checked)}
-                                onClick={(e) => e.stopPropagation()} // Prevent button click when toggling checkbox
                             />
                           )}
-                        </button>
+                        </div>
                       ))}
                     </div>
                   </ScrollArea>
