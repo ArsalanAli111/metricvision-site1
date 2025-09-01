@@ -94,7 +94,7 @@ export default function SupportPage() {
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
       <Header />
       <main className="flex-1 p-4 sm:px-6 md:gap-8 md:p-8">
-        <div className="mx-auto w-full max-w-screen-lg">
+        <div className="mx-auto w-full max-w-screen-xl">
           <div className="mb-12 text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
               Support Center
@@ -111,81 +111,75 @@ export default function SupportPage() {
             </div>
           </div>
 
-          <div className="space-y-12">
-            <div>
-              <h2 className="mb-6 text-2xl font-bold tracking-tight">
-                Knowledge Base
-              </h2>
-              <div className="grid gap-6 md:grid-cols-2">
-                {sections.map((section) => (
-                  <Card
-                    key={section.value}
-                    className="rounded-2xl shadow-sm transition-all hover:shadow-lg"
-                  >
-                    <CardHeader>
-                      <div className="flex items-center gap-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                          <section.icon className="h-6 w-6 text-primary" />
-                        </div>
-                        <div>
-                          <CardTitle className="text-xl font-bold">
-                            {section.title}
-                          </CardTitle>
-                          <CardDescription>
-                            {section.description}
-                          </CardDescription>
-                        </div>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:items-start">
+            {/* Knowledge Base Columns */}
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:col-span-2">
+              {sections.map((section) => (
+                <Card
+                  key={section.value}
+                  className="rounded-2xl shadow-sm transition-all hover:shadow-lg"
+                >
+                  <CardHeader>
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                        <section.icon className="h-6 w-6 text-primary" />
                       </div>
-                    </CardHeader>
-                    <CardContent>
-                      <Accordion type="single" collapsible className="w-full">
-                        {section.subtopics.map((subtopic) => (
-                          <AccordionItem
-                            key={subtopic.title}
-                            value={subtopic.title}
-                          >
-                            <AccordionTrigger className="text-left font-semibold hover:no-underline">
-                              {subtopic.title}
-                            </AccordionTrigger>
-                            <AccordionContent className="prose prose-sm max-w-none dark:prose-invert">
-                              <p>
-                                Detailed content for &quot;{subtopic.title}
-                                &quot; would go here. This includes
-                                step-by-step instructions, explanations, and
-                                links to other resources if necessary.
-                              </p>
-                              <p>
-                                For example, to update your profile, you would
-                                go to the profile page and click the save
-                                button after making your changes.
-                              </p>
-                            </AccordionContent>
-                          </AccordionItem>
-                        ))}
-                      </Accordion>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+                      <div>
+                        <CardTitle className="text-xl font-bold">
+                          {section.title}
+                        </CardTitle>
+                        <CardDescription>
+                          {section.description}
+                        </CardDescription>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <Accordion type="single" collapsible className="w-full">
+                      {section.subtopics.map((subtopic) => (
+                        <AccordionItem
+                          key={subtopic.title}
+                          value={subtopic.title}
+                        >
+                          <AccordionTrigger className="text-left font-semibold hover:no-underline">
+                            {subtopic.title}
+                          </AccordionTrigger>
+                          <AccordionContent className="prose prose-sm max-w-none dark:prose-invert">
+                            <p>
+                              Detailed content for &quot;{subtopic.title}
+                              &quot; would go here. This includes
+                              step-by-step instructions, explanations, and
+                              links to other resources if necessary.
+                            </p>
+                            <p>
+                              For example, to update your profile, you would
+                              go to the profile page and click the save
+                              button after making your changes.
+                            </p>
+                          </AccordionContent>
+                        </AccordionItem>
+                      ))}
+                    </Accordion>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
 
-            <div>
-              <h2 className="mb-6 text-center text-2xl font-bold tracking-tight">
-                Contact Support
-              </h2>
-              <Card className="mx-auto max-w-2xl rounded-2xl shadow-sm">
+            {/* Contact Support Column */}
+            <div className="lg:sticky lg:top-24">
+              <Card className="rounded-2xl shadow-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <MessageSquareText className="h-6 w-6" />
                     Send us a Message
                   </CardTitle>
                   <CardDescription>
-                    Can&apos;t find what you&apos;re looking for? Reach out and
-                    we&apos;ll get back to you.
+                    Can&apos;t find what you&apos;re looking for? Reach out
+                    and we&apos;ll get back to you.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="name">Name</Label>
                       <Input id="name" placeholder="Enter your name" />
