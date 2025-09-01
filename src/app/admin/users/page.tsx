@@ -161,7 +161,7 @@ export default function AdminUsersPage() {
       Name: user.name,
       Email: user.email,
       Role: user.role,
-      Password: user.password,
+      Password: user.password || 'N/A',
       'Created Date': user.lastLogin,
     }));
 
