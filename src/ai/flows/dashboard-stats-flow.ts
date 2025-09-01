@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview A flow for fetching admin dashboard statistics.
@@ -29,7 +30,7 @@ const getDashboardStatsFlow = ai.defineFlow(
     name: 'getDashboardStatsFlow',
     outputSchema: DashboardStatsOutputSchema,
   },
-  async () => {
+  async (): Promise<DashboardStat[]> => {
     // In a real application, you would fetch this data from your database.
     // For now, we are returning mock data that looks realistic.
     
