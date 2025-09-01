@@ -13,7 +13,6 @@ import {
   Settings,
   Sun,
   Moon,
-  LifeBuoy,
 } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { UserDropdown } from '@/components/layout/user-dropdown';
@@ -24,7 +23,6 @@ const menuItems = [
   { name: 'Courses', href: '/admin/courses', icon: BookOpen },
   { name: 'Schedule', href: '/admin/schedule', icon: Calendar },
   { name: 'Messages', href: '/admin/messages', icon: MessageSquare },
-  { name: 'Support', href: '/admin/support', icon: LifeBuoy },
   { name: 'Reports', href: '/admin/reports', icon: BarChart2 },
   { name: 'Settings', href: '/admin/settings', icon: Settings },
 ];
