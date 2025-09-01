@@ -84,7 +84,7 @@ export default function SupportPage() {
                     {supportTopics.map((topic) => (
                       <Card
                         key={topic.title}
-                        className="cursor-pointer transition-all hover:shadow-md hover:-translate-y-1"
+                        className="cursor-pointer transition-all hover:shadow-lg hover:-translate-y-1"
                       >
                         <CardHeader className="flex flex-row items-center gap-4">
                           <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">

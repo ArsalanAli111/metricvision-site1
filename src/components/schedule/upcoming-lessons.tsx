@@ -40,7 +40,7 @@ export function UpcomingLessons() {
       </CardHeader>
       <CardContent className="grid gap-3">
         {scheduleItems.map((item) => (
-          <div key={item.course} className="flex items-center gap-4 rounded-lg border p-3 transition-all hover:bg-muted/50">
+          <div key={item.course} className="flex items-center gap-4 rounded-lg border p-3 transition-colors hover:bg-muted">
             <div className="flex flex-col items-center rounded-md bg-muted px-3 py-1">
               <p className="text-sm text-muted-foreground">{item.date.split(' ')[0]}</p>
               <p className="text-lg font-bold">{item.date.split(' ')[1]}</p>

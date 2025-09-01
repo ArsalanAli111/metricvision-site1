@@ -90,7 +90,7 @@ export function CalendarView() {
                 {(schedule[day.date.toString()] || []).map((item) => (
                   <Card
                     key={item.course}
-                    className={`absolute w-[calc(100%-1rem)] cursor-pointer overflow-hidden rounded-lg border-l-4 p-3 shadow-md transition-all hover:scale-105 ${item.bgColor} ${item.borderColor}`}
+                    className={`absolute w-[calc(100%-1rem)] cursor-pointer overflow-hidden rounded-lg border-l-4 p-3 shadow-md transition-all hover:shadow-xl hover:border-primary ${item.bgColor} ${item.borderColor}`}
                     style={{
                       top: `${(parseInt(item.time.split(':')[0]) - 8) * 6 + 0.5}rem`, // 6rem per hour, 8am start
                       height: '5.5rem',
