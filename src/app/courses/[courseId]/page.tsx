@@ -22,6 +22,8 @@ import {
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { use } from 'react';
+import { PaywallDialog } from '@/components/courses/paywall-dialog';
 
 // --- Mock Data ---
 const courseDetails = {
@@ -33,47 +35,78 @@ const courseDetails = {
     name: 'Maria Garcia',
     avatar: 'https://picsum.photos/id/1027/100/100',
   },
+  isPurchased: false, // Simulate that the user has not purchased the full course yet
   lessons: [
-    { id: 1, title: 'Introduction to the Subjunctive', duration: '12:45', completed: true, locked: false, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
-    { id: 2, title: 'Subjunctive with Verbs of Emotion', duration: '15:20', completed: true, locked: false, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
-    { id: 3, title: 'Subjunctive in Adjective Clauses', duration: '18:30', completed: false, locked: false, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
-    { id: 4, title: 'The Past Subjunctive', duration: '20:10', completed: false, locked: false, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
-    { id: 5, title: 'Si Clauses and Hypotheticals', duration: '22:05', completed: false, locked: true, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
-    { id: 6, title: 'Advanced Conversational Phrases', duration: '14:55', completed: false, locked: true, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
-    { id: 7, title: 'Final Review and Practice', duration: '25:00', completed: false, locked: true, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+    { id: 1, title: 'Introduction to the Subjunctive', duration: '12:45', completed: true, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+    { id: 2, title: 'Subjunctive with Verbs of Emotion', duration: '15:20', completed: true, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+    { id: 3, title: 'Subjunctive in Adjective Clauses', duration: '18:30', completed: false, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+    { id: 4, title: 'The Past Subjunctive', duration: '20:10', completed: false, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+    { id: 5, title: 'Si Clauses and Hypotheticals', duration: '22:05', completed: false, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+    { id: 6, title: 'Advanced Conversational Phrases', duration: '14:55', completed: false, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+    { id: 7, title: 'Final Review and Practice', duration: '25:00', completed: false, videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
   ]
 };
 
-type Lesson = typeof courseDetails.lessons[0];
+type Lesson = (typeof courseDetails.lessons[0]) & { locked: boolean };
 
 export default function CourseDetailPage({ params }: { params: { courseId: string } }) {
   // In a real app, you would fetch course data based on params.courseId
-  // For this example, we'll use the mock data.
   const [isLoading, setIsLoading] = React.useState(true);
   const [course, setCourse] = React.useState(courseDetails);
   const [activeLesson, setActiveLesson] = React.useState<Lesson | null>(null);
+  const [isPaywallOpen, setIsPaywallOpen] = React.useState(false);
+
+  const FREE_LESSON_COUNT = 3;
 
   React.useEffect(() => {
     // Simulate loading
     const timer = setTimeout(() => {
-      setCourse(courseDetails);
-      setActiveLesson(courseDetails.lessons.find(l => !l.completed) || courseDetails.lessons[0]);
+      // In a real app, you would fetch this data from your API
+      // const courseData = await fetch(`/api/courses/${params.courseId}`);
+      // setCourse(await courseData.json());
+
+      const lessonsWithLockState = courseDetails.lessons.map((lesson, index) => ({
+        ...lesson,
+        locked: index >= FREE_LESSON_COUNT && !courseDetails.isPurchased
+      }));
+      
+      const hydratedCourse = {...courseDetails, lessons: lessonsWithLockState};
+      setCourse(hydratedCourse);
+
+      // Find the first unlocked, uncompleted lesson to start with
+      const firstActiveLesson = lessonsWithLockState.find(l => !l.completed && !l.locked) || lessonsWithLockState[0];
+      setActiveLesson(firstActiveLesson);
       setIsLoading(false);
     }, 1000);
     return () => clearTimeout(timer);
   }, []);
 
   const handleLessonSelect = (lesson: Lesson) => {
-    if (!lesson.locked) {
+    if (lesson.locked) {
+      setIsPaywallOpen(true);
+    } else {
       setActiveLesson(lesson);
     }
   };
   
   const handleCompleteLesson = (lessonId: number, isCompleted: boolean) => {
+    // In a real app, you'd send an API request here to update the DB
+    // await fetch(`/api/lessons/${lessonId}/complete`, { method: 'POST' });
     setCourse(prevCourse => ({
         ...prevCourse,
         lessons: prevCourse.lessons.map(l => l.id === lessonId ? { ...l, completed: isCompleted } : l)
     }));
+  }
+
+  const handlePaymentSuccess = () => {
+    // In a real app, this would be triggered by a payment provider callback.
+    // This would re-fetch the course data from the server, which would now show `isPurchased: true`.
+    setCourse(prevCourse => ({
+      ...prevCourse,
+      isPurchased: true,
+      lessons: prevCourse.lessons.map(l => ({ ...l, locked: false }))
+    }));
+    setIsPaywallOpen(false);
   }
 
   const completedLessons = course.lessons.filter(l => l.completed).length;
@@ -85,6 +118,13 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
   }
 
   return (
+    <>
+    <PaywallDialog 
+        isOpen={isPaywallOpen}
+        onOpenChange={setIsPaywallOpen}
+        onConfirm={handlePaymentSuccess}
+        courseTitle={course.title}
+    />
     <div className="flex w-full flex-col bg-background">
       <main className="flex-1 p-4 sm:px-6 md:p-8">
         <div className="mx-auto w-full max-w-screen-xl">
@@ -151,13 +191,10 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
                       {course.lessons.map(lesson => (
                         <div
                           key={lesson.id}
-                          className={`flex items-center gap-2 p-4 transition-colors ${activeLesson?.id === lesson.id ? 'bg-muted' : ''} ${lesson.locked ? 'opacity-50' : 'hover:bg-muted/50'}`}
+                           onClick={() => handleLessonSelect(lesson)}
+                          className={`flex items-center gap-2 border-b p-4 transition-colors ${activeLesson?.id === lesson.id ? 'bg-muted' : ''} ${lesson.locked ? 'cursor-pointer opacity-60 hover:bg-muted/50' : 'cursor-pointer hover:bg-muted/50'}`}
                         >
-                          <button
-                            disabled={lesson.locked}
-                            onClick={() => handleLessonSelect(lesson)}
-                            className="flex flex-1 items-center gap-4 text-left disabled:cursor-not-allowed"
-                          >
+                           <div className="flex flex-1 items-center gap-4 text-left">
                             <div>
                               {lesson.completed ? <CheckCircle2 className="h-6 w-6 text-green-500" /> : 
                               lesson.locked ? <Lock className="h-6 w-6 text-muted-foreground" /> :
@@ -167,11 +204,12 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
                               <p className="font-medium">{lesson.title}</p>
                               <p className="text-xs text-muted-foreground">{lesson.duration}</p>
                             </div>
-                          </button>
+                          </div>
                           {!lesson.locked && (
                             <Checkbox 
                                 checked={lesson.completed} 
                                 onCheckedChange={(checked) => handleCompleteLesson(lesson.id, !!checked)}
+                                onClick={(e) => e.stopPropagation()} // Prevent parent onClick from firing
                             />
                           )}
                         </div>
@@ -185,6 +223,7 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
         </div>
       </main>
     </div>
+    </>
   );
 }
 
