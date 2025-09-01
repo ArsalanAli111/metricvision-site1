@@ -21,7 +21,7 @@ import {
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle, Upload } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, Upload, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 
@@ -67,7 +67,7 @@ const courses = [
 export default function AdminCoursesPage() {
   return (
     <div className="flex-1 bg-muted/40">
-      <main className="p-4 sm:px-6 md:p-8">
+      <main className="flex-1 p-4 sm:px-6 md:p-8">
         <div className="mx-auto w-full max-w-screen-xl">
          <div className="mb-8">
             <h1 className="text-3xl font-bold tracking-tight">Courses</h1>
@@ -78,7 +78,7 @@ export default function AdminCoursesPage() {
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
               <div className="relative">
                  <Input placeholder="Search courses..." className="w-full sm:w-64 pl-10" />
-                 <MoreHorizontal className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+                 <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
               </div>
               <div className='flex gap-2 flex-wrap'>
                 <Button variant="outline">
