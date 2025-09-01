@@ -16,6 +16,8 @@ import {
   UserSquare,
   Shield,
 } from 'lucide-react';
+import { ThemeToggle } from '../admin/layout/header';
+import { DropdownMenuGroup } from '../ui/dropdown-menu';
 
 export function UserDropdown() {
   return (
@@ -29,7 +31,7 @@ export function UserDropdown() {
           <AvatarFallback>OM</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
+      <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuLabel>
             <div className="flex flex-col space-y-1">
                 <p className="text-sm font-medium leading-none">Olivia Martin</p>
@@ -39,6 +41,7 @@ export function UserDropdown() {
             </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        <DropdownMenuGroup>
         <DropdownMenuItem asChild>
           <Link href="/profile">
             <User className="mr-2 h-4 w-4" />
@@ -57,19 +60,27 @@ export function UserDropdown() {
             <span>Support</span>
           </Link>
         </DropdownMenuItem>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
-         <DropdownMenuLabel className='text-xs font-normal text-muted-foreground'>Roles</DropdownMenuLabel>
-         <DropdownMenuItem asChild>
-           <Link href="/instructor/dashboard">
-            <UserSquare className="mr-2 h-4 w-4" />
-            <span>Instructor Dashboard</span>
-          </Link>
-        </DropdownMenuItem>
-         <DropdownMenuItem asChild>
-           <Link href="/admin/dashboard">
-            <Shield className="mr-2 h-4 w-4" />
-            <span>Admin Panel</span>
-          </Link>
+         <DropdownMenuGroup>
+            <DropdownMenuLabel className='text-xs font-normal text-muted-foreground'>Roles</DropdownMenuLabel>
+            <DropdownMenuItem asChild>
+            <Link href="/instructor/dashboard">
+                <UserSquare className="mr-2 h-4 w-4" />
+                <span>Instructor Dashboard</span>
+            </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+            <Link href="/admin/dashboard">
+                <Shield className="mr-2 h-4 w-4" />
+                <span>Admin Panel</span>
+            </Link>
+            </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="flex items-center justify-between">
+            <span>Theme</span>
+            <ThemeToggle />
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem>

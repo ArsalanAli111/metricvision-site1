@@ -10,7 +10,6 @@ import {
   MessageSquare,
   BarChart2,
   Settings,
-  ChevronLeft,
   Sun,
   Moon,
 } from 'lucide-react';
@@ -27,9 +26,7 @@ const menuItems = [
   { name: 'Settings', href: '/admin/settings', icon: Settings },
 ];
 
-export function AdminHeader() {
-
-  const ThemeToggle = () => {
+export function ThemeToggle() {
     // Note: this is a static implementation for demo purposes.
     // A full implementation would require a theme provider.
     return (
@@ -39,8 +36,9 @@ export function AdminHeader() {
           <span className="sr-only">Toggle theme</span>
         </Button>
     )
-  }
+}
 
+export function AdminHeader() {
   return (
     <div className="w-full px-4 pt-4 sm:px-6 md:px-8">
       <header className="sticky top-4 z-30 mx-auto flex h-16 w-full max-w-screen-xl items-center gap-4 rounded-2xl border bg-card px-4 shadow-sm md:px-6">
@@ -62,13 +60,6 @@ export function AdminHeader() {
           ))}
         </nav>
         <div className="flex w-full items-center justify-end gap-2 md:ml-auto md:gap-2 lg:gap-4">
-          <ThemeToggle />
-          <Button asChild variant="outline" size="sm">
-            <Link href="/">
-              <ChevronLeft className="mr-2 h-4 w-4" />
-              Back to App
-            </Link>
-          </Button>
           <UserDropdown />
            <Sheet>
               <SheetTrigger asChild>
@@ -81,8 +72,8 @@ export function AdminHeader() {
                   <span className="sr-only">Toggle navigation menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left">
-                <nav className="grid gap-6 text-lg font-medium">
+              <SheetContent side="left" className="flex flex-col">
+                <nav className="grid flex-1 gap-6 text-lg font-medium">
                   <Link
                     href="/admin/dashboard"
                     className="flex items-center gap-2 text-lg font-semibold"
@@ -101,6 +92,9 @@ export function AdminHeader() {
                     </Link>
                   ))}
                 </nav>
+                <div className="mt-auto">
+                  <ThemeToggle />
+                </div>
               </SheetContent>
             </Sheet>
         </div>
