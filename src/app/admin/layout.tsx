@@ -9,7 +9,9 @@ export default function AdminLayout({
   return (
     <SidebarProvider>
       <div className="flex min-h-screen">
-        <AdminSidebar />
+        <div className="hidden md:block">
+            <AdminSidebar />
+        </div>
         <main className="flex-1">{children}</main>
       </div>
     </SidebarProvider>

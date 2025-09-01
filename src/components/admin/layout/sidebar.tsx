@@ -63,11 +63,11 @@ const menuItems = [
   },
 ];
 
-export function AdminSidebar() {
+export function AdminSidebar({ isMobile = false }) {
   const pathname = usePathname();
 
-  return (
-    <Sidebar>
+  const sidebarContent = (
+    <>
       <SidebarHeader>
         <div className="flex items-center gap-2">
           <Logo className="h-8 w-8 text-primary" />
@@ -81,7 +81,7 @@ export function AdminSidebar() {
               <Link href={item.href}>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
-                  tooltip={item.label}
+                  tooltip={isMobile ? undefined : item.label}
                 >
                   <item.icon className="h-5 w-5" />
                   <span>{item.label}</span>
@@ -95,7 +95,7 @@ export function AdminSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
              <Link href="/">
-                <SidebarMenuButton tooltip="Back to App">
+                <SidebarMenuButton tooltip={isMobile ? undefined : "Back to App"}>
                     <ChevronLeft className="h-5 w-5" />
                     <span>Back to App</span>
                 </SidebarMenuButton>
@@ -116,6 +116,16 @@ export function AdminSidebar() {
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
+    </>
+  );
+
+  if (isMobile) {
+    return sidebarContent;
+  }
+
+  return (
+    <Sidebar>
+      {sidebarContent}
     </Sidebar>
   );
 }
