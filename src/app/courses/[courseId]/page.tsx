@@ -62,6 +62,7 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
     // Simulate loading
     const timer = setTimeout(() => {
       // In a real app, you would fetch this data from your API
+      // The API should check the user's purchase status for this course.
       // const courseData = await fetch(`/api/courses/${params.courseId}`);
       // setCourse(await courseData.json());
 
@@ -99,14 +100,21 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
   }
 
   const handlePaymentSuccess = () => {
-    // In a real app, this would be triggered by a payment provider callback.
-    // This would re-fetch the course data from the server, which would now show `isPurchased: true`.
+    // This function is called after the simulated payment process.
+    // In a real app, this would re-fetch the course data from the server,
+    // which would now show `isPurchased: true` after the webhook has been processed.
+    console.log('Payment successful! Unlocking course...');
     setCourse(prevCourse => ({
       ...prevCourse,
       isPurchased: true,
       lessons: prevCourse.lessons.map(l => ({ ...l, locked: false }))
     }));
     setIsPaywallOpen(false);
+    // Optionally, navigate to the first newly unlocked lesson
+    const firstUnlockedLesson = course.lessons[FREE_LESSON_COUNT];
+    if (firstUnlockedLesson) {
+        setActiveLesson({ ...firstUnlockedLesson, locked: false });
+    }
   }
 
   const completedLessons = course.lessons.filter(l => l.completed).length;
@@ -124,6 +132,7 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
         onOpenChange={setIsPaywallOpen}
         onConfirm={handlePaymentSuccess}
         courseTitle={course.title}
+        courseId={course.id}
     />
     <div className="flex w-full flex-col bg-background">
       <main className="flex-1 p-4 sm:px-6 md:p-8">
