@@ -22,7 +22,7 @@ export default function DashboardPage() {
               <Schedule />
             </div>
 
-            <div className="grid auto-rows-max items-start gap-4 md:gap-8 md:col-span-2 lg:col-span-1">
+            <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-1">
               <GroupCourse />
             </div>
           </div>
