@@ -22,42 +22,25 @@ import {
 } from 'date-fns';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-const schedule = {
-  '23': [
-    {
-      time: '10:00 - 11:00',
-      course: 'Spanish B2',
-      level: 'Advanced',
-      mentorAvatar: 'https://picsum.photos/id/1027/100/100',
-      mentorName: 'Maria Garcia',
-      bgColor: 'bg-purple-100 dark:bg-purple-900/40',
-      borderColor: 'border-purple-500',
-    },
-  ],
-  '25': [
-    {
-      time: '14:30 - 15:30',
-      course: 'French A1',
-      level: 'Beginner',
-      mentorAvatar: 'https://picsum.photos/id/1005/100/100',
-      mentorName: 'Jean Dupont',
-      bgColor: 'bg-blue-100 dark:bg-blue-900/40',
-      borderColor: 'border-blue-500',
-    },
-    {
-      time: '16:00 - 17:00',
-      course: 'German B1',
-      level: 'Intermediate',
-      mentorAvatar: 'https://picsum.photos/id/1011/100/100',
-      mentorName: 'Klaus Mueller',
-      bgColor: 'bg-green-100 dark:bg-green-900/40',
-      borderColor: 'border-green-500',
-    },
-  ],
-};
+export interface ScheduleItem {
+  id: string;
+  day: string;
+  time: string;
+  course: string;
+  level: string;
+  mentorAvatar: string;
+  mentorName: string;
+  bgColor: string;
+  borderColor: string;
+}
+
+interface CalendarViewProps {
+  events: ScheduleItem[];
+  onEventClick: (event: ScheduleItem) => void;
+}
 
 
-export function CalendarView() {
+export function CalendarView({ events, onEventClick }: CalendarViewProps) {
   const [currentDate, setCurrentDate] = React.useState(new Date());
   const timeSlots = Array.from({ length: 12 }, (_, i) => `${8 + i}:00`);
   const isMobile = useIsMobile();
@@ -144,9 +127,10 @@ export function CalendarView() {
               
               {/* Scheduled Items */}
               <div className="absolute top-20 left-0 right-0 bottom-0 p-2">
-              {(schedule[day.date.toString()] || []).map((item) => (
+              {events.filter(e => e.day === day.date).map((item) => (
                 <Card
-                  key={item.course}
+                  key={item.id}
+                  onClick={() => onEventClick(item)}
                   className={cn(
                     'absolute w-[calc(100%-1rem)] cursor-pointer overflow-hidden rounded-lg border-l-4 p-3 shadow-md transition-all hover:shadow-xl',
                     item.bgColor,
