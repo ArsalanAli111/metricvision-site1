@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -7,7 +8,6 @@ import {
   BookOpen,
   Calendar,
   MessageSquare,
-  ChevronLeft,
 } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { UserDropdown } from '@/components/layout/user-dropdown';
@@ -43,12 +43,6 @@ export function InstructorHeader() {
         </nav>
         <div className="flex w-full items-center justify-end gap-2 md:ml-auto md:gap-2 lg:gap-4">
            <NotificationsDropdown />
-          <Button asChild variant="outline" size="sm">
-            <Link href="/">
-              <ChevronLeft className="mr-2 h-4 w-4" />
-              Student View
-            </Link>
-          </Button>
           <UserDropdown />
            <Sheet>
               <SheetTrigger asChild>
