@@ -24,60 +24,44 @@ import { Search, Download, Award } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-const myCourses = [
-  {
-    title: 'Advanced Spanish: Conversation Practice',
-    instructor: 'Maria Garcia',
-    avatar: 'https://picsum.photos/id/1027/100/100',
-    progress: 75,
-    image: 'https://picsum.photos/seed/course1/600/400',
-    imageHint: 'spain architecture',
-  },
-  {
-    title: 'Beginner French: Fundamentals',
-    instructor: 'Jean Dupont',
-    avatar: 'https://picsum.photos/id/1005/100/100',
-    progress: 30,
-    image: 'https://picsum.photos/seed/course2/600/400',
-    imageHint: 'paris eiffel tower',
-  },
+const instructors = [
+    { id: 'inst_1', name: 'Maria Garcia', avatar: 'https://picsum.photos/id/1027/100/100' },
+    { id: 'inst_2', name: 'Jean Dupont', avatar: 'https://picsum.photos/id/1005/100/100' },
+    { id: 'inst_3', name: 'Klaus Mueller', avatar: 'https://picsum.photos/id/1011/100/100' },
+    { id: 'inst_4', name: 'Giulia Rossi', avatar: 'https://picsum.photos/id/1025/100/100' },
+    { id: 'inst_5', name: 'Yuki Tanaka', avatar: 'https://picsum.photos/id/1035/100/100' },
 ];
 
-const allCourses = [
-    ...myCourses,
-  {
-    title: 'Intermediate German: Grammar and Vocabulary',
-    instructor: 'Klaus Mueller',
-    avatar: 'https://picsum.photos/id/1011/100/100',
-    progress: 0,
-    image: 'https://picsum.photos/seed/course3/600/400',
-    imageHint: 'germany castle',
-  },
-  {
-    title: 'Italian for Travelers',
-    instructor: 'Giulia Rossi',
-    avatar: 'https://picsum.photos/id/1025/100/100',
-    progress: 0,
-    image: 'https://picsum.photos/seed/course4/600/400',
-    imageHint: 'italy coast',
-  },
-    {
-    title: 'Japanese N5: Introduction to Kanji',
-    instructor: 'Yuki Tanaka',
-    avatar: 'https://picsum.photos/id/1035/100/100',
-    progress: 0,
-    image: 'https://picsum.photos/seed/course5/600/400',
-    imageHint: 'japan temple',
-  },
-    {
-    title: 'Mandarin Chinese: Tones and Pinyin',
-    instructor: 'Li Wei',
-    avatar: 'https://picsum.photos/id/1045/100/100',
-    progress: 0,
-    image: 'https://picsum.photos/seed/course6/600/400',
-    imageHint: 'china great wall',
-  },
-];
+const allCourses = Array.from({ length: 20 }, (_, i) => {
+    const instructor = instructors[i % instructors.length];
+    return {
+        id: `course_${i + 1}`,
+        title: `Language Course ${i + 1}`,
+        instructor: instructor.name,
+        instructorId: instructor.id,
+        avatar: instructor.avatar,
+        progress: 0, // Default progress for courses not yet taken
+        image: `https://picsum.photos/seed/course${i+1}/600/400`,
+        imageHint: 'language education',
+    };
+});
+
+// Simulate 20 enrollments for a sample learner
+const enrolledCourseIds = ['course_1', 'course_4', 'course_7', 'course_12', 'course_18'];
+const myCourses = allCourses
+    .filter(course => enrolledCourseIds.includes(course.id))
+    .map(course => ({ ...course, progress: Math.floor(Math.random() * 80) + 10 })); // Assign random progress
+
+// Update progress for enrolled courses in the main list
+enrolledCourseIds.forEach(id => {
+    const courseIndex = allCourses.findIndex(c => c.id === id);
+    if(courseIndex !== -1) {
+        const myCourse = myCourses.find(mc => mc.id === id);
+        if(myCourse) {
+           allCourses[courseIndex].progress = myCourse.progress;
+        }
+    }
+});
 
 
 const certificates = [
@@ -125,7 +109,7 @@ export default function CoursesPage() {
             <TabsContent value="my-courses">
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {myCourses.map((course) => (
-                      <Card key={course.title} className="flex flex-col overflow-hidden rounded-2xl shadow-sm transition-all hover:shadow-lg">
+                      <Card key={course.id} className="flex flex-col overflow-hidden rounded-2xl shadow-sm transition-all hover:shadow-lg">
                         <CardHeader className="relative h-48 w-full p-0">
                           <Image
                             src={course.image}
@@ -221,7 +205,7 @@ export default function CoursesPage() {
                 {/* Course Grid */}
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
                     {allCourses.map((course) => (
-                      <Card key={course.title} className="flex flex-col overflow-hidden rounded-2xl shadow-sm transition-all hover:shadow-lg">
+                      <Card key={course.id} className="flex flex-col overflow-hidden rounded-2xl shadow-sm transition-all hover:shadow-lg">
                         <CardHeader className="relative h-48 w-full p-0">
                           <Image
                             src={course.image}

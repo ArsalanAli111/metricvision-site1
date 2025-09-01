@@ -26,44 +26,29 @@ import { MoreHorizontal, PlusCircle, Upload, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 
-const courses = [
-  {
-    title: 'Advanced Spanish: Conversation Practice',
-    instructor: 'Maria Garcia',
-    enrollments: 128,
-    status: 'Published',
-    created: '2023-08-15',
-    image: 'https://picsum.photos/seed/course1/600/400',
-    imageHint: 'spain architecture',
-  },
-  {
-    title: 'Beginner French: Fundamentals',
-    instructor: 'Jean Dupont',
-    enrollments: 256,
-    status: 'Published',
-    created: '2023-09-01',
-    image: 'https://picsum.photos/seed/course2/600/400',
-    imageHint: 'paris eiffel tower',
-  },
-  {
-    title: 'Intermediate German: Grammar and Vocabulary',
-    instructor: 'Klaus Mueller',
-    enrollments: 95,
-    status: 'Draft',
-    created: '2024-01-20',
-    image: 'https://picsum.photos/seed/course3/600/400',
-    imageHint: 'germany castle',
-  },
-  {
-    title: 'Italian for Travelers',
-    instructor: 'Giulia Rossi',
-    enrollments: 312,
-    status: 'Published',
-    created: '2023-07-10',
-    image: 'https://picsum.photos/seed/course4/600/400',
-    imageHint: 'italy coast',
-  },
+const instructors = [
+    { id: 'inst_1', name: 'Maria Garcia' },
+    { id: 'inst_2', name: 'Jean Dupont' },
+    { id: 'inst_3', name: 'Klaus Mueller' },
+    { id: 'inst_4', name: 'Giulia Rossi' },
+    { id: 'inst_5', name: 'Yuki Tanaka' },
 ];
+
+const courses = Array.from({ length: 20 }, (_, i) => {
+    const instructor = instructors[i % instructors.length];
+    return {
+        id: `course_${i + 1}`,
+        title: `Language Course ${i + 1}`,
+        instructor: instructor.name,
+        instructorId: instructor.id,
+        enrollments: Math.floor(Math.random() * 200) + 50,
+        status: Math.random() > 0.3 ? 'Published' : 'Draft',
+        created: `2023-10-${String(i + 1).padStart(2, '0')}`,
+        image: `https://picsum.photos/seed/course${i+1}/600/400`,
+        imageHint: 'language education',
+    };
+});
+
 
 export default function AdminCoursesPage() {
   return (
@@ -112,7 +97,7 @@ export default function AdminCoursesPage() {
               </TableHeader>
               <TableBody>
                 {courses.map((course) => (
-                  <TableRow key={course.title}>
+                  <TableRow key={course.id}>
                     <TableCell>
                       <Checkbox />
                     </TableCell>

@@ -26,48 +26,48 @@ import { MoreHorizontal, PlusCircle, Search, Upload } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 
-const users = [
-  {
-    name: 'Olivia Martin',
-    email: 'olivia.martin@example.com',
-    role: 'Student',
-    status: 'Active',
-    lastLogin: '2024-10-25 10:30 AM',
-    avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704d',
-  },
-  {
-    name: 'Maria Garcia',
-    email: 'maria.garcia@example.com',
-    role: 'Instructor',
-    status: 'Active',
-    lastLogin: '2024-10-25 09:15 AM',
-    avatar: 'https://picsum.photos/id/1027/100/100',
-  },
-  {
-    name: 'Klaus Mueller',
-    email: 'klaus.mueller@example.com',
-    role: 'Student',
-    status: 'Inactive',
-    lastLogin: '2024-09-12 03:45 PM',
-    avatar: 'https://picsum.photos/id/1011/100/100',
-  },
-  {
-    name: 'Jean Dupont',
-    email: 'jean.dupont@example.com',
-    role: 'Instructor',
-    status: 'Active',
-    lastLogin: '2024-10-24 08:00 AM',
-    avatar: 'https://picsum.photos/id/1005/100/100',
-  },
-    {
-    name: 'Yuki Tanaka',
-    email: 'yuki.tanaka@example.com',
-    role: 'Student',
-    status: 'Active',
-    lastLogin: '2024-10-25 11:00 AM',
-    avatar: 'https://picsum.photos/id/1035/100/100',
-  },
-];
+const generateDummyUsers = () => {
+    const users = [];
+    // 1 Admin
+    users.push({
+        id: 'user_admin_1',
+        name: 'Admin User',
+        email: 'admin@example.com',
+        role: 'Admin',
+        status: 'Active',
+        lastLogin: '2024-10-26 09:00 AM',
+        avatar: 'https://i.pravatar.cc/150?u=admin',
+    });
+
+    // 5 Instructors
+    for (let i = 1; i <= 5; i++) {
+        users.push({
+            id: `user_inst_${i}`,
+            name: `Instructor ${i}`,
+            email: `instructor${i}@example.com`,
+            role: 'Instructor',
+            status: Math.random() > 0.2 ? 'Active' : 'Inactive',
+            lastLogin: `2024-10-25 10:${i}0 AM`,
+            avatar: `https://i.pravatar.cc/150?u=instructor${i}`,
+        });
+    }
+
+    // 14 Learners
+    for (let i = 1; i <= 14; i++) {
+        users.push({
+            id: `user_learn_${i}`,
+            name: `Learner ${i}`,
+            email: `learner${i}@example.com`,
+            role: 'Student',
+            status: Math.random() > 0.1 ? 'Active' : 'Inactive',
+            lastLogin: `2024-10-24 08:${i}0 AM`,
+            avatar: `https://i.pravatar.cc/150?u=learner${i}`,
+        });
+    }
+    return users;
+};
+
+const users = generateDummyUsers();
 
 export default function AdminUsersPage() {
   return (
@@ -113,7 +113,7 @@ export default function AdminUsersPage() {
                         </TableHeader>
                         <TableBody>
                             {users.map((user) => (
-                            <TableRow key={user.email}>
+                            <TableRow key={user.id}>
                                 <TableCell>
                                     <Checkbox />
                                 </TableCell>

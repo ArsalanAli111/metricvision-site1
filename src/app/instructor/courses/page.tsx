@@ -27,35 +27,31 @@ import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Progress } from '@/components/ui/progress';
 
-const myCourses = [
-  {
-    title: 'Advanced Spanish: Conversation Practice',
-    students: 128,
-    avgProgress: 68,
-    status: 'Published',
-    created: '2023-08-15',
-    image: 'https://picsum.photos/seed/course1/600/400',
-    imageHint: 'spain architecture',
-  },
-  {
-    title: 'Beginner French: Fundamentals',
-    students: 256,
-    avgProgress: 45,
-    status: 'Published',
-    created: '2023-09-01',
-    image: 'https://picsum.photos/seed/course2/600/400',
-    imageHint: 'paris eiffel tower',
-  },
-  {
-    title: 'Japanese N5: Introduction to Kanji',
-    students: 85,
-    avgProgress: 25,
-    status: 'Draft',
-    created: '2024-02-10',
-    image: 'https://picsum.photos/seed/course5/600/400',
-    imageHint: 'japan temple',
-  },
-];
+const instructorId = 'inst_1'; // Sample instructor ID for demonstration
+
+const allCourses = Array.from({ length: 20 }, (_, i) => {
+    const instructors = [
+        { id: 'inst_1', name: 'Maria Garcia' },
+        { id: 'inst_2', name: 'Jean Dupont' },
+        { id: 'inst_3', name: 'Klaus Mueller' },
+        { id: 'inst_4', name: 'Giulia Rossi' },
+        { id: 'inst_5', name: 'Yuki Tanaka' },
+    ];
+    const instructor = instructors[i % instructors.length];
+    return {
+        id: `course_${i + 1}`,
+        title: `Language Course ${i + 1}`,
+        instructorId: instructor.id,
+        students: Math.floor(Math.random() * 200) + 50,
+        avgProgress: Math.floor(Math.random() * 100),
+        status: Math.random() > 0.3 ? 'Published' : 'Draft',
+        created: `2023-10-${String(i + 1).padStart(2, '0')}`,
+        image: `https://picsum.photos/seed/course${i+1}/600/400`,
+        imageHint: 'language education',
+    };
+});
+
+const myCourses = allCourses.filter(course => course.instructorId === instructorId);
 
 export default function InstructorCoursesPage() {
   return (
@@ -102,7 +98,7 @@ export default function InstructorCoursesPage() {
                 </TableHeader>
                 <TableBody>
                   {myCourses.map((course) => (
-                    <TableRow key={course.title}>
+                    <TableRow key={course.id}>
                       <TableCell>
                         <Checkbox />
                       </TableCell>
