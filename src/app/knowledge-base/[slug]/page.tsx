@@ -6,7 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { getArticle, getRelatedArticles } from '@/lib/kb-articles';
+import { getArticle, getRelatedArticles } from '@/lib/kb-articles.tsx';
 import { ArrowLeft, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';

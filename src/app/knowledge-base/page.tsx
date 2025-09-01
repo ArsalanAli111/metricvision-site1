@@ -8,7 +8,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { knowledgeBaseSections } from '@/lib/kb-articles';
+import { knowledgeBaseSections } from '@/lib/kb-articles.tsx';
 import { FileText, Search } from 'lucide-react';
 import Link from 'next/link';
 
