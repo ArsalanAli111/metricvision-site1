@@ -6,17 +6,17 @@ import { Menu, Search, Bell, BookOpen, LayoutDashboard, Calendar, MessageSquare,
 import { Logo } from '@/components/icons';
 
 const menuItems = [
-  { name: 'Courses', href: '#', icon: BookOpen },
-  { name: 'Dashboard', href: '#', icon: LayoutDashboard },
-  { name: 'Schedule', href: '#', icon: Calendar },
-  { name: 'Message', href: '#', icon: MessageSquare },
-  { name: 'Support', href: '#', icon: LifeBuoy },
+  { name: 'Dashboard', href: '/', icon: LayoutDashboard },
+  { name: 'Courses', href: '/courses', icon: BookOpen },
+  { name: 'Schedule', href: '/schedule', icon: Calendar },
+  { name: 'Message', href: '/message', icon: MessageSquare },
+  { name: 'Support', href: '/support', icon: LifeBuoy },
 ];
 
 export function Header() {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-white px-4 md:px-6">
-      <Link href="#" className="flex items-center gap-2 font-semibold">
+      <Link href="/" className="flex items-center gap-2 font-semibold">
         <Logo className="h-8 w-8 text-primary" />
         <span className="hidden text-lg font-bold md:inline-block">LangLearn</span>
       </Link>
@@ -57,7 +57,7 @@ export function Header() {
         </SheetTrigger>
         <SheetContent side="left">
           <nav className="grid gap-6 text-lg font-medium">
-            <Link href="#" className="flex items-center gap-2 text-lg font-semibold">
+            <Link href="/" className="flex items-center gap-2 text-lg font-semibold">
               <Logo className="h-6 w-6" />
               <span className="sr-only">LangLearn</span>
             </Link>
