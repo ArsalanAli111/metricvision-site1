@@ -17,10 +17,10 @@ export default function DashboardPage() {
           </div>
           <div className="grid gap-4">
             <ProgressStats />
-            <GroupCourse />
           </div>
           <div className="grid gap-4">
             <Schedule />
+            <GroupCourse />
           </div>
         </div>
       </main>
