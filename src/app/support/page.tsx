@@ -99,7 +99,7 @@ const sections = [
 
 export default function SupportPage() {
   return (
-    <div className="flex min-h-screen w-full flex-col bg-muted/40">
+    <div className="flex min-h-screen w-full flex-col bg-background">
       <Header />
       <main className="flex-1 p-4 sm:px-6 md:gap-8 md:p-8">
         <div className="mx-auto w-full max-w-screen-xl">
@@ -113,7 +113,7 @@ export default function SupportPage() {
             <div className="relative mx-auto mt-8 max-w-2xl">
               <Input
                 placeholder="Search for articles..."
-                className="h-12 rounded-full bg-background/60 pl-12 text-base"
+                className="h-12 rounded-full bg-muted/50 pl-12 text-base"
               />
               <Search className="absolute left-4 top-1/2 h-6 w-6 -translate-y-1/2 text-muted-foreground" />
             </div>
@@ -152,7 +152,7 @@ export default function SupportPage() {
                           <AccordionTrigger className="text-left font-semibold hover:no-underline">
                             {subtopic.title}
                           </AccordionTrigger>
-                          <AccordionContent className="prose prose-sm max-w-none dark:prose-invert">
+                          <AccordionContent className="prose prose-sm max-w-none text-muted-foreground">
                             <p>
                               Detailed content for &quot;{subtopic.title}
                               &quot; would go here. This includes

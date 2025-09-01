@@ -6,15 +6,16 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { useIsMobile } from '@/hooks/use-mobile';
 
-const daysOfWeek = [
+const allDays = [
+  { name: 'Sun', date: 20, isToday: false },
   { name: 'Mon', date: 21, isToday: false },
   { name: 'Tue', date: 22, isToday: false },
   { name: 'Wed', date: 23, isToday: true },
   { name: 'Thu', date: 24, isToday: false },
   { name: 'Fri', date: 25, isToday: false },
   { name: 'Sat', date: 26, isToday: false },
-  { name: 'Sun', date: 27, isToday: false },
 ];
 
 const schedule = {
@@ -25,7 +26,7 @@ const schedule = {
       level: 'Advanced',
       mentorAvatar: 'https://picsum.photos/id/1027/100/100',
       mentorName: 'Maria Garcia',
-      bgColor: 'bg-purple-100',
+      bgColor: 'bg-purple-50',
       borderColor: 'border-purple-500',
     },
   ],
@@ -36,7 +37,7 @@ const schedule = {
       level: 'Beginner',
       mentorAvatar: 'https://picsum.photos/id/1005/100/100',
       mentorName: 'Jean Dupont',
-      bgColor: 'bg-blue-100',
+      bgColor: 'bg-blue-50',
       borderColor: 'border-blue-500',
     },
     {
@@ -45,7 +46,7 @@ const schedule = {
       level: 'Intermediate',
       mentorAvatar: 'https://picsum.photos/id/1011/100/100',
       mentorName: 'Klaus Mueller',
-      bgColor: 'bg-green-100',
+      bgColor: 'bg-green-50',
       borderColor: 'border-green-500',
     },
   ],
@@ -53,6 +54,18 @@ const schedule = {
 
 export function CalendarView() {
   const timeSlots = Array.from({ length: 12 }, (_, i) => `${8 + i}:00`);
+  const isMobile = useIsMobile();
+  
+  const todayIndex = allDays.findIndex(d => d.isToday);
+  let daysOfWeek = allDays;
+  if(isMobile) {
+    if (todayIndex > -1 && todayIndex < allDays.length - 2) {
+       daysOfWeek = allDays.slice(todayIndex, todayIndex + 3);
+    } else {
+        daysOfWeek = allDays.slice(0,3);
+    }
+  }
+
 
   return (
     <Card className="rounded-2xl shadow-sm">
@@ -95,8 +108,8 @@ export function CalendarView() {
                   }}
                 >
                   <div className="flex h-full flex-col">
-                    <p className="text-xs font-semibold">{item.time}</p>
-                    <p className="font-bold">{item.course}</p>
+                    <p className="text-xs font-semibold text-foreground/80">{item.time}</p>
+                    <p className="font-bold text-foreground">{item.course}</p>
                     <div className="mt-auto flex items-center justify-between">
                       <Badge variant="secondary" className="font-normal">{item.level}</Badge>
                        <Avatar className="h-6 w-6">

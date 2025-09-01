@@ -15,7 +15,7 @@ import { Switch } from '@/components/ui/switch';
 
 export default function SettingsPage() {
   return (
-    <div className="flex min-h-screen w-full flex-col bg-muted/40">
+    <div className="flex min-h-screen w-full flex-col bg-background">
       <Header />
       <main className="flex-1 p-4 sm:px-6 md:gap-8 md:p-8">
         <div className="mx-auto w-full max-w-screen-md">
@@ -84,7 +84,7 @@ export default function SettingsPage() {
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                     <Label htmlFor="theme">Theme</Label>
-                    <Select defaultValue="system">
+                    <Select defaultValue="light">
                         <SelectTrigger>
                             <SelectValue placeholder="Select theme" />
                         </SelectTrigger>
