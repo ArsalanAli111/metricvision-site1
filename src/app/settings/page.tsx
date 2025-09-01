@@ -18,6 +18,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useTheme } from 'next-themes';
 
 interface SettingsData {
   notifications: {
@@ -28,13 +29,13 @@ interface SettingsData {
     courseUpdates: boolean;
   };
   appearance: {
-    theme: 'light' | 'dark' | 'system';
     language: 'en' | 'es' | 'fr';
   };
 }
 
 export default function SettingsPage() {
   const { toast } = useToast();
+  const { theme, setTheme } = useTheme();
   const [isLoading, setIsLoading] = React.useState(true);
   const [settings, setSettings] = React.useState<SettingsData | null>(null);
 
@@ -50,7 +51,6 @@ export default function SettingsPage() {
           courseUpdates: false,
         },
         appearance: {
-          theme: 'light',
           language: 'en',
         },
       });
@@ -140,9 +140,13 @@ export default function SettingsPage() {
                   <CardContent className="space-y-4">
                     <div className="space-y-2">
                       <Label htmlFor="theme">Theme</Label>
-                      <Select value={settings.appearance.theme} onValueChange={(v) => setSettings(s => s && {...s, appearance: {...s.appearance, theme: v as any}})}>
+                      <Select value={theme} onValueChange={setTheme}>
                         <SelectTrigger><SelectValue placeholder="Select theme" /></SelectTrigger>
-                        <SelectContent><SelectItem value="light">Light</SelectItem><SelectItem value="dark">Dark</SelectItem><SelectItem value="system">System</SelectItem></SelectContent>
+                        <SelectContent>
+                            <SelectItem value="light">Light</SelectItem>
+                            <SelectItem value="dark">Dark</SelectItem>
+                            <SelectItem value="system">System</SelectItem>
+                        </SelectContent>
                       </Select>
                     </div>
                     <div className="space-y-2">

@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { Be_Vietnam_Pro } from 'next/font/google';
 import { Footer } from '@/components/layout/footer';
 import { AuthProvider } from '@/context/auth-context';
+import { ThemeProvider } from '@/context/theme-provider';
 
 const beVietnamPro = Be_Vietnam_Pro({
   weight: ['400', '500', '600', '700'],
@@ -24,13 +25,20 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${beVietnamPro.className} antialiased flex flex-col min-h-screen`}>
-        <AuthProvider>
-            <div className="flex-grow">
-                {children}
-            </div>
-            <Footer />
-            <Toaster />
-        </AuthProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <AuthProvider>
+              <div className="flex-grow">
+                  {children}
+              </div>
+              <Footer />
+              <Toaster />
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

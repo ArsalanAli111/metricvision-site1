@@ -20,7 +20,7 @@ import {
   Shield,
   LayoutDashboard
 } from 'lucide-react';
-import { ThemeToggle } from '../admin/layout/header';
+import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { DropdownMenuGroup } from '../ui/dropdown-menu';
 import { useAuth } from '@/context/auth-context';
 
@@ -104,7 +104,7 @@ export function UserDropdown() {
         )}
 
         <DropdownMenuSeparator />
-        <DropdownMenuItem className="flex items-center justify-between">
+        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="flex items-center justify-between">
             <span>Theme</span>
             <ThemeToggle />
         </DropdownMenuItem>

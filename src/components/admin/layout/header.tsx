@@ -11,11 +11,10 @@ import {
   MessageSquare,
   BarChart2,
   Settings,
-  Sun,
-  Moon,
 } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { UserDropdown } from '@/components/layout/user-dropdown';
+import { ThemeToggle } from '@/components/layout/theme-toggle';
 
 const menuItems = [
   { name: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
@@ -27,17 +26,6 @@ const menuItems = [
   { name: 'Settings', href: '/admin/settings', icon: Settings },
 ];
 
-export function ThemeToggle() {
-    // Note: this is a static implementation for demo purposes.
-    // A full implementation would require a theme provider.
-    return (
-       <Button variant="ghost" size="icon">
-          <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-          <span className="sr-only">Toggle theme</span>
-        </Button>
-    )
-}
 
 export function AdminHeader() {
   return (
