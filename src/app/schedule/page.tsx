@@ -30,24 +30,25 @@ export default function SchedulePage() {
             </div>
             
             <TabsContent value="week">
-                <div className="grid gap-8 md:grid-cols-[1fr_320px]">
-                    {/* Main Content: Calendar View */}
-                    <div className="grid auto-rows-max items-start gap-6">
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_auto]">
+                  <div className="min-w-0">
                     <CalendarView />
-                    </div>
+                  </div>
 
-                    {/* Right Sidebar */}
+                  {/* Right Sidebar */}
+                  <div className="w-full md:w-[320px] shrink-0">
                     <div className="grid auto-rows-max items-start gap-6">
-                    <Card className="rounded-2xl shadow-sm">
-                        <CardHeader>
-                        <CardTitle>Calendar</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                        <ScheduleCalendar />
-                        </CardContent>
-                    </Card>
-                    <UpcomingLessons />
+                      <Card className="rounded-2xl shadow-sm">
+                          <CardHeader>
+                          <CardTitle>Calendar</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                          <ScheduleCalendar />
+                          </CardContent>
+                      </Card>
+                      <UpcomingLessons />
                     </div>
+                  </div>
                 </div>
             </TabsContent>
              <TabsContent value="month">
