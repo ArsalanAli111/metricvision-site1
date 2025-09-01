@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import * as React from 'react';
@@ -26,6 +27,7 @@ import { Search, Download, Award } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Skeleton } from '@/components/ui/skeleton';
+import Link from 'next/link';
 
 // --- Mock Data Types ---
 interface Instructor {
@@ -144,7 +146,7 @@ export default function CoursesPage() {
   }
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background">
+    <div className="flex w-full flex-col bg-background">
       <main className="flex-1 p-4 sm:px-6 md:p-8">
         <div className="mx-auto w-full max-w-screen-xl">
           <div className="mb-8">
@@ -175,7 +177,11 @@ export default function CoursesPage() {
                             <Progress value={course.progress} className="h-2" />
                           </div>
                         </CardContent>
-                        <CardFooter className="p-4 pt-0"><Button className="w-full">Continue Learning</Button></CardFooter>
+                        <CardFooter className="p-4 pt-0">
+                          <Button asChild className="w-full">
+                            <Link href={`/courses/${course.id}`}>Continue Learning</Link>
+                          </Button>
+                        </CardFooter>
                       </Card>
                     ))}
                 </div>
