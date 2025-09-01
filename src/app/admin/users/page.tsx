@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -77,11 +78,15 @@ const generateDummyUsers = () => {
 type User = ReturnType<typeof generateDummyUsers>[0];
 
 export default function AdminUsersPage() {
-  const [users, setUsers] = React.useState<User[]>(generateDummyUsers);
+  const [users, setUsers] = React.useState<User[]>([]);
   const [selectedUser, setSelectedUser] = React.useState<User | null>(null);
   const [isFormOpen, setIsFormOpen] = React.useState(false);
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = React.useState(false);
   const { toast } = useToast();
+
+  React.useEffect(() => {
+    setUsers(generateDummyUsers());
+  }, []);
 
   const handleAddUser = () => {
     setSelectedUser(null);
