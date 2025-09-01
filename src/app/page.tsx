@@ -14,7 +14,7 @@ export default function DashboardPage() {
         <div className="mx-auto w-full max-w-screen-xl">
           <div className="mb-8">
             <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-            <p className="text-lg text-muted-foreground">Welcome back! Here's a summary of your activity.</p>
+            <p className="text-lg text-muted-foreground">Welcome back! Here&apos;s a summary of your activity.</p>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
             {/* Column 1 */}

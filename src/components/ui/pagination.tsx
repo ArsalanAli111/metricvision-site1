@@ -47,6 +47,7 @@ const PaginationLink = ({
   size = "icon",
   ...props
 }: PaginationLinkProps) => (
+  <PaginationItem>
     <Link
       aria-current={isActive ? "page" : undefined}
       className={cn(
@@ -58,6 +59,7 @@ const PaginationLink = ({
       )}
       {...props}
     />
+  </PaginationItem>
 )
 PaginationLink.displayName = "PaginationLink"
 
@@ -65,6 +67,7 @@ const PaginationPrevious = ({
   className,
   ...props
 }: React.ComponentProps<typeof PaginationLink>) => (
+  <PaginationItem>
     <PaginationLink
         aria-label="Go to previous page"
         size="default"
@@ -74,6 +77,7 @@ const PaginationPrevious = ({
         <ChevronLeft className="h-4 w-4" />
         <span>Previous</span>
     </PaginationLink>
+  </PaginationItem>
 )
 PaginationPrevious.displayName = "PaginationPrevious"
 
@@ -81,6 +85,7 @@ const PaginationNext = ({
   className,
   ...props
 }: React.ComponentProps<typeof PaginationLink>) => (
+  <PaginationItem>
     <PaginationLink
         aria-label="Go to next page"
         size="default"
@@ -90,6 +95,7 @@ const PaginationNext = ({
         <span>Next</span>
         <ChevronRight className="h-4 w-4" />
     </PaginationLink>
+  </PaginationItem>
 )
 PaginationNext.displayName = "PaginationNext"
 
