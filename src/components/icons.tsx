@@ -80,3 +80,24 @@ export function VrIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function MedalIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            {...props}
+        >
+            <path d="M12 15l-3-3-3 3 3 3 3-3zM9 12l3-3 3 3-3 3-3-3z" />
+            <path d="M12 22a8 8 0 100-16 8 8 0 000 16z" />
+            <path d="M12 22v-2" />
+        </svg>
+    )
+}

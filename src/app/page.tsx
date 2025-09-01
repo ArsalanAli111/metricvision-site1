@@ -4,6 +4,7 @@ import { PlatformStats } from '@/components/dashboard/platform-stats';
 import { RecentCourses } from '@/components/dashboard/recent-courses';
 import { UpcomingSchedule } from '@/components/dashboard/upcoming-schedule';
 import { Leaderboard } from '@/components/dashboard/leaderboard';
+import { Achievements } from '@/components/dashboard/achievements';
 
 export default function DashboardPage() {
   return (
@@ -24,6 +25,7 @@ export default function DashboardPage() {
             {/* Column 2 */}
             <div className="grid auto-rows-max items-start gap-6 md:gap-8 lg:col-span-1">
               <RecentCourses />
+              <Achievements />
             </div>
             {/* Column 3 */}
             <div className="grid auto-rows-max items-start gap-6 md:gap-8 lg:col-span-1">
