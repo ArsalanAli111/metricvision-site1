@@ -42,7 +42,7 @@ export function ActivityChart() {
           <p className="text-2xl font-bold text-primary">24.9 hrs</p>
         </div>
         <Select defaultValue="7">
-          <SelectTrigger className="w-[140px] rounded-full">
+          <SelectTrigger className="w-auto rounded-full sm:w-[140px]">
             <SelectValue placeholder="Select" />
           </SelectTrigger>
           <SelectContent>
