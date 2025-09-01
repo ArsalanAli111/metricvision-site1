@@ -128,17 +128,9 @@ export default function AdminDashboardPage() {
     <div className="flex-1 bg-muted/40">
       <main className="p-4 sm:px-6 md:p-8">
       <div className="mx-auto w-full max-w-screen-xl">
-          <div className="mb-8 flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
-              <p className="text-lg text-muted-foreground">Welcome back, Admin!</p>
-            </div>
-            <Button asChild variant="outline">
-              <Link href="/">
-                <ChevronLeft className="mr-2 h-4 w-4" />
-                Back to App
-              </Link>
-            </Button>
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
+            <p className="text-lg text-muted-foreground">Welcome back, Admin!</p>
           </div>
           <div className="grid gap-6">
             {/* Quick Stats */}
