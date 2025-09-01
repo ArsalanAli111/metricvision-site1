@@ -1,4 +1,7 @@
 
+'use client';
+
+import * as React from 'react';
 import {
   Card,
   CardContent,
@@ -23,8 +26,9 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { Skeleton } from '@/components/ui/skeleton';
 
-const stats = [
+const initialStats = [
   {
     title: 'Total Users',
     value: '1,250',
@@ -51,7 +55,7 @@ const stats = [
   },
 ];
 
-const recentActivities = [
+const initialRecentActivities = [
   {
     user: {
       name: 'Klaus Mueller',
@@ -90,7 +94,7 @@ const recentActivities = [
   },
 ];
 
-const trendingCourses = [
+const initialTrendingCourses = [
     {
         title: 'Italian for Travelers',
         instructor: 'Giulia Rossi',
@@ -108,6 +112,23 @@ const trendingCourses = [
 ]
 
 export default function AdminDashboardPage() {
+  const [isLoading, setIsLoading] = React.useState(true);
+  const [stats, setStats] = React.useState<typeof initialStats>([]);
+  const [recentActivities, setRecentActivities] = React.useState<typeof initialRecentActivities>([]);
+  const [trendingCourses, setTrendingCourses] = React.useState<typeof initialTrendingCourses>([]);
+
+  React.useEffect(() => {
+    // Simulate data fetching
+    const timer = setTimeout(() => {
+        setStats(initialStats);
+        setRecentActivities(initialRecentActivities);
+        setTrendingCourses(initialTrendingCourses);
+        setIsLoading(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="flex-1 bg-muted/40">
       <main className="p-4 sm:px-6 md:p-8">
@@ -127,22 +148,37 @@ export default function AdminDashboardPage() {
           <div className="grid gap-6">
             {/* Quick Stats */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {stats.map((stat) => (
-                <Card key={stat.title}>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">
-                      {stat.title}
-                    </CardTitle>
-                    <stat.icon className="h-5 w-5 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">{stat.value}</div>
-                    <p className="text-xs text-muted-foreground">
-                      {stat.change} from last month
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
+              {isLoading ? (
+                  Array.from({ length: 4 }).map((_, i) => (
+                    <Card key={i}>
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                           <Skeleton className="h-5 w-24" />
+                           <Skeleton className="h-5 w-5" />
+                        </CardHeader>
+                        <CardContent>
+                           <Skeleton className="h-7 w-16 mb-2" />
+                           <Skeleton className="h-4 w-32" />
+                        </CardContent>
+                    </Card>
+                  ))
+              ) : (
+                stats.map((stat) => (
+                    <Card key={stat.title}>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">
+                        {stat.title}
+                        </CardTitle>
+                        <stat.icon className="h-5 w-5 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">{stat.value}</div>
+                        <p className="text-xs text-muted-foreground">
+                        {stat.change} from last month
+                        </p>
+                    </CardContent>
+                    </Card>
+                ))
+              )}
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -155,25 +191,37 @@ export default function AdminDashboardPage() {
                   <CardTitle>Recent Activity</CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-4">
-                  {recentActivities.map((activity, index) => (
-                    <div key={index} className="flex items-center gap-4">
-                       <Avatar className="h-10 w-10">
-                            <AvatarImage src={activity.user.avatar} alt={activity.user.name} />
-                            <AvatarFallback>{activity.user.name.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                      <div className="flex-1">
-                        <p className="text-sm">
-                          <span className="font-semibold">
-                            {activity.user.name}
-                          </span>{' '}
-                          {activity.action}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {activity.time}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
+                  {isLoading ? (
+                    Array.from({length: 4}).map((_, i) => (
+                        <div key={i} className="flex items-center gap-4">
+                            <Skeleton className="h-10 w-10 rounded-full" />
+                            <div className="flex-1 space-y-1">
+                                <Skeleton className="h-4 w-full" />
+                                <Skeleton className="h-3 w-24" />
+                            </div>
+                        </div>
+                    ))
+                  ) : (
+                    recentActivities.map((activity, index) => (
+                        <div key={index} className="flex items-center gap-4">
+                        <Avatar className="h-10 w-10">
+                                <AvatarImage src={activity.user.avatar} alt={activity.user.name} />
+                                <AvatarFallback>{activity.user.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                        <div className="flex-1">
+                            <p className="text-sm">
+                            <span className="font-semibold">
+                                {activity.user.name}
+                            </span>{' '}
+                            {activity.action}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                            {activity.time}
+                            </p>
+                        </div>
+                        </div>
+                    ))
+                  )}
                 </CardContent>
               </Card>
             </div>
@@ -186,15 +234,27 @@ export default function AdminDashboardPage() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="grid gap-4">
-                        {trendingCourses.map(course => (
-                             <div key={course.title} className="flex items-center gap-4">
-                                <Image src={course.image} alt={course.title} width={100} height={60} className="rounded-md object-cover" data-ai-hint={course.imageHint} />
-                                <div className="flex-1">
-                                    <p className="font-semibold">{course.title}</p>
-                                    <p className="text-sm text-muted-foreground">{course.change}</p>
+                        {isLoading ? (
+                            Array.from({length: 2}).map((_, i) => (
+                                <div key={i} className="flex items-center gap-4">
+                                    <Skeleton className="h-[60px] w-[100px] rounded-md" />
+                                    <div className="flex-1 space-y-1">
+                                        <Skeleton className="h-5 w-3/4" />
+                                        <Skeleton className="h-4 w-1/2" />
+                                    </div>
                                 </div>
-                            </div>
-                        ))}
+                            ))
+                        ) : (
+                            trendingCourses.map(course => (
+                                <div key={course.title} className="flex items-center gap-4">
+                                    <Image src={course.image} alt={course.title} width={100} height={60} className="rounded-md object-cover" data-ai-hint={course.imageHint} />
+                                    <div className="flex-1">
+                                        <p className="font-semibold">{course.title}</p>
+                                        <p className="text-sm text-muted-foreground">{course.change}</p>
+                                    </div>
+                                </div>
+                            ))
+                        )}
                     </CardContent>
                 </Card>
                  <Card>
