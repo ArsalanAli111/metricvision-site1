@@ -1,4 +1,6 @@
+'use client';
 
+import * as React from 'react';
 import {
   Card,
   CardContent,
@@ -17,6 +19,7 @@ import {
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuLabel,
+    DropdownMenuSeparator,
     DropdownMenuTrigger,
   } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
@@ -25,6 +28,10 @@ import { Button } from '@/components/ui/button';
 import { MoreHorizontal, PlusCircle, Search, Upload } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
+import { UserFormDialog, UserFormValues } from '@/components/admin/users/user-form-dialog';
+import { DeleteUserDialog } from '@/components/admin/users/delete-user-dialog';
+import { useToast } from '@/hooks/use-toast';
+
 
 const generateDummyUsers = () => {
     const users = [];
@@ -67,10 +74,76 @@ const generateDummyUsers = () => {
     return users;
 };
 
-const users = generateDummyUsers();
+type User = ReturnType<typeof generateDummyUsers>[0];
 
 export default function AdminUsersPage() {
+  const [users, setUsers] = React.useState<User[]>(generateDummyUsers);
+  const [selectedUser, setSelectedUser] = React.useState<User | null>(null);
+  const [isFormOpen, setIsFormOpen] = React.useState(false);
+  const [isDeleteAlertOpen, setIsDeleteAlertOpen] = React.useState(false);
+  const { toast } = useToast();
+
+  const handleAddUser = () => {
+    setSelectedUser(null);
+    setIsFormOpen(true);
+  };
+
+  const handleEditUser = (user: User) => {
+    setSelectedUser(user);
+    setIsFormOpen(true);
+  };
+  
+  const handleDeleteUser = (user: User) => {
+    setSelectedUser(user);
+    setIsDeleteAlertOpen(true);
+  };
+
+  const onUserFormSave = (data: UserFormValues) => {
+    if (selectedUser) {
+        // Update user
+        setUsers(users.map(u => u.id === selectedUser.id ? { ...u, ...data, role: data.role as string } : u));
+        toast({ title: "User updated successfully!"});
+    } else {
+        // Add new user
+        const newUser: User = {
+            id: `user_new_${Date.now()}`,
+            ...data,
+            role: data.role as string,
+            status: 'Active',
+            lastLogin: new Date().toLocaleDateString(),
+            avatar: `https://i.pravatar.cc/150?u=${Date.now()}`
+        };
+        setUsers([newUser, ...users]);
+        toast({ title: "User created successfully!"});
+    }
+    setIsFormOpen(false);
+    setSelectedUser(null);
+  }
+
+  const onUserDelete = () => {
+    if (selectedUser) {
+        setUsers(users.filter(u => u.id !== selectedUser.id));
+        toast({ title: "User deleted successfully!", variant: 'destructive'});
+    }
+    setIsDeleteAlertOpen(false);
+    setSelectedUser(null);
+  }
+
+
   return (
+    <>
+    <UserFormDialog 
+        isOpen={isFormOpen} 
+        onOpenChange={setIsFormOpen}
+        onSave={onUserFormSave}
+        user={selectedUser}
+    />
+    <DeleteUserDialog
+        isOpen={isDeleteAlertOpen}
+        onOpenChange={setIsDeleteAlertOpen}
+        onDelete={onUserDelete}
+        user={selectedUser}
+    />
     <div className="flex-1 bg-muted/40">
       <main className="flex-1 p-4 sm:px-6 md:p-8">
         <div className="mx-auto w-full max-w-screen-xl">
@@ -90,7 +163,7 @@ export default function AdminUsersPage() {
                                 <Upload className="mr-2 h-5 w-5" />
                                 Export
                             </Button>
-                            <Button>
+                            <Button onClick={handleAddUser}>
                                 <PlusCircle className="mr-2 h-5 w-5" />
                                 Add User
                             </Button>
@@ -146,9 +219,10 @@ export default function AdminUsersPage() {
                                         </DropdownMenuTrigger>
                                         <DropdownMenuContent align="end">
                                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                            <DropdownMenuItem>Edit</DropdownMenuItem>
+                                            <DropdownMenuItem onSelect={() => handleEditUser(user)}>Edit</DropdownMenuItem>
                                             <DropdownMenuItem>View Logs</DropdownMenuItem>
-                                            <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                                            <DropdownMenuSeparator />
+                                            <DropdownMenuItem className="text-destructive" onSelect={() => handleDeleteUser(user)}>Delete</DropdownMenuItem>
                                         </DropdownMenuContent>
                                     </DropdownMenu>
                                 </TableCell>
@@ -161,5 +235,6 @@ export default function AdminUsersPage() {
         </div>
       </main>
     </div>
+    </>
   );
 }
