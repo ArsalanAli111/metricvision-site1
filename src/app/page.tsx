@@ -10,21 +10,18 @@ export default function DashboardPage() {
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
       <Header />
       <main className="flex-1 p-4 sm:px-6 md:p-8">
-        <div className="mx-auto grid w-full max-w-screen-xl items-start gap-8 grid-cols-1 lg:grid-cols-3">
-          {/* Left Column */}
+        <div className="mx-auto grid w-full max-w-screen-xl items-start gap-8 md:grid-cols-2 lg:grid-cols-3">
           <div className="grid auto-rows-max items-start gap-8">
             <ActivityChart />
             <PlatformStats />
           </div>
 
-          {/* Center Column */}
           <div className="grid auto-rows-max items-start gap-8">
             <ProgressStats />
             <Schedule />
           </div>
 
-          {/* Right Column */}
-          <div className="grid auto-rows-max items-start gap-8">
+          <div className="grid auto-rows-max items-start gap-8 md:col-span-2 lg:col-span-1">
             <GroupCourse />
           </div>
         </div>
