@@ -1,8 +1,10 @@
+
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   ChartContainer,
+  ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
 } from '@/components/ui/chart';
@@ -58,6 +60,11 @@ const platformUsageData = [
     { name: 'Mobile', value: 25, fill: 'hsl(var(--chart-2))' },
     { name: 'VR', value: 10, fill: 'hsl(var(--chart-3))' },
 ];
+const platformUsageChartConfig = {
+    value: { label: 'Platform Usage' },
+    ...Object.fromEntries(platformUsageData.map(d => [d.name, { label: d.name, color: d.fill }]))
+} satisfies ChartConfig;
+
 
 export default function AdminReportsPage() {
   return (
@@ -81,7 +88,7 @@ export default function AdminReportsPage() {
                         <BarChart data={userGrowthData} margin={{ top: 20, right: 20, left: -10, bottom: 0 }}>
                             <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
                             <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                            <Tooltip cursor={{ fill: 'hsl(var(--primary)/0.1)' }} content={<ChartTooltipContent indicator="dot" />} />
+                            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
                             <Bar dataKey="users" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} />
                         </BarChart>
                         </ResponsiveContainer>
@@ -102,7 +109,7 @@ export default function AdminReportsPage() {
                             <BarChart layout="vertical" data={courseCompletionData} margin={{ top: 0, right: 30, left: -20, bottom: 0 }}>
                                 <XAxis type="number" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}%`} />
                                 <YAxis type="category" dataKey="course" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} width={100} />
-                                <Tooltip cursor={{ fill: 'hsl(var(--primary)/0.1)' }} content={<ChartTooltipContent indicator="dot" />} />
+                                <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
                                 <Bar dataKey="value" radius={[0, 4, 4, 0]}>
                                     {courseCompletionData.map((entry, index) => (
                                         <Cell key={`cell-${index}`} fill={entry.fill} />
@@ -127,7 +134,7 @@ export default function AdminReportsPage() {
                         <BarChart data={revenueData} margin={{ top: 20, right: 20, left: -10, bottom: 0 }}>
                             <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
                             <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value/1000}k`} />
-                            <Tooltip cursor={{ fill: 'hsl(var(--primary)/0.1)' }} content={<ChartTooltipContent indicator="dot" />} />
+                            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
                             <Bar dataKey="revenue" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} />
                         </BarChart>
                         </ResponsiveContainer>
@@ -143,6 +150,7 @@ export default function AdminReportsPage() {
                 </CardHeader>
                 <CardContent className='flex justify-center'>
                     <div className="h-[300px] w-[300px]">
+                      <ChartContainer config={platformUsageChartConfig} className="h-full w-full">
                         <ResponsiveContainer width="100%" height="100%">
                             <PieChart>
                                 <Pie data={platformUsageData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={120} label>
@@ -150,9 +158,10 @@ export default function AdminReportsPage() {
                                         <Cell key={`cell-${index}`} fill={entry.fill} />
                                     ))}
                                 </Pie>
-                                <Tooltip content={<ChartTooltipContent indicator="dot" hideLabel />} />
+                                <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" hideLabel />} />
                             </PieChart>
                         </ResponsiveContainer>
+                      </ChartContainer>
                     </div>
                 </CardContent>
                 </Card>

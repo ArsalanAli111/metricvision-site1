@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -254,7 +255,7 @@ const ChartTooltipContent = React.forwardRef<
     )
   }
 )
-ChartTooltipContent.displayName = "ChartTooltip"
+ChartTooltipContent.displayName = "ChartTooltipContent"
 
 // Helper to extract item config from a payload.
 function getPayloadConfigFromPayload(
