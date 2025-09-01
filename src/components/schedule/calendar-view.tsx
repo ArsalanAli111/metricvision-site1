@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent } from '@/components/ui/card';
@@ -8,16 +9,18 @@ import { Button } from '@/components/ui/button';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
-
-const allDays = [
-  { name: 'Sun', date: 20, isToday: false },
-  { name: 'Mon', date: 21, isToday: false },
-  { name: 'Tue', date: 22, isToday: false },
-  { name: 'Wed', date: 23, isToday: true },
-  { name: 'Thu', date: 24, isToday: false },
-  { name: 'Fri', date: 25, isToday: false },
-  { name: 'Sat', date: 26, isToday: false },
-];
+import React from 'react';
+import {
+  addDays,
+  startOfWeek,
+  eachDayOfInterval,
+  format,
+  isToday,
+  subWeeks,
+  addWeeks,
+  endOfWeek,
+} from 'date-fns';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const schedule = {
   '23': [
@@ -53,24 +56,61 @@ const schedule = {
   ],
 };
 
+
 export function CalendarView() {
+  const [currentDate, setCurrentDate] = React.useState(new Date());
   const timeSlots = Array.from({ length: 12 }, (_, i) => `${8 + i}:00`);
   const isMobile = useIsMobile();
   
+  const start = startOfWeek(currentDate, { weekStartsOn: 0 }); // Sunday
+  const end = endOfWeek(currentDate, { weekStartsOn: 0 });
+  
+  const allDays = eachDayOfInterval({ start, end }).map(date => ({
+    date: format(date, 'd'),
+    name: format(date, 'E'),
+    isToday: isToday(date),
+    fullDate: date,
+  }));
+
   const todayIndex = allDays.findIndex(d => d.isToday);
   let daysOfWeek = allDays;
   if(isMobile) {
     if (todayIndex > -1 && todayIndex < allDays.length - 2) {
        daysOfWeek = allDays.slice(todayIndex, todayIndex + 3);
-    } else {
+    } else if (todayIndex > allDays.length - 3) {
+        daysOfWeek = allDays.slice(allDays.length - 3);
+    }
+     else {
         daysOfWeek = allDays.slice(0,3);
     }
+  }
+
+  const handlePrevWeek = () => {
+    setCurrentDate(subWeeks(currentDate, 1));
+  };
+
+  const handleNextWeek = () => {
+    setCurrentDate(addWeeks(currentDate, 1));
+  };
+  
+  const handleToday = () => {
+    setCurrentDate(new Date());
   }
 
 
   return (
     <Card className="rounded-2xl shadow-sm">
       <CardContent className="p-0">
+        <div className="flex items-center justify-between border-b p-4">
+            <div className="flex items-center gap-2">
+                <Button onClick={handleToday} variant="outline">Today</Button>
+                <Button onClick={handlePrevWeek} variant="ghost" size="icon"><ChevronLeft className="h-5 w-5" /></Button>
+                <Button onClick={handleNextWeek} variant="ghost" size="icon"><ChevronRight className="h-5 w-5" /></Button>
+            </div>
+            <h2 className="text-lg font-semibold">
+                {format(currentDate, 'MMMM yyyy')}
+            </h2>
+        </div>
         <ScrollArea className="w-full whitespace-nowrap">
         <div 
           className={cn(
@@ -79,7 +119,7 @@ export function CalendarView() {
           )}
         >
           {/* Time Gutter */}
-          <div className="flex flex-col border-r">
+          <div className="sticky left-0 z-10 flex flex-col border-r bg-background">
             <div className="h-20 border-b"></div>
             {timeSlots.map((time) => (
               <div key={time} className="relative flex h-24 items-center justify-center px-4">
@@ -90,7 +130,7 @@ export function CalendarView() {
 
           {/* Week Columns */}
           {daysOfWeek.map((day) => (
-            <div key={day.name} className="relative flex min-w-40 flex-col border-r last:border-r-0">
+            <div key={day.name+day.date} className="relative flex min-w-40 flex-col border-r last:border-r-0">
               <div className="flex h-20 flex-col items-center justify-center gap-1 border-b">
                 <span className="text-sm text-muted-foreground">{day.name}</span>
                 <span className={`flex h-8 w-8 items-center justify-center rounded-full text-base font-semibold ${day.isToday ? 'bg-primary text-primary-foreground' : ''}`}>
@@ -98,7 +138,7 @@ export function CalendarView() {
                 </span>
               </div>
                {/* Grid lines */}
-              {timeSlots.map((time, index) => (
+              {timeSlots.map((time) => (
                 <div key={`${day.date}-${time}`} className="h-24 border-b"></div>
               ))}
               
