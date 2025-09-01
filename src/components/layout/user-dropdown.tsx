@@ -1,3 +1,6 @@
+
+'use client';
+
 import Link from 'next/link';
 import {
   DropdownMenu,
@@ -18,8 +21,32 @@ import {
 } from 'lucide-react';
 import { ThemeToggle } from '../admin/layout/header';
 import { DropdownMenuGroup } from '../ui/dropdown-menu';
+import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
+import React from 'react';
 
 export function UserDropdown() {
+  const router = useRouter();
+  const { toast } = useToast();
+  const [user, setUser] = React.useState<{ email: string, role: string } | null>(null);
+
+  React.useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    }
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('user');
+    setUser(null);
+    toast({
+      title: "Logged Out",
+      description: "You have been successfully logged out.",
+    });
+    router.push('/login');
+  };
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -28,15 +55,15 @@ export function UserDropdown() {
             src="https://i.pravatar.cc/150?u=a042581f4e29026704d"
             alt="@shadcn"
           />
-          <AvatarFallback>OM</AvatarFallback>
+          <AvatarFallback>{user ? user.email.charAt(0).toUpperCase() : 'U'}</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuLabel>
             <div className="flex flex-col space-y-1">
-                <p className="text-sm font-medium leading-none">Olivia Martin</p>
+                <p className="text-sm font-medium leading-none">{user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : 'User'}</p>
                 <p className="text-xs leading-none text-muted-foreground">
-                olivia.martin@example.com
+                {user?.email || 'user@example.com'}
                 </p>
             </div>
         </DropdownMenuLabel>
@@ -83,7 +110,7 @@ export function UserDropdown() {
             <ThemeToggle />
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
+        <DropdownMenuItem onSelect={handleLogout}>
           <LogOut className="mr-2 h-4 w-4" />
           <span>Log out</span>
         </DropdownMenuItem>
