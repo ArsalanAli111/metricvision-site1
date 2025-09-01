@@ -1,5 +1,5 @@
 /**
- * @fileoverview This file initializes and configures the Genkit AI toolkit.
+ * @fileoverview This file initializes and aiconfigures the Genkit AI toolkit.
  * It sets up the necessary plugins, such as Google AI, and exports a
  * configured `ai` object for use throughout the application.
  *
