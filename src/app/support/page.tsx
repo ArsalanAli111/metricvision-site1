@@ -26,53 +26,67 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import Link from 'next/link';
+import { Input } from '@/components/ui/input';
 
-const faqSections = [
+const sections = [
   {
     value: 'getting-started',
     title: 'Getting Started',
     icon: LifeBuoy,
+    description: 'Step-by-step guides for new users.',
     subtopics: [
-      { title: 'Creating your LangLearn Account', slug: 'creating-your-account' },
-      { title: 'Navigating the Dashboard', slug: 'navigating-the-dashboard' },
-      { title: 'How to Enroll in Your First Course', slug: 'enrolling-in-a-course' },
+      { title: 'Creating your LangLearn Account' },
+      { title: 'Navigating the Dashboard' },
+      { title: 'How to Enroll in Your First Course' },
+      { title: 'Setting Up Your Profile' },
     ],
   },
   {
     value: 'account',
     title: 'Account',
     icon: User,
+    description: 'How to create, log in, and manage accounts.',
     subtopics: [
-      { title: 'Update Profile Information', slug: 'setting-up-your-profile' },
-      { title: 'Change Password', slug: 'changing-your-password' },
-      { title: 'Two-Factor Authentication', slug: 'enabling-2fa' },
+      { title: 'Update Profile Information' },
+      { title: 'Change Password' },
+      { title: 'Two-Factor Authentication' },
+      { title: 'Account Deactivation' },
     ],
   },
   {
     value: 'billing',
     title: 'Billing',
     icon: CreditCard,
+    description: 'Manage your subscription and payment details.',
     subtopics: [
-      { title: 'Payment Methods', slug: '#' },
-      { title: 'Invoice History', slug: '#' },
+      { title: 'Payment Methods' },
+      { title: 'Invoice History' },
+      { title: 'Subscription Plans' },
+      { title: 'Refund Requests' },
     ],
   },
   {
     value: 'courses',
     title: 'Courses',
     icon: BookOpen,
+    description: 'Everything about your learning experience.',
     subtopics: [
-      { title: 'Course Enrollment', slug: 'enrolling-in-a-course' },
-      { title: 'Progress Tracking', slug: '#' },
+      { title: 'Course Enrollment' },
+      { title: 'Progress Tracking' },
+      { title: 'Course Materials' },
+      { title: 'Certificate & Completion' },
     ],
   },
   {
     value: 'technical-issues',
     title: 'Technical Issues',
     icon: Settings,
+    description: 'Solutions for frequent problems.',
     subtopics: [
-      { title: 'Video Playback Issues', slug: 'video-playback-issues' },
-      { title: 'Reporting a Bug', slug: '#' },
+      { title: 'Reporting a Bug' },
+      { title: 'Troubleshooting App Errors' },
+      { title: 'Connectivity Issues' },
+      { title: 'Device Compatibility' },
     ],
   },
 ];
@@ -104,78 +118,58 @@ export default function SupportPage() {
       <Header />
       <main className="flex-1 p-4 sm:px-6 md:gap-8 md:p-8">
         <div className="mx-auto w-full max-w-screen-xl">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold tracking-tight">Support</h1>
-            <p className="text-lg text-muted-foreground">
-              Find answers to your questions or reach out to our support team.
+          <div className="mb-8 text-center">
+            <h1 className="text-4xl font-bold tracking-tight">Support Center</h1>
+            <p className="mt-2 text-lg text-muted-foreground">
+              Your one-stop resource for help and information.
             </p>
+            <div className="relative mx-auto mt-6 max-w-2xl">
+              <Input
+                placeholder="Search for articles..."
+                className="h-12 rounded-full bg-background/60 pl-12 text-base"
+              />
+              <Search className="absolute left-4 top-1/2 h-6 w-6 -translate-y-1/2 text-muted-foreground" />
+            </div>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-3">
             {/* Left Section: Knowledge Base */}
             <div className="grid auto-rows-max items-start gap-8 lg:col-span-2">
-                 <Card className="rounded-2xl shadow-sm">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <CardTitle>Frequently Asked Questions</CardTitle>
-                      <CardDescription>
-                        Find quick answers to common questions.
-                      </CardDescription>
-                    </div>
-                    <Button asChild variant="ghost">
-                      <Link href="/knowledge-base">
-                        View All <ArrowRight className="ml-2 h-4 w-4" />
-                      </Link>
-                    </Button>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <Accordion
-                    type="single"
-                    collapsible
-                    className="w-full"
-                    defaultValue="getting-started"
-                  >
-                    {faqSections.map((section) => (
-                      <AccordionItem
-                        key={section.value}
-                        value={section.value}
-                      >
-                        <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-                          <div className="flex items-center gap-3">
-                            <section.icon className="h-5 w-5 text-primary" />
-                            {section.title}
-                          </div>
-                        </AccordionTrigger>
-                        <AccordionContent className="pl-8">
-                          <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
-                            {section.subtopics.map((subtopic) => (
-                              <li key={subtopic.title}>
-                                <Link
-                                  href={`/knowledge-base/${subtopic.slug}`}
-                                  className="hover:text-primary hover:underline"
-                                >
-                                  {subtopic.title}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </AccordionContent>
-                      </AccordionItem>
-                    ))}
-                  </Accordion>
-                </CardContent>
-              </Card>
+              {sections.map((section) => (
+                 <Card key={section.value} className="rounded-2xl shadow-sm transition-all hover:shadow-lg">
+                    <CardHeader>
+                        <div className="flex items-center gap-3">
+                            <section.icon className="h-6 w-6 text-primary" />
+                            <div>
+                                <CardTitle className="text-xl font-bold">{section.title}</CardTitle>
+                                <CardDescription>{section.description}</CardDescription>
+                            </div>
+                        </div>
+                    </CardHeader>
+                    <CardContent>
+                      <Accordion type="single" collapsible className="w-full">
+                        {section.subtopics.map((subtopic) => (
+                           <AccordionItem key={subtopic.title} value={subtopic.title}>
+                             <AccordionTrigger className="font-semibold hover:no-underline">{subtopic.title}</AccordionTrigger>
+                             <AccordionContent className="prose prose-sm max-w-none dark:prose-invert">
+                                <p>Detailed content for &quot;{subtopic.title}&quot; would go here. This includes step-by-step instructions, explanations, and links to other resources if necessary.</p>
+                                <p>For example, to update your profile, you would go to the profile page and click the save button after making your changes.</p>
+                             </AccordionContent>
+                           </AccordionItem>
+                        ))}
+                      </Accordion>
+                    </CardContent>
+                  </Card>
+              ))}
             </div>
 
-            {/* Right Section: Contact Form */}
+            {/* Right Section: Contact */}
             <div className="grid auto-rows-max items-start gap-8">
               <Card className="rounded-2xl shadow-sm">
                 <CardHeader>
                   <CardTitle>Contact Support</CardTitle>
                   <CardDescription>
-                    Can't find what you're looking for? Reach out to us.
+                    Can&apos;t find what you&apos;re looking for? Reach out to us.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="grid gap-4">
