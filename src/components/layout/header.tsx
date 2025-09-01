@@ -17,6 +17,7 @@ import { SearchDialog } from './search-dialog';
 import { NotificationsDropdown } from './notifications-dropdown';
 import { UserDropdown } from './user-dropdown';
 import { useAuth } from '@/context/auth-context';
+import { usePathname } from 'next/navigation';
 
 const studentMenuItems = [
   { name: 'Dashboard', href: '/', icon: LayoutDashboard },
@@ -29,8 +30,13 @@ const studentMenuItems = [
 
 export function Header() {
   const { user } = useAuth();
-  // Only show the header if the user is a student or not logged in yet (for public pages)
-  if (user && user.role !== 'Student') {
+  const pathname = usePathname();
+
+  // Do not render this header on non-student pages or auth pages
+  const isStudentPage = !pathname.startsWith('/admin') && !pathname.startsWith('/instructor');
+  const isAuthPage = pathname === '/login' || pathname === '/signup' || pathname === '/access-denied';
+
+  if (!user || user.role !== 'Student' || !isStudentPage || isAuthPage) {
     return null;
   }
 
@@ -96,3 +102,5 @@ export function Header() {
     </div>
   );
 }
+
+    

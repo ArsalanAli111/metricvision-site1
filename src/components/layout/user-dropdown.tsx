@@ -28,6 +28,20 @@ export function UserDropdown() {
   const { user, logout } = useAuth();
   const userRole = user?.role;
 
+  const userMenuItems = [
+    { href: '/profile', icon: User, label: 'Profile' },
+    { href: '/settings', icon: Settings, label: 'Settings' },
+    { href: '/support', icon: LifeBuoy, label: 'Support' },
+  ];
+
+  const dashboardLinks = {
+    Student: { href: '/', icon: LayoutDashboard, label: 'My Dashboard' },
+    Instructor: { href: '/instructor/dashboard', icon: UserSquare, label: 'Instructor Dashboard' },
+    Admin: { href: '/admin/dashboard', icon: Shield, label: 'Admin Panel' },
+  };
+
+  const currentDashboard = userRole ? dashboardLinks[userRole] : null;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -50,63 +64,28 @@ export function UserDropdown() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem asChild>
-            <Link href="/profile">
-              <User className="mr-2 h-4 w-4" />
-              <span>Profile</span>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link href="/settings">
-              <Settings className="mr-2 h-4 w-4" />
-              <span>Settings</span>
-            </Link>
-          </DropdownMenuItem>
-           <DropdownMenuItem asChild>
-            <Link href="/support">
-                <LifeBuoy className="mr-2 h-4 w-4" />
-                <span>Support</span>
-            </Link>
-          </DropdownMenuItem>
+            {userRole === 'Student' && currentDashboard && (
+                 <DropdownMenuItem asChild>
+                    <Link href={currentDashboard.href}>
+                        <currentDashboard.icon className="mr-2 h-4 w-4" />
+                        <span>{currentDashboard.label}</span>
+                    </Link>
+                 </DropdownMenuItem>
+            )}
+            {userMenuItems.map(item => (
+                <DropdownMenuItem key={item.href} asChild>
+                    <Link href={item.href}>
+                        <item.icon className="mr-2 h-4 w-4" />
+                        <span>{item.label}</span>
+                    </Link>
+                </DropdownMenuItem>
+            ))}
         </DropdownMenuGroup>
         
-        {userRole && (
-          <>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuLabel className='text-xs font-normal text-muted-foreground'>My Dashboard</DropdownMenuLabel>
-               {userRole === 'Student' && (
-                 <DropdownMenuItem asChild>
-                    <Link href="/">
-                        <LayoutDashboard className="mr-2 h-4 w-4" />
-                        <span>Student Dashboard</span>
-                    </Link>
-                 </DropdownMenuItem>
-               )}
-               {userRole === 'Instructor' && (
-                 <DropdownMenuItem asChild>
-                    <Link href="/instructor/dashboard">
-                        <UserSquare className="mr-2 h-4 w-4" />
-                        <span>Instructor Dashboard</span>
-                    </Link>
-                 </DropdownMenuItem>
-               )}
-               {userRole === 'Admin' && (
-                 <DropdownMenuItem asChild>
-                    <Link href="/admin/dashboard">
-                        <Shield className="mr-2 h-4 w-4" />
-                        <span>Admin Panel</span>
-                    </Link>
-                 </DropdownMenuItem>
-               )}
-            </DropdownMenuGroup>
-          </>
-        )}
-
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="flex items-center justify-between">
-            <span>Theme</span>
-            <ThemeToggle />
+        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="flex items-center justify-between p-0">
+          <span className='p-2'>Theme</span>
+          <ThemeToggle />
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={logout}>
@@ -117,3 +96,5 @@ export function UserDropdown() {
     </DropdownMenu>
   );
 }
+
+    

@@ -19,18 +19,39 @@ import {
   TrendingUp,
   Server,
   CheckCircle2,
-  ChevronLeft,
   type LucideIcon,
 } from 'lucide-react';
 import { UserActivityChart } from '@/components/admin/dashboard/user-activity-chart';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
-import { getDashboardStats, DashboardStat } from '@/ai/flows/dashboard-stats-flow';
+import { getDashboardStats } from '@/ai/flows/dashboard-stats-flow';
 import { useToast } from '@/hooks/use-toast';
 
+// --- Type Definitions ---
+interface DashboardStat {
+  title: string;
+  value: string;
+  icon: string;
+  change: string;
+}
+
+interface RecentActivity {
+  user: { name: string; avatar: string; };
+  action: string;
+  time: string;
+  icon: LucideIcon;
+}
+
+interface TrendingCourse {
+    title: string;
+    instructor: string;
+    image: string;
+    imageHint: string;
+    change: string;
+}
+
+// --- Icon Mapping ---
 const iconMap: { [key: string]: LucideIcon } = {
   Users: Users,
   BookOpen: BookOpen,
@@ -38,82 +59,55 @@ const iconMap: { [key: string]: LucideIcon } = {
   MessageSquare: MessageSquare,
 };
 
-const initialRecentActivities = [
-  {
-    user: {
-      name: 'Klaus Mueller',
-      avatar: 'https://picsum.photos/id/1011/100/100',
-    },
-    action: 'enrolled in "Advanced Spanish"',
-    time: '2 minutes ago',
-    icon: BookOpen,
-  },
-  {
-    user: {
-      name: 'Giulia Rossi',
-      avatar: 'https://picsum.photos/id/1025/100/100',
-    },
-    action: 'logged in',
-    time: '15 minutes ago',
-    icon: LogIn,
-  },
-  {
-    user: {
-      name: 'Yuki Tanaka',
-      avatar: 'https://picsum.photos/id/1035/100/100',
-    },
-    action: 'submitted a support query',
-    time: '1 hour ago',
-    icon: HelpCircle,
-  },
-  {
-    user: {
-      name: 'Jean Dupont',
-      avatar: 'https://picsum.photos/id/1005/100/100',
-    },
-    action: 'completed "Beginner French"',
-    time: '3 hours ago',
-    icon: BookOpen,
-  },
-];
+const activityIconMap: { [key: string]: LucideIcon } = {
+    'enrolled': BookOpen,
+    'logged in': LogIn,
+    'support_query': HelpCircle,
+    'completed': CheckCircle2
+};
 
-const initialTrendingCourses = [
-    {
-        title: 'Italian for Travelers',
-        instructor: 'Giulia Rossi',
-        image: 'https://picsum.photos/seed/course4/200/120',
-        imageHint: 'italy coast',
-        change: '+25% this week'
-    },
-    {
-        title: 'Japanese N5: Intro to Kanji',
-        instructor: 'Yuki Tanaka',
-        image: 'https://picsum.photos/seed/course5/200/120',
-        imageHint: 'japan temple',
-        change: '+18% this week'
-    }
-]
 
 export default function AdminDashboardPage() {
   const [isLoading, setIsLoading] = React.useState(true);
   const [stats, setStats] = React.useState<DashboardStat[]>([]);
-  const [recentActivities, setRecentActivities] = React.useState<typeof initialRecentActivities>([]);
-  const [trendingCourses, setTrendingCourses] = React.useState<typeof initialTrendingCourses>([]);
+  const [recentActivities, setRecentActivities] = React.useState<RecentActivity[]>([]);
+  const [trendingCourses, setTrendingCourses] = React.useState<TrendingCourse[]>([]);
   const { toast } = useToast();
 
   React.useEffect(() => {
-    const fetchStats = async () => {
+    const fetchDashboardData = async () => {
+      setIsLoading(true);
       try {
-        setIsLoading(true);
-        const fetchedStats = await getDashboardStats();
-        setStats(fetchedStats);
-        setRecentActivities(initialRecentActivities);
-        setTrendingCourses(initialTrendingCourses);
+        // In a real app, you would fetch from multiple secure, role-based API endpoints.
+        // Example:
+        // const token = localStorage.getItem('authToken');
+        // const statsPromise = fetch('/api/admin/dashboard-stats', { headers: { 'Authorization': `Bearer ${token}` } });
+        // const activityPromise = fetch('/api/admin/recent-activity', { headers: { 'Authorization': `Bearer ${token}` } });
+        // const coursesPromise = fetch('/api/admin/trending-courses', { headers: { 'Authorization': `Bearer ${token}` } });
+        // const [statsRes, activityRes, coursesRes] = await Promise.all([statsPromise, activityPromise, coursesPromise]);
+        // if(!statsRes.ok || !activityRes.ok || !coursesRes.ok) throw new Error("Failed to fetch dashboard data");
+        // const statsData = await statsRes.json();
+        // const activityData = await activityRes.json();
+        // const courseData = await coursesRes.json();
+
+        // For this prototype, we'll use a single Genkit flow to simulate the data fetching.
+        const allData = await getDashboardStats();
+
+        // Map icons for activities
+        const mappedActivities = allData.recentActivities.map(act => ({
+            ...act,
+            icon: activityIconMap[act.type] || HelpCircle
+        }));
+        
+        setStats(allData.stats);
+        setRecentActivities(mappedActivities);
+        setTrendingCourses(allData.trendingCourses);
+
       } catch (error) {
-        console.error("Failed to fetch dashboard stats:", error);
+        console.error("Failed to fetch dashboard data:", error);
         toast({
             title: "Error",
-            description: "Failed to load dashboard data.",
+            description: "Failed to load dashboard data. Please try again later.",
             variant: "destructive"
         })
       } finally {
@@ -121,7 +115,7 @@ export default function AdminDashboardPage() {
       }
     };
     
-    fetchStats();
+    fetchDashboardData();
   }, [toast]);
 
   return (
@@ -287,3 +281,5 @@ export default function AdminDashboardPage() {
     </div>
   );
 }
+
+    
