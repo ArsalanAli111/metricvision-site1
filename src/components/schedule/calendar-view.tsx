@@ -20,6 +20,7 @@ import {
   endOfWeek,
 } from 'date-fns';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Skeleton } from '../ui/skeleton';
 
 export interface ScheduleItem {
   id: string;
@@ -41,9 +42,16 @@ interface CalendarViewProps {
 
 export function CalendarView({ events = [], onEventClick = () => {} }: CalendarViewProps) {
   const [currentDate, setCurrentDate] = React.useState(new Date());
+  const [isMounted, setIsMounted] = React.useState(false);
   const timeSlots = Array.from({ length: 12 }, (_, i) => `${8 + i}:00`);
   const isMobile = useIsMobile();
-  
+
+  React.useEffect(() => {
+    // This hook ensures that the component is fully mounted on the client
+    // before we render any logic that depends on the current date or window size.
+    setIsMounted(true);
+  }, []);
+
   const start = startOfWeek(currentDate, { weekStartsOn: 0 }); // Sunday
   const end = endOfWeek(currentDate, { weekStartsOn: 0 });
   
@@ -56,7 +64,7 @@ export function CalendarView({ events = [], onEventClick = () => {} }: CalendarV
 
   const todayIndex = allDays.findIndex(d => d.isToday);
   let daysOfWeek = allDays;
-  if(isMobile) {
+  if(isMobile && isMounted) {
     if (todayIndex > -1 && todayIndex < allDays.length - 2) {
        daysOfWeek = allDays.slice(todayIndex, todayIndex + 3);
     } else if (todayIndex > allDays.length - 3) {
@@ -77,6 +85,26 @@ export function CalendarView({ events = [], onEventClick = () => {} }: CalendarV
   
   const handleToday = () => {
     setCurrentDate(new Date());
+  }
+
+  const renderSkeleton = () => (
+    <Card className="rounded-2xl shadow-sm">
+      <CardContent className="p-0">
+        <div className="flex items-center justify-between border-b p-4">
+          <div className="flex items-center gap-2">
+            <Skeleton className="h-9 w-20" />
+            <Skeleton className="h-9 w-9" />
+            <Skeleton className="h-9 w-9" />
+          </div>
+          <Skeleton className="h-6 w-32" />
+        </div>
+        <Skeleton className="h-[768px] w-full" />
+      </CardContent>
+    </Card>
+  )
+
+  if (!isMounted) {
+    return renderSkeleton();
   }
 
 
