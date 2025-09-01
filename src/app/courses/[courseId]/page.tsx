@@ -61,7 +61,7 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
       setIsLoading(false);
     }, 1000);
     return () => clearTimeout(timer);
-  }, [params.courseId]);
+  }, []);
 
   const handleLessonSelect = (lesson: Lesson) => {
     if (!lesson.locked) {
