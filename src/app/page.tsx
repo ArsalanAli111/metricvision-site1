@@ -17,10 +17,10 @@ export default function DashboardPage() {
           </div>
           <div className="grid auto-rows-max items-start gap-4 md:gap-8">
             <ProgressStats />
-            <Schedule />
+            <GroupCourse />
           </div>
           <div className="grid auto-rows-max items-start gap-4 md:gap-8">
-            <GroupCourse />
+            <Schedule />
           </div>
         </div>
       </main>
