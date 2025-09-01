@@ -1,3 +1,4 @@
+
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
@@ -23,6 +24,11 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
     ],
+  },
+  experimental: {
+    // This is required to allow the Next.js dev server to be accessed from a different origin.
+    // This is only needed in development, and will be ignored in production.
+    allowedDevOrigins: ["*.cloudworkstations.dev", "*.web.app", "*.firebaseapp.com"],
   },
 };
 
