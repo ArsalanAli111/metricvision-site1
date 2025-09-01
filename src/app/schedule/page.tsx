@@ -2,7 +2,7 @@ import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Plus, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { ScheduleCalendar } from '@/components/schedule/schedule-calendar';
 import { UpcomingLessons } from '@/components/schedule/upcoming-lessons';
 import { CalendarView } from '@/components/schedule/calendar-view';
