@@ -1,12 +1,15 @@
 import { Header } from '@/components/layout/header';
+import { ConversationList } from '@/components/message/conversation-list';
+import { ChatWindow } from '@/components/message/chat-window';
 
 export default function MessagePage() {
   return (
-    <div className="flex min-h-screen w-full flex-col">
+    <div className="flex min-h-screen w-full flex-col bg-muted/40">
       <Header />
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
-        <h1 className="text-2xl font-bold">Message</h1>
-        <p>This is the message page. Content will be added here soon.</p>
+        <div className="grid h-[calc(100vh-120px)] flex-1 grid-cols-1">
+           <ChatWindow />
+        </div>
       </main>
     </div>
   );
