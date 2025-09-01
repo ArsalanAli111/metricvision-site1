@@ -1,70 +1,34 @@
-import {
-  SidebarProvider,
-  Sidebar,
-  SidebarInset,
-} from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/layout/sidebar';
-import { Header } from '@/components/dashboard/header';
-import KpiCard from '@/components/dashboard/kpi-card';
-import { OverviewChart } from '@/components/dashboard/overview-chart';
-import { RevenueChart } from '@/components/dashboard/revenue-chart';
-import { ActivityLog } from '@/components/dashboard/activity-log';
-import { AiInsights } from '@/components/dashboard/ai-insights';
-import { DollarSign, Users, CreditCard, Activity } from 'lucide-react';
+import { Header } from '@/components/layout/header';
+import { ActivityChart } from '@/components/dashboard/activity-chart';
+import { PlatformStats } from '@/components/dashboard/platform-stats';
+import { ProgressStats } from '@/components/dashboard/progress-stats';
+import { Schedule } from '@/components/dashboard/schedule';
+import { GroupCourse } from '@/components/dashboard/group-course';
 
 export default function DashboardPage() {
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>
-        <div className="flex h-full flex-col">
-          <Header />
-          <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
-            <div className="grid gap-6">
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
-                <KpiCard
-                  title="Total Revenue"
-                  value="$45,231.89"
-                  change="+20.1% from last month"
-                  icon={DollarSign}
-                />
-                <KpiCard
-                  title="Subscriptions"
-                  value="+2350"
-                  change="+180.1% from last month"
-                  icon={Users}
-                />
-                <KpiCard
-                  title="Sales"
-                  value="+12,234"
-                  change="+19% from last month"
-                  icon={CreditCard}
-                />
-                <KpiCard
-                  title="Active Now"
-                  value="+573"
-                  change="+201 since last hour"
-                  icon={Activity}
-                />
-              </div>
+    <div className="flex min-h-screen w-full flex-col">
+      <Header />
+      <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
+        <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+          {/* Left Column */}
+          <div className="grid auto-rows-max items-start gap-4 lg:col-span-1 lg:gap-8">
+            <ActivityChart />
+            <PlatformStats />
+          </div>
 
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                <OverviewChart />
-                <RevenueChart />
-              </div>
+          {/* Center Column */}
+          <div className="grid auto-rows-max items-start gap-4 lg:col-span-1 lg:gap-8">
+            <ProgressStats />
+            <Schedule />
+          </div>
 
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                <div className="lg:col-span-2">
-                  <ActivityLog />
-                </div>
-                <div className="lg:col-span-1">
-                  <AiInsights />
-                </div>
-              </div>
-            </div>
-          </main>
+          {/* Right Column */}
+          <div className="grid auto-rows-max items-start gap-4 lg:col-span-1 lg:gap-8">
+            <GroupCourse />
+          </div>
         </div>
-      </SidebarInset>
-    </SidebarProvider>
+      </main>
+    </div>
   );
 }
