@@ -17,14 +17,16 @@ import { Textarea } from '@/components/ui/textarea';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 const courseSchema = z.object({
   title: z.string().min(1, { message: 'Title is required' }),
   description: z.string().min(1, { message: 'Description is required' }),
-  price: z.string().regex(/^\d+$/, { message: 'Price must be a number' }),
+  price: z.string().regex(/^\d+(\.\d{1,2})?$/, { message: 'Price must be a valid number' }),
   duration: z.string().min(1, { message: 'Duration is required' }),
   status: z.enum(['Active', 'Inactive']),
+  image: z.string().optional(),
 });
 
 export type CourseFormValues = z.infer<typeof courseSchema>;
@@ -40,14 +42,18 @@ interface CourseFormDialogProps {
         price: string;
         duration: string;
         status: string;
+        image: string;
     } | null;
 }
 
 export function CourseFormDialog({ isOpen, onOpenChange, onSave, course }: CourseFormDialogProps) {
-    const { register, handleSubmit, control, reset, formState: { errors } } = useForm<CourseFormValues>({
+    const { register, handleSubmit, control, reset, setValue, watch } = useForm<CourseFormValues>({
         resolver: zodResolver(courseSchema),
     });
     
+    const [imagePreview, setImagePreview] = useState<string | null>(null);
+    const watchedImage = watch('image');
+
     useEffect(() => {
         if (isOpen) {
             if(course) {
@@ -57,7 +63,9 @@ export function CourseFormDialog({ isOpen, onOpenChange, onSave, course }: Cours
                     price: course.price,
                     duration: course.duration,
                     status: course.status as 'Active' | 'Inactive',
+                    image: course.image
                 });
+                setImagePreview(course.image);
             } else {
                 reset({
                     title: '',
@@ -65,17 +73,38 @@ export function CourseFormDialog({ isOpen, onOpenChange, onSave, course }: Cours
                     price: '',
                     duration: '',
                     status: 'Active',
-                })
+                    image: ''
+                });
+                setImagePreview(null);
             }
         }
     }, [course, reset, isOpen]);
+
+    useEffect(() => {
+        if (watchedImage) {
+             setImagePreview(watchedImage);
+        }
+    }, [watchedImage]);
+
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                const result = reader.result as string;
+                setValue('image', result);
+                setImagePreview(result);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
 
     const dialogTitle = course ? 'Edit Course' : 'Add New Course';
     const dialogDescription = course ? 'Update the details for this course.' : 'Enter the details for the new course.';
 
     return (
         <Dialog open={isOpen} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-[480px]">
+            <DialogContent className="sm:max-w-[520px]">
                 <form onSubmit={handleSubmit(onSave)}>
                     <DialogHeader>
                         <DialogTitle>{dialogTitle}</DialogTitle>
@@ -83,25 +112,26 @@ export function CourseFormDialog({ isOpen, onOpenChange, onSave, course }: Cours
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
                         <div className="space-y-2">
+                            <Label htmlFor="image">Course Image</Label>
+                            {imagePreview && <Image src={imagePreview} alt="Course preview" width={150} height={100} className="rounded-md object-cover" />}
+                            <Input id="image" type="file" accept="image/*" onChange={handleImageChange} />
+                        </div>
+                        <div className="space-y-2">
                             <Label htmlFor="title">Title</Label>
                             <Input id="title" {...register('title')} />
-                            {errors.title && <p className="text-destructive text-sm mt-1">{errors.title.message}</p>}
                         </div>
                          <div className="space-y-2">
                             <Label htmlFor="description">Description</Label>
                             <Textarea id="description" {...register('description')} />
-                            {errors.description && <p className="text-destructive text-sm mt-1">{errors.description.message}</p>}
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
                                 <Label htmlFor="price">Price ($)</Label>
                                 <Input id="price" {...register('price')} />
-                                {errors.price && <p className="text-destructive text-sm mt-1">{errors.price.message}</p>}
                             </div>
                              <div className="space-y-2">
                                 <Label htmlFor="duration">Duration</Label>
                                 <Input id="duration" {...register('duration')} placeholder="e.g., 8 Weeks" />
-                                {errors.duration && <p className="text-destructive text-sm mt-1">{errors.duration.message}</p>}
                             </div>
                         </div>
                         <div className="space-y-2">

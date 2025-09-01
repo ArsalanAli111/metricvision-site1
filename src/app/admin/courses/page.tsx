@@ -33,6 +33,7 @@ import * as XLSX from 'xlsx';
 import { format } from 'date-fns';
 import { CourseFormDialog, CourseFormValues } from '@/components/admin/courses/course-form-dialog';
 import { DeleteCourseDialog } from '@/components/admin/courses/delete-course-dialog';
+import Image from 'next/image';
 
 const generateDummyCourses = () => {
     return Array.from({ length: 20 }, (_, i) => ({
@@ -43,6 +44,7 @@ const generateDummyCourses = () => {
         duration: `${Math.floor(Math.random() * 10) + 2} Weeks`,
         status: Math.random() > 0.3 ? 'Active' : 'Inactive',
         createdAt: `2023-10-${String(i + 1).padStart(2, '0')}`,
+        image: `https://picsum.photos/seed/course${i+1}/150/100`
     }));
 };
 
@@ -77,7 +79,7 @@ export default function AdminCoursesPage() {
   const onCourseFormSave = (data: CourseFormValues) => {
     if (selectedCourse) {
         // Update course
-        setCourses(courses.map(c => c.id === selectedCourse.id ? { ...c, ...data } : c));
+        setCourses(courses.map(c => c.id === selectedCourse.id ? { ...c, ...data, image: data.image || c.image } : c));
         toast({ title: "Course updated successfully!"});
     } else {
         // Add new course
@@ -85,6 +87,7 @@ export default function AdminCoursesPage() {
             id: `course_new_${Date.now()}`,
             ...data,
             createdAt: new Date().toLocaleDateString(),
+            image: data.image || `https://picsum.photos/seed/new${Date.now()}/150/100`,
         };
         setCourses([newCourse, ...courses]);
         toast({ title: "Course created successfully!"});
@@ -114,6 +117,7 @@ export default function AdminCoursesPage() {
 
     const dataToExport = courses.map(course => ({
       ID: course.id,
+      'Image URL': course.image,
       Title: course.title,
       Description: course.description,
       Price: course.price,
@@ -182,6 +186,7 @@ export default function AdminCoursesPage() {
                       <TableHead className="w-[40px]">
                         <Checkbox />
                       </TableHead>
+                      <TableHead>Image</TableHead>
                       <TableHead>Title</TableHead>
                       <TableHead>Price</TableHead>
                       <TableHead>Duration</TableHead>
@@ -197,6 +202,9 @@ export default function AdminCoursesPage() {
                       <TableRow key={course.id}>
                         <TableCell>
                           <Checkbox />
+                        </TableCell>
+                        <TableCell>
+                          <Image src={course.image} alt={course.title} width={80} height={53} className="rounded-md object-cover" />
                         </TableCell>
                         <TableCell>
                           <p className="font-medium">{course.title}</p>
