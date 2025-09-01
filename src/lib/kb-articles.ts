@@ -1,3 +1,4 @@
+
 import { ReactElement } from "react";
 
 interface Article {
@@ -26,9 +27,9 @@ const articles: Article[] = [
         section: 'Getting Started',
         content: (
             <div>
-                <p>Welcome to LangLearn! We're excited to have you on board. Creating an account is the first step towards your language learning journey. Follow these simple steps to get started:</p>
+                <p>Welcome to LangLearn! We&apos;re excited to have you on board. Creating an account is the first step towards your language learning journey. Follow these simple steps to get started:</p>
                 <ol>
-                    <li>Navigate to the LangLearn homepage and click the "Sign Up" button.</li>
+                    <li>Navigate to the LangLearn homepage and click the &quot;Sign Up&quot; button.</li>
                     <li>Fill in your details, including your name, email address, and a secure password.</li>
                     <li>Verify your email address by clicking the link we send to your inbox.</li>
                     <li>Once verified, you can log in and start exploring your dashboard!</li>
@@ -63,10 +64,10 @@ const articles: Article[] = [
             <div>
                 <p>Ready to start learning? Enrolling in a course is easy:</p>
                 <ol>
-                    <li>Go to the "Courses" page from the main navigation.</li>
+                    <li>Go to the &quot;Courses&quot; page from the main navigation.</li>
                     <li>Browse the available courses. You can use the filters on the right to narrow down your search by language, level, and category.</li>
-                    <li>Click on a course you're interested in to see more details.</li>
-                    <li>Click the "Enroll Now" button to add it to your learning plan.</li>
+                    <li>Click on a course you&apos;re interested in to see more details.</li>
+                    <li>Click the &quot;Enroll Now&quot; button to add it to your learning plan.</li>
                 </ol>
             </div>
         )
@@ -80,7 +81,7 @@ const articles: Article[] = [
             <div>
                 <p>Personalize your LangLearn experience by setting up your profile:</p>
                 <ol>
-                    <li>Click on your avatar in the top-right corner and select "Profile".</li>
+                    <li>Click on your avatar in the top-right corner and select &quot;Profile&quot;.</li>
                     <li>Here you can change your profile picture, update your name, and manage your email address.</li>
                     <li>A complete profile helps your instructors and fellow learners get to know you better!</li>
                 </ol>
@@ -98,12 +99,12 @@ const articles: Article[] = [
             <div>
                 <p>Keeping your account secure is important. To change your password:</p>
                 <ol>
-                    <li>Go to your "Profile" page.</li>
-                    <li>Select the "Password" tab.</li>
+                    <li>Go to your &quot;Profile&quot; page.</li>
+                    <li>Select the &quot;Password&quot; tab.</li>
                     <li>Enter your current password, then your new password.</li>
-                    <li>Confirm your new password and click "Update Password".</li>
+                    <li>Confirm your new password and click &quot;Update Password&quot;.</li>
                 </ol>
-                <p>If you've forgotten your password, you can use the "Forgot Password" link on the login page to reset it.</p>
+                <p>If you&apos;ve forgotten your password, you can use the &quot;Forgot Password&quot; link on the login page to reset it.</p>
             </div>
         )
     },
@@ -116,11 +117,11 @@ const articles: Article[] = [
             <div>
                 <p>Add an extra layer of security to your account with Two-Factor Authentication (2FA).</p>
                 <ol>
-                    <li>Go to the "Settings" page and find the "Security" section.</li>
+                    <li>Go to the &quot;Settings&quot; page and find the &quot;Security&quot; section.</li>
                     <li>Follow the prompts to enable 2FA. You will need an authenticator app on your phone.</li>
                     <li>Scan the QR code with your app and enter the code to verify.</li>
                 </ol>
-                <p>Now, you'll be asked for a code from your authenticator app when you log in, making your account much more secure.</p>
+                <p>Now, you&apos;ll be asked for a code from your authenticator app when you log in, making your account much more secure.</p>
             </div>
         )
     },
@@ -133,10 +134,10 @@ const articles: Article[] = [
         section: 'Troubleshooting Common Issues',
         content: (
             <div>
-                <p>If you're having trouble with video playback, try these steps:</p>
+                <p>If you&apos;re having trouble with video playback, try these steps:</p>
                 <ul>
                     <li>Ensure you have a stable internet connection.</li>
-                    <li>Clear your browser's cache and cookies.</li>
+                    <li>Clear your browser&apos;s cache and cookies.</li>
                     <li>Try using a different web browser (we recommend Chrome or Firefox).</li>
                     <li>Disable any browser extensions that might interfere with video content.</li>
                 </ul>
