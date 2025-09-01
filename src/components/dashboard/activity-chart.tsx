@@ -42,7 +42,7 @@ export function ActivityChart() {
           <p className="text-2xl font-bold text-primary">24.9 hrs</p>
         </div>
         <Select defaultValue="7">
-          <SelectTrigger className="w-auto rounded-full sm:w-[140px]">
+          <SelectTrigger className="w-auto rounded-full">
             <SelectValue placeholder="Select" />
           </SelectTrigger>
           <SelectContent>
@@ -53,7 +53,7 @@ export function ActivityChart() {
         </Select>
       </CardHeader>
       <CardContent>
-        <div className="h-[250px] w-full">
+        <div className="aspect-[16/9] w-full">
           <ChartContainer config={chartConfig} className="h-full w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
