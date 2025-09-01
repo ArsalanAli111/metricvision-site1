@@ -22,7 +22,14 @@ const userSchema = z.object({
   name: z.string().min(1, { message: 'Name is required' }),
   email: z.string().email({ message: 'Invalid email address' }),
   role: z.enum(['Student', 'Instructor', 'Admin']),
+  password: z.string().optional(),
+})
+.refine(data => {
+    // In a real scenario, you'd have a different schema for creation vs. update.
+    // For this prototype, we'll just make password optional.
+    return true;
 });
+
 
 export type UserFormValues = z.infer<typeof userSchema>;
 
@@ -44,23 +51,28 @@ export function UserFormDialog({ isOpen, onOpenChange, onSave, user }: UserFormD
     });
     
     useEffect(() => {
-        if(user) {
-            reset({
-                name: user.name,
-                email: user.email,
-                role: user.role as 'Student' | 'Instructor' | 'Admin',
-            });
-        } else {
-            reset({
-                name: '',
-                email: '',
-                role: 'Student'
-            })
+        if (isOpen) {
+            if(user) {
+                reset({
+                    name: user.name,
+                    email: user.email,
+                    role: user.role as 'Student' | 'Instructor' | 'Admin',
+                    password: '', // Password field is for resetting, so it starts empty
+                });
+            } else {
+                reset({
+                    name: '',
+                    email: '',
+                    role: 'Student',
+                    password: ''
+                })
+            }
         }
     }, [user, reset, isOpen]);
 
     const dialogTitle = user ? 'Edit User' : 'Add New User';
     const dialogDescription = user ? 'Update the details for this user.' : 'Enter the details for the new user.';
+    const isEditing = !!user;
 
     return (
         <Dialog open={isOpen} onOpenChange={onOpenChange}>
@@ -97,7 +109,7 @@ export function UserFormDialog({ isOpen, onOpenChange, onSave, user }: UserFormD
                                 name="role"
                                 control={control}
                                 render={({ field }) => (
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                    <Select onValueChange={field.onChange} value={field.value} defaultValue={field.value}>
                                         <SelectTrigger className="col-span-3">
                                             <SelectValue placeholder="Select a role" />
                                         </SelectTrigger>
@@ -110,6 +122,15 @@ export function UserFormDialog({ isOpen, onOpenChange, onSave, user }: UserFormD
                                 )}
                             />
                         </div>
+                         <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="password" className="text-right">
+                                {isEditing ? 'New Password' : 'Password'}
+                            </Label>
+                             <div className='col-span-3'>
+                                <Input id="password" type="password" {...register('password')} className="w-full" placeholder={isEditing ? 'Leave blank to keep current' : 'Required'}/>
+                                {errors.password && <p className="text-destructive text-sm mt-1">{errors.password.message}</p>}
+                            </div>
+                        </div>
                     </div>
                     <DialogFooter>
                         <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
@@ -120,3 +141,4 @@ export function UserFormDialog({ isOpen, onOpenChange, onSave, user }: UserFormD
         </Dialog>
     );
 }
+

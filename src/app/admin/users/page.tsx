@@ -104,6 +104,7 @@ export default function AdminUsersPage() {
   };
 
   const onUserFormSave = (data: UserFormValues) => {
+    // NOTE: In a real app, password hashing would happen on the server.
     if (selectedUser) {
         // Update user
         setUsers(users.map(u => u.id === selectedUser.id ? { ...u, ...data, role: data.role as string } : u));
