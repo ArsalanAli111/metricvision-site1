@@ -9,7 +9,6 @@
 
 import {genkit} from 'genkit';
 import {googleAI} from '@genkit-ai/googleai';
-import {nextPlugin} from '@genkit-ai/next';
 
 // Stop compilation if the API key is not set.
 if (!process.env.GEMINI_API_KEY) {
@@ -23,7 +22,6 @@ export const ai = genkit({
     googleAI({
       apiKey: process.env.GEMINI_API_KEY,
     }),
-    nextPlugin(),
   ],
   // Log all traces to the console for debugging.
   traceStore: 'local',
