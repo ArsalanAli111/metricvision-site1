@@ -16,6 +16,53 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+
+const auditLogs = [
+  {
+    admin: {
+      name: 'Admin User',
+      avatar: 'https://i.pravatar.cc/150?u=admin',
+    },
+    action: 'Updated user role for "Learner 5" to "Instructor".',
+    ip: '192.168.1.1',
+    timestamp: '2024-10-26 10:45 AM',
+    type: 'User Management',
+  },
+  {
+    admin: {
+      name: 'Admin User',
+      avatar: 'https://i.pravatar.cc/150?u=admin',
+    },
+    action: 'Deleted course "Obsolete French Course".',
+    ip: '192.168.1.1',
+    timestamp: '2024-10-26 09:30 AM',
+    type: 'Course Management',
+  },
+  {
+    admin: {
+      name: 'Admin User',
+      avatar: 'https://i.pravatar.cc/150?u=admin',
+    },
+    action: 'Enabled Maintenance Mode.',
+    ip: '203.0.113.25',
+    timestamp: '2024-10-25 18:00 PM',
+    type: 'System Settings',
+  },
+  {
+    admin: {
+      name: 'Admin User',
+      avatar: 'https://i.pravatar.cc/150?u=admin',
+    },
+    action: 'Exported user data.',
+    ip: '192.168.1.1',
+    timestamp: '2024-10-25 11:15 AM',
+    type: 'Data Export',
+  },
+];
+
 
 export default function AdminSettingsPage() {
   const { toast } = useToast();
@@ -142,7 +189,37 @@ export default function AdminSettingsPage() {
                 </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-sm text-muted-foreground">Audit log functionality would be implemented here.</p>
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Administrator</TableHead>
+                          <TableHead>Action</TableHead>
+                          <TableHead>IP Address</TableHead>
+                          <TableHead>Timestamp</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {auditLogs.map((log, index) => (
+                          <TableRow key={index}>
+                            <TableCell>
+                              <div className="flex items-center gap-3">
+                                <Avatar>
+                                  <AvatarImage src={log.admin.avatar} alt={log.admin.name} />
+                                  <AvatarFallback>{log.admin.name.charAt(0)}</AvatarFallback>
+                                </Avatar>
+                                <p className="font-medium">{log.admin.name}</p>
+                              </div>
+                            </TableCell>
+                            <TableCell>
+                              <p>{log.action}</p>
+                              <Badge variant="outline">{log.type}</Badge>
+                            </TableCell>
+                            <TableCell>{log.ip}</TableCell>
+                            <TableCell>{log.timestamp}</TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
                 </CardContent>
             </Card>
             </div>
