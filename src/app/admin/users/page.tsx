@@ -47,7 +47,8 @@ const generateDummyUsers = () => {
         status: 'Active',
         lastLogin: '2024-10-26 09:00 AM',
         avatar: 'https://i.pravatar.cc/150?u=admin',
-        password: 'hashed_password_admin_1', // Dummy hashed password
+        // NOTE: Using plain-text password for development/testing ease.
+        password: 'adminpassword123',
     });
 
     // 5 Instructors
@@ -60,7 +61,7 @@ const generateDummyUsers = () => {
             status: 'Active',
             lastLogin: `2024-10-25 10:${i}0 AM`,
             avatar: `https://i.pravatar.cc/150?u=instructor${i}`,
-            password: `hashed_password_inst_${i}`,
+            password: `instrpassword${i}`,
         });
     }
 
@@ -74,7 +75,7 @@ const generateDummyUsers = () => {
             status: 'Active',
             lastLogin: `2024-10-24 08:${i}0 AM`,
             avatar: `https://i.pravatar.cc/150?u=learner${i}`,
-            password: `hashed_password_learn_${i}`,
+            password: `learnerpassword${i}`,
         });
     }
     // Set some users to inactive for variety
@@ -115,16 +116,17 @@ export default function AdminUsersPage() {
 
   const onUserFormSave = (data: UserFormValues) => {
     // NOTE: In a real app, password hashing would happen on the server.
+    // For this dev environment, we are saving plain text.
     if (selectedUser) {
         // Update user
-        setUsers(users.map(u => u.id === selectedUser.id ? { ...u, ...data, role: data.role as string, password: data.password ? `hashed_${data.password}` : u.password } : u));
+        setUsers(users.map(u => u.id === selectedUser.id ? { ...u, ...data, role: data.role as string, password: data.password ? data.password : u.password } : u));
         toast({ title: "User updated successfully!"});
     } else {
         // Add new user
         const newUser: User = {
             id: `user_new_${Date.now()}`,
             ...data,
-            password: `hashed_${data.password}`,
+            password: data.password || 'password123', // Default password if not provided
             role: data.role as string,
             status: 'Active',
             lastLogin: new Date().toLocaleDateString(),
