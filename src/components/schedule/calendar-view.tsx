@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Card, CardContent } from '@/components/ui/card';
@@ -6,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 const daysOfWeek = [
   { name: 'Mon', date: 21, isToday: false },
@@ -58,7 +58,8 @@ export function CalendarView() {
   return (
     <Card className="rounded-2xl shadow-sm">
       <CardContent className="p-0">
-        <div className="grid grid-cols-[auto_1fr] overflow-hidden">
+        <ScrollArea className="w-full whitespace-nowrap">
+        <div className="grid grid-cols-[auto_1fr] min-w-[700px] overflow-hidden">
           {/* Time Gutter */}
           <div className="flex flex-col border-r">
             <div className="h-20 border-b"></div>
@@ -113,6 +114,8 @@ export function CalendarView() {
             ))}
           </div>
         </div>
+        <ScrollBar orientation="horizontal" />
+        </ScrollArea>
       </CardContent>
     </Card>
   );

@@ -1,4 +1,3 @@
-
 import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,15 +11,15 @@ export default function SchedulePage() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
       <Header />
-      <main className="flex-1 p-4 sm:px-6 sm:py-0 md:gap-8 md:p-8">
-        <div className="mb-8 flex items-center justify-between">
+      <main className="flex-1 p-4 sm:px-6 md:gap-8 md:p-8">
+        <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">My Schedule</h1>
             <p className="text-lg text-muted-foreground">
               Plan and manage your language lessons.
             </p>
           </div>
-           <div className="flex items-center gap-4">
+           <div className="flex w-full flex-col items-start gap-4 sm:w-auto sm:flex-row sm:items-center">
             <div className="flex items-center gap-2">
                 <Button variant="outline" size="icon">
                     <ChevronLeft className="h-4 w-4" />
@@ -30,8 +29,8 @@ export default function SchedulePage() {
                     <ChevronRight className="h-4 w-4" />
                 </Button>
             </div>
-            <Tabs defaultValue="week">
-              <TabsList>
+            <Tabs defaultValue="week" className="w-full sm:w-auto">
+              <TabsList className="grid w-full grid-cols-3 sm:w-auto">
                 <TabsTrigger value="day">Day</TabsTrigger>
                 <TabsTrigger value="week">Week</TabsTrigger>
                 <TabsTrigger value="month">Month</TabsTrigger>

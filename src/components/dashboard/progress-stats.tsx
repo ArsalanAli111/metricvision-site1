@@ -32,7 +32,7 @@ export function ProgressStats() {
           </div>
         </div>
         <Progress value={64} className="h-2 w-full" />
-        <div className="flex w-full justify-between gap-2 pt-2">
+        <div className="flex w-full flex-col justify-between gap-2 pt-2 sm:flex-row">
           <Badge variant="outline" className="flex-1 justify-center py-2 text-sm font-normal">
             <span className="mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
             In progress <span className="ml-2 font-bold">8</span>

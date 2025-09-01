@@ -16,7 +16,7 @@ const menuItems = [
 export function Header() {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-white px-4 md:px-6">
-      <Link href="/" className="flex items-center gap-2 font-semibold">
+      <Link href="/" className="mr-4 flex items-center gap-2 font-semibold">
         <Logo className="h-8 w-8 text-primary" />
         <span className="hidden text-lg font-bold md:inline-block">LangLearn</span>
       </Link>
@@ -31,10 +31,7 @@ export function Header() {
           </Link>
         ))}
       </nav>
-      <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
-        <div className="ml-auto flex-1 sm:flex-initial">
-          {/* Search can be added here if needed */}
-        </div>
+      <div className="flex w-full items-center justify-end gap-4 md:ml-auto md:gap-2 lg:gap-4">
         <Button variant="ghost" size="icon" className="rounded-full">
           <Search className="h-5 w-5" />
           <span className="sr-only">Search</span>
@@ -50,7 +47,7 @@ export function Header() {
       </div>
       <Sheet>
         <SheetTrigger asChild>
-          <Button variant="outline" size="icon" className="shrink-0 md:hidden">
+          <Button variant="outline" size="icon" className="ml-2 shrink-0 md:hidden">
             <Menu className="h-5 w-5" />
             <span className="sr-only">Toggle navigation menu</span>
           </Button>

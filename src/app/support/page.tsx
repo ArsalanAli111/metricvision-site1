@@ -53,7 +53,7 @@ export default function SupportPage() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
       <Header />
-      <main className="flex-1 p-4 sm:px-6 sm:py-0 md:gap-8 md:p-8">
+      <main className="flex-1 p-4 sm:px-6 md:gap-8 md:p-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold tracking-tight">Support</h1>
           <p className="text-lg text-muted-foreground">
@@ -61,7 +61,7 @@ export default function SupportPage() {
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 lg:grid-cols-3">
           {/* Left Section: Knowledge Base */}
           <div className="grid auto-rows-max items-start gap-8 lg:col-span-2">
             <Card className="rounded-2xl shadow-sm">
@@ -113,7 +113,7 @@ export default function SupportPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid gap-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                         <label htmlFor="name">Name</label>
                         <Input id="name" placeholder="Your Name" />

@@ -99,7 +99,7 @@ export default function CoursesPage() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
       <Header />
-      <main className="flex-1 p-4 sm:px-6 sm:py-0 md:gap-8 md:p-8">
+      <main className="flex-1 p-4 sm:px-6 md:gap-8 md:p-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold tracking-tight">My Courses</h1>
           <p className="text-lg text-muted-foreground">Continue your language learning journey.</p>

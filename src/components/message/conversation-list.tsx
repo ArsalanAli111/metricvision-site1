@@ -50,7 +50,7 @@ export function ConversationList() {
     const [activeConversation, setActiveConversation] = useState(conversations[0].name);
 
   return (
-    <div className="flex w-full max-w-xs flex-col border-r bg-background">
+    <>
       <CardHeader className="p-4">
         <CardTitle className="text-2xl">Messages</CardTitle>
         <div className="relative mt-2">
@@ -89,6 +89,6 @@ export function ConversationList() {
             ))}
         </CardContent>
       </ScrollArea>
-    </div>
+    </>
   );
 }
