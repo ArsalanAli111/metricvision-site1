@@ -9,6 +9,18 @@ import {
   type ChartConfig,
 } from '@/components/ui/chart';
 import { BarChart, Bar, ResponsiveContainer, XAxis, YAxis, Tooltip, PieChart, Pie, Cell } from 'recharts';
+import { Button } from '@/components/ui/button';
+import { Calendar as CalendarIcon } from "lucide-react"
+import { DateRange } from "react-day-picker"
+import { addDays, format } from "date-fns"
+import { cn } from "@/lib/utils"
+import { Calendar } from "@/components/ui/calendar"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import * as React from 'react';
 
 const userGrowthData = [
   { month: 'Jan', users: 250 },
@@ -67,6 +79,11 @@ const platformUsageChartConfig = {
 
 
 export default function AdminReportsPage() {
+  const [date, setDate] = React.useState<DateRange | undefined>({
+    from: new Date(2024, 0, 20),
+    to: addDays(new Date(2024, 0, 20), 180),
+  });
+
   return (
     <div className="flex-1 bg-muted/40">
       <main className="p-4 sm:px-6 md:p-8">
@@ -75,11 +92,56 @@ export default function AdminReportsPage() {
                 <h1 className="text-3xl font-bold tracking-tight">Reports & Analytics</h1>
                 <p className="text-lg text-muted-foreground">Analyze trends and key metrics.</p>
             </div>
+
+            <div className="mb-6 flex flex-wrap items-center gap-4">
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      id="date"
+                      variant={"outline"}
+                      className={cn(
+                        "w-[300px] justify-start text-left font-normal",
+                        !date && "text-muted-foreground"
+                      )}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {date?.from ? (
+                        date.to ? (
+                          <>
+                            {format(date.from, "LLL dd, y")} -{" "}
+                            {format(date.to, "LLL dd, y")}
+                          </>
+                        ) : (
+                          format(date.from, "LLL dd, y")
+                        )
+                      ) : (
+                        <span>Pick a date</span>
+                      )}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                      initialFocus
+                      mode="range"
+                      defaultMonth={date?.from}
+                      selected={date}
+                      onSelect={setDate}
+                      numberOfMonths={2}
+                    />
+                  </PopoverContent>
+                </Popover>
+                <div className="flex items-center gap-2">
+                    <Button variant="outline">Last 7 Days</Button>
+                    <Button variant="outline">Last 30 Days</Button>
+                    <Button variant="default">Apply</Button>
+                </div>
+            </div>
+
             <div className="grid gap-6 grid-cols-1 lg:grid-cols-2">
                 <Card>
                 <CardHeader>
                     <CardTitle>User Growth</CardTitle>
-                    <CardDescription>New users over the last 6 months.</CardDescription>
+                    <CardDescription>New users over the selected period.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <div className="h-[300px] w-full pl-2">
@@ -170,4 +232,5 @@ export default function AdminReportsPage() {
       </main>
     </div>
   );
-}
+
+    
