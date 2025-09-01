@@ -42,6 +42,12 @@ export function Header() {
               {item.name}
             </Link>
           ))}
+           <Link
+              href="/knowledge-base"
+              className="text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Knowledge Base
+            </Link>
         </nav>
         <div className="flex w-full items-center justify-end gap-2 md:ml-auto md:gap-2 lg:gap-4">
           <SearchDialog />
@@ -78,6 +84,13 @@ export function Header() {
                   {item.name}
                 </Link>
               ))}
+               <Link
+                  href="/knowledge-base"
+                  className="flex items-center gap-4 text-muted-foreground hover:text-foreground"
+                >
+                  <LifeBuoy className="h-5 w-5" />
+                  Knowledge Base
+                </Link>
             </nav>
           </SheetContent>
         </Sheet>

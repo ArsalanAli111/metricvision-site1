@@ -47,6 +47,11 @@ export function Footer() {
                     </Link>
                     </li>
                 ))}
+                 <li>
+                    <Link href="/knowledge-base" className="text-sm text-muted-foreground hover:text-primary hover:underline">
+                        Knowledge Base
+                    </Link>
+                    </li>
                 </ul>
             </div>
 

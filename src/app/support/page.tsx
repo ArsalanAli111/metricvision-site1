@@ -24,6 +24,7 @@ import {
   BookUser,
   MessageCircleQuestion,
   Phone,
+  ArrowRight,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -122,21 +123,23 @@ export default function SupportPage() {
           <div className="grid gap-8 lg:grid-cols-3">
             {/* Left Section: Knowledge Base */}
             <div className="grid auto-rows-max items-start gap-8 lg:col-span-2">
-              <Card className="rounded-2xl shadow-sm">
+                 <Card className="rounded-2xl shadow-sm">
                 <CardHeader>
-                  <CardTitle>Knowledge Base</CardTitle>
-                  <CardDescription>
-                    Search for articles and frequently asked questions.
-                  </CardDescription>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <CardTitle>Frequently Asked Questions</CardTitle>
+                      <CardDescription>
+                        Find quick answers to common questions.
+                      </CardDescription>
+                    </div>
+                    <Button asChild variant="ghost">
+                      <Link href="/knowledge-base">
+                        View All <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="relative mb-6">
-                    <Input
-                      placeholder="Search for help..."
-                      className="pl-10"
-                    />
-                    <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
-                  </div>
                   <Accordion
                     type="single"
                     collapsible
