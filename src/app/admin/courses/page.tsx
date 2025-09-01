@@ -2,8 +2,6 @@ import {
   Card,
   CardContent,
   CardHeader,
-  CardTitle,
-  CardDescription,
 } from '@/components/ui/card';
 import {
   Table,
@@ -23,8 +21,9 @@ import {
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, Upload } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
 
 const courses = [
   {
@@ -76,21 +75,30 @@ export default function AdminCoursesPage() {
           </div>
         <Card>
           <CardHeader>
-            <div className="flex justify-between items-center">
+            <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
               <div className="relative">
-                 <Input placeholder="Search courses..." className="w-64 pl-10" />
+                 <Input placeholder="Search courses..." className="w-full sm:w-64 pl-10" />
                  <MoreHorizontal className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
               </div>
-              <Button>
-                <PlusCircle className="mr-2 h-5 w-5" />
-                Add Course
-              </Button>
+              <div className='flex gap-2 flex-wrap'>
+                <Button variant="outline">
+                  <Upload className="mr-2 h-5 w-5" />
+                  Export
+                </Button>
+                <Button>
+                  <PlusCircle className="mr-2 h-5 w-5" />
+                  Add Course
+                </Button>
+              </div>
             </div>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-[40px]">
+                     <Checkbox />
+                  </TableHead>
                   <TableHead>Course</TableHead>
                   <TableHead>Instructor</TableHead>
                   <TableHead>Enrollments</TableHead>
@@ -104,6 +112,9 @@ export default function AdminCoursesPage() {
               <TableBody>
                 {courses.map((course) => (
                   <TableRow key={course.title}>
+                    <TableCell>
+                      <Checkbox />
+                    </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <Image

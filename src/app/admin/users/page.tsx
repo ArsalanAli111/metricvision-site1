@@ -2,8 +2,6 @@ import {
   Card,
   CardContent,
   CardHeader,
-  CardTitle,
-  CardDescription
 } from '@/components/ui/card';
 import {
   Table,
@@ -23,8 +21,9 @@ import {
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle, Search } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, Search, Upload } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
 
 const users = [
   {
@@ -80,21 +79,30 @@ export default function AdminUsersPage() {
             </div>
             <Card>
                 <CardHeader>
-                    <div className='flex justify-between items-center'>
+                    <div className='flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center'>
                         <div className="relative">
-                            <Input placeholder="Search users..." className="w-64 pl-10" />
+                            <Input placeholder="Search users..." className="w-full sm:w-64 pl-10" />
                             <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
                         </div>
-                        <Button>
-                            <PlusCircle className="mr-2 h-5 w-5" />
-                            Add User
-                        </Button>
+                        <div className='flex gap-2 flex-wrap'>
+                           <Button variant="outline">
+                                <Upload className="mr-2 h-5 w-5" />
+                                Export
+                            </Button>
+                            <Button>
+                                <PlusCircle className="mr-2 h-5 w-5" />
+                                Add User
+                            </Button>
+                        </div>
                     </div>
                 </CardHeader>
                 <CardContent>
                     <Table>
                         <TableHeader>
                             <TableRow>
+                            <TableHead className="w-[40px]">
+                                <Checkbox />
+                            </TableHead>
                             <TableHead>User</TableHead>
                             <TableHead>Role</TableHead>
                             <TableHead>Status</TableHead>
@@ -105,6 +113,9 @@ export default function AdminUsersPage() {
                         <TableBody>
                             {users.map((user) => (
                             <TableRow key={user.email}>
+                                <TableCell>
+                                    <Checkbox />
+                                </TableCell>
                                 <TableCell>
                                 <div className="flex items-center gap-3">
                                     <Avatar>

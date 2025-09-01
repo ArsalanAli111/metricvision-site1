@@ -13,8 +13,13 @@ import {
   MessageSquare,
   LogIn,
   HelpCircle,
+  TrendingUp,
+  Server,
+  CheckCircle2,
 } from 'lucide-react';
 import { UserActivityChart } from '@/components/admin/dashboard/user-activity-chart';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import Image from 'next/image';
 
 const stats = [
   {
@@ -82,6 +87,22 @@ const recentActivities = [
   },
 ];
 
+const trendingCourses = [
+    {
+        title: 'Italian for Travelers',
+        instructor: 'Giulia Rossi',
+        image: 'https://picsum.photos/seed/course4/200/120',
+        imageHint: 'italy coast',
+        change: '+25% this week'
+    },
+    {
+        title: 'Japanese N5: Intro to Kanji',
+        instructor: 'Yuki Tanaka',
+        image: 'https://picsum.photos/seed/course5/200/120',
+        imageHint: 'japan temple',
+        change: '+18% this week'
+    }
+]
 
 export default function AdminDashboardPage() {
   return (
@@ -125,9 +146,10 @@ export default function AdminDashboardPage() {
                 <CardContent className="grid gap-4">
                   {recentActivities.map((activity, index) => (
                     <div key={index} className="flex items-center gap-4">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                        <activity.icon className="h-5 w-5 text-primary" />
-                      </div>
+                       <Avatar className="h-10 w-10">
+                            <AvatarImage src={activity.user.avatar} alt={activity.user.name} />
+                            <AvatarFallback>{activity.user.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
                       <div className="flex-1">
                         <p className="text-sm">
                           <span className="font-semibold">
@@ -143,6 +165,60 @@ export default function AdminDashboardPage() {
                   ))}
                 </CardContent>
               </Card>
+            </div>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                            <TrendingUp className="h-5 w-5" />
+                            Trending Courses
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="grid gap-4">
+                        {trendingCourses.map(course => (
+                             <div key={course.title} className="flex items-center gap-4">
+                                <Image src={course.image} alt={course.title} width={100} height={60} className="rounded-md object-cover" data-ai-hint={course.imageHint} />
+                                <div className="flex-1">
+                                    <p className="font-semibold">{course.title}</p>
+                                    <p className="text-sm text-muted-foreground">{course.change}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                            <Server className="h-5 w-5" />
+                            System Health
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="grid gap-3">
+                        <div className="flex items-center justify-between">
+                            <p className="font-medium">API Status</p>
+                            <div className="flex items-center gap-2 text-green-600">
+                                <CheckCircle2 className="h-5 w-5" />
+                                <span className="font-semibold">Operational</span>
+                            </div>
+                        </div>
+                         <div className="flex items-center justify-between">
+                            <p className="font-medium">Database</p>
+                            <div className="flex items-center gap-2 text-green-600">
+                                <CheckCircle2 className="h-5 w-5" />
+                                <span className="font-semibold">Connected</span>
+                            </div>
+                        </div>
+                         <div className="flex items-center justify-between">
+                            <p className="font-medium">Server Load</p>
+                             <div className="flex items-center gap-2">
+                                <span className="font-semibold text-green-600">15%</span>
+                                <div className="h-2 w-24 rounded-full bg-muted">
+                                    <div className="h-full w-[15%] rounded-full bg-green-500"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
             </div>
           </div>
         </div>

@@ -30,7 +30,7 @@ const schedule = {
       level: 'Advanced',
       mentorAvatar: 'https://picsum.photos/id/1027/100/100',
       mentorName: 'Maria Garcia',
-      bgColor: 'bg-purple-50',
+      bgColor: 'bg-purple-100 dark:bg-purple-900/40',
       borderColor: 'border-purple-500',
     },
   ],
@@ -41,7 +41,7 @@ const schedule = {
       level: 'Beginner',
       mentorAvatar: 'https://picsum.photos/id/1005/100/100',
       mentorName: 'Jean Dupont',
-      bgColor: 'bg-blue-50',
+      bgColor: 'bg-blue-100 dark:bg-blue-900/40',
       borderColor: 'border-blue-500',
     },
     {
@@ -50,7 +50,7 @@ const schedule = {
       level: 'Intermediate',
       mentorAvatar: 'https://picsum.photos/id/1011/100/100',
       mentorName: 'Klaus Mueller',
-      bgColor: 'bg-green-50',
+      bgColor: 'bg-green-100 dark:bg-green-900/40',
       borderColor: 'border-green-500',
     },
   ],
@@ -148,7 +148,7 @@ export function CalendarView() {
                 <Card
                   key={item.course}
                   className={cn(
-                    'absolute w-[calc(100%-1rem)] cursor-pointer overflow-hidden rounded-lg border-l-4 p-3 shadow-md transition-all hover:shadow-xl hover:border-primary',
+                    'absolute w-[calc(100%-1rem)] cursor-pointer overflow-hidden rounded-lg border-l-4 p-3 shadow-md transition-all hover:shadow-xl',
                     item.bgColor,
                     item.borderColor
                   )}
