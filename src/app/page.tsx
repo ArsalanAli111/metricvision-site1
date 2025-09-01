@@ -16,12 +16,10 @@ export default function DashboardPage() {
               <ActivityChart />
               <PlatformStats />
             </div>
-
             <div className="grid auto-rows-max items-start gap-4 md:gap-8">
               <ProgressStats />
               <Schedule />
             </div>
-
             <div className="grid auto-rows-max items-start gap-4 md:gap-8">
               <GroupCourse />
             </div>
