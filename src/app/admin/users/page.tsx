@@ -32,6 +32,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { UserFormDialog, UserFormValues } from '@/components/admin/users/user-form-dialog';
 import { DeleteUserDialog } from '@/components/admin/users/delete-user-dialog';
 import { useToast } from '@/hooks/use-toast';
+import * as XLSX from 'xlsx';
+import { format } from 'date-fns';
 
 
 const generateDummyUsers = () => {
@@ -54,7 +56,7 @@ const generateDummyUsers = () => {
             name: `Instructor ${i}`,
             email: `instructor${i}@example.com`,
             role: 'Instructor',
-            status: Math.random() > 0.2 ? 'Active' : 'Inactive',
+            status: 'Active',
             lastLogin: `2024-10-25 10:${i}0 AM`,
             avatar: `https://i.pravatar.cc/150?u=instructor${i}`,
         });
@@ -67,11 +69,16 @@ const generateDummyUsers = () => {
             name: `Learner ${i}`,
             email: `learner${i}@example.com`,
             role: 'Student',
-            status: Math.random() > 0.1 ? 'Active' : 'Inactive',
+            status: 'Active',
             lastLogin: `2024-10-24 08:${i}0 AM`,
             avatar: `https://i.pravatar.cc/150?u=learner${i}`,
         });
     }
+    // Set some users to inactive for variety
+    users[2].status = 'Inactive';
+    users[5].status = 'Inactive';
+    users[10].status = 'Inactive';
+
     return users;
 };
 
@@ -135,6 +142,37 @@ export default function AdminUsersPage() {
     setSelectedUser(null);
   }
 
+  const handleExport = () => {
+    if (users.length === 0) {
+      toast({
+        title: "No users to export",
+        description: "There are no users available to export.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    const dataToExport = users.map(user => ({
+      ID: user.id,
+      Name: user.name,
+      Email: user.email,
+      Role: user.role,
+      'Created Date': user.lastLogin,
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(dataToExport);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Users');
+
+    const fileName = `users_export_${format(new Date(), 'yyyy-MM-dd')}.xlsx`;
+    XLSX.writeFile(workbook, fileName);
+
+    toast({
+      title: "Export successful",
+      description: "The user data is being downloaded."
+    });
+  }
+
 
   return (
     <>
@@ -165,7 +203,7 @@ export default function AdminUsersPage() {
                             <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
                         </div>
                         <div className='flex gap-2 flex-wrap'>
-                           <Button variant="outline">
+                           <Button variant="outline" onClick={handleExport}>
                                 <Upload className="mr-2 h-5 w-5" />
                                 Export
                             </Button>
