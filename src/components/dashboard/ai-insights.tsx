@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { getAiInsight } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -34,7 +35,7 @@ function SubmitButton() {
 }
 
 export function AiInsights() {
-  const [state, formAction] = useFormState(getAiInsight, initialState);
+  const [state, formAction] = useActionState(getAiInsight, initialState);
 
   return (
     <Card className="h-full flex flex-col">
