@@ -22,7 +22,7 @@ const userSchema = z.object({
   name: z.string().min(1, { message: 'Name is required' }),
   email: z.string().email({ message: 'Invalid email address' }),
   role: z.enum(['Student', 'Instructor', 'Admin']),
-  password: z.string().optional(),
+  password: z.string().min(1, 'Password is required for new users').optional(),
 })
 .refine(data => {
     // In a real scenario, you'd have a different schema for creation vs. update.
@@ -42,6 +42,7 @@ interface UserFormDialogProps {
         name: string;
         email: string;
         role: string;
+        password?: string;
     } | null;
 }
 
@@ -141,4 +142,3 @@ export function UserFormDialog({ isOpen, onOpenChange, onSave, user }: UserFormD
         </Dialog>
     );
 }
-
