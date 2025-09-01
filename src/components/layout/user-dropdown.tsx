@@ -13,6 +13,8 @@ import {
   Settings,
   LifeBuoy,
   LogOut,
+  UserSquare,
+  Shield,
 } from 'lucide-react';
 
 export function UserDropdown() {
@@ -53,6 +55,20 @@ export function UserDropdown() {
            <Link href="/support">
             <LifeBuoy className="mr-2 h-4 w-4" />
             <span>Support</span>
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+         <DropdownMenuLabel className='text-xs font-normal text-muted-foreground'>Roles</DropdownMenuLabel>
+         <DropdownMenuItem asChild>
+           <Link href="/instructor/dashboard">
+            <UserSquare className="mr-2 h-4 w-4" />
+            <span>Instructor Dashboard</span>
+          </Link>
+        </DropdownMenuItem>
+         <DropdownMenuItem asChild>
+           <Link href="/admin/dashboard">
+            <Shield className="mr-2 h-4 w-4" />
+            <span>Admin Panel</span>
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
