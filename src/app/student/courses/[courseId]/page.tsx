@@ -34,6 +34,7 @@ const courseDetails = {
     'Master the subjunctive mood, advanced grammar, and conversational nuances to speak Spanish with fluency and confidence.',
   instructor: {
     name: 'Maria Garcia',
+    id: 'instructor1@example.com',
     avatar: 'https://picsum.photos/id/1027/100/100',
   },
   isPurchased: false, // Simulate that the user has not purchased the full course yet
@@ -134,6 +135,7 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
         onConfirm={handlePaymentSuccess}
         courseTitle={course.title}
         courseId={course.id}
+        instructorId={course.instructor.id}
     />
     <div className="flex w-full flex-col bg-background">
       <main className="flex-1 p-4 sm:px-6 md:p-8">

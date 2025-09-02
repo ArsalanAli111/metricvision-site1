@@ -40,6 +40,11 @@ export function PaywallDialog({ isOpen, onOpenChange, onConfirm, courseTitle, co
         return;
     }
 
+    if (!instructorId) {
+        toast({ title: "Error", description: "Cannot process payment without a valid instructor.", variant: "destructive"});
+        return;
+    }
+
     setIsProcessing(true);
     toast({
         title: 'Processing Payment...',
