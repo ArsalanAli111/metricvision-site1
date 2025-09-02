@@ -20,7 +20,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useTheme } from 'next-themes';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { DollarSign, Users, BookOpen, Download } from 'lucide-react';
+import { DollarSign, Users, BookOpen, Download, Banknote } from 'lucide-react';
 import Image from 'next/image';
 
 interface SettingsData {
@@ -224,6 +224,35 @@ export default function InstructorSettingsPage() {
                             <CardContent><div className="text-2xl font-bold">{earnings.length}</div><p className="text-xs text-muted-foreground">Number of unique courses sold</p></CardContent>
                         </Card>
                     </div>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Payouts</CardTitle>
+                            <CardDescription>Manage your balance and withdrawals.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="grid gap-6 md:grid-cols-2">
+                             <div className="flex flex-col justify-between rounded-lg border p-6">
+                                <div>
+                                    <p className="text-sm font-medium text-muted-foreground">Available Balance</p>
+                                    <p className="text-4xl font-bold">${totalEarnings.toFixed(2)}</p>
+                                </div>
+                                <Button className="mt-4 w-full">Request Payout</Button>
+                            </div>
+                             <div className="rounded-lg border p-6">
+                                <h4 className="font-semibold mb-4">Payout Method</h4>
+                                <div className="flex items-center justify-between rounded-md bg-muted p-4">
+                                     <div className="flex items-center gap-3">
+                                        <Banknote className="h-6 w-6 text-muted-foreground" />
+                                        <div>
+                                            <p className="font-medium">Bank Account</p>
+                                            <p className="text-sm text-muted-foreground">**** **** **** 1234</p>
+                                        </div>
+                                     </div>
+                                     <Button variant="outline" size="sm">Manage</Button>
+                                </div>
+                                <p className="text-center text-sm text-muted-foreground mt-4">or <a href="#" className="underline">Connect with Stripe</a></p>
+                            </div>
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between">
                             <div>

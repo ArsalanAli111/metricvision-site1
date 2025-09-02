@@ -95,6 +95,13 @@ export default function AdminSettingsPage() {
     });
   };
   
+  const handleFinancialSave = () => {
+    toast({
+        title: 'Settings Saved',
+        description: 'Financial settings have been updated successfully.',
+    });
+  };
+  
   const renderAuditLogSkeletons = () => {
     return Array.from({ length: 4 }).map((_, i) => (
       <TableRow key={`skeleton-log-${i}`}>
@@ -173,6 +180,57 @@ export default function AdminSettingsPage() {
                 </CardFooter>
             </Card>
 
+            <Card>
+                <CardHeader>
+                    <CardTitle>Financial Settings</CardTitle>
+                    <CardDescription>
+                        Manage payment gateways and commission rates.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                    {isLoading ? (
+                        <>
+                            <div className="space-y-2">
+                                <Skeleton className="h-4 w-32" />
+                                <Skeleton className="h-10 w-full" />
+                            </div>
+                            <div className="space-y-2">
+                                <Skeleton className="h-4 w-24" />
+                                <Skeleton className="h-10 w-full" />
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <div className="space-y-2">
+                                <Label htmlFor="commissionRate">Platform Commission Rate (%)</Label>
+                                <Input id="commissionRate" type="number" defaultValue="20" />
+                            </div>
+                            <div className="flex items-center justify-between space-x-2 rounded-lg border p-4">
+                                <Label htmlFor="stripe-connect" className="flex flex-col space-y-1">
+                                    <span>Stripe Connect</span>
+                                    <span className="text-sm font-normal text-muted-foreground">
+                                        Enable Stripe for processing payments and payouts.
+                                    </span>
+                                </Label>
+                                <Switch id="stripe-connect" defaultChecked />
+                            </div>
+                             <div className="flex items-center justify-between space-x-2 rounded-lg border p-4">
+                                <Label htmlFor="paypal-connect" className="flex flex-col space-y-1">
+                                    <span>PayPal</span>
+                                    <span className="text-sm font-normal text-muted-foreground">
+                                        Enable PayPal for processing payments.
+                                    </span>
+                                </Label>
+                                <Switch id="paypal-connect" />
+                            </div>
+                        </>
+                    )}
+                </CardContent>
+                <CardFooter>
+                    <Button onClick={handleFinancialSave}>Save Financial Settings</Button>
+                </CardFooter>
+            </Card>
+            
             <Card>
                 <CardHeader>
                 <CardTitle>Email Templates</CardTitle>
