@@ -1,7 +1,6 @@
 
 import { AdminHeader } from '@/components/layout/admin-header';
 import ProtectedRoute from '@/components/layout/protected-route';
-import { Footer } from '@/components/layout/footer';
 
 export default function AdminLayout({
   children,
@@ -13,7 +12,6 @@ export default function AdminLayout({
         <div className="flex min-h-screen flex-col">
           <AdminHeader />
           <main className="flex flex-1 flex-col">{children}</main>
-          <Footer />
         </div>
     </ProtectedRoute>
   );

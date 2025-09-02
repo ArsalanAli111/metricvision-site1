@@ -33,7 +33,7 @@ interface ProfileData {
 
 const generateDummySubscriptions = (): Subscription[] => ([
     { id: 'sub_1', courseId: 'course_1', courseName: 'Advanced Spanish', courseImage: 'https://picsum.photos/seed/course1/150/100', status: 'active', startDate: '2024-10-21', endDate: '2025-01-21', paymentId: 'txn_123abc', amount: '5000 PKR', paymentMethod: 'Stripe' },
-    { id: 'sub_2', courseId: 'course_7', courseName: 'Beginner French', courseImage: 'https://picsum.photos/seed/course7/150/100', status: 'active', startDate: '2024-09-15', endDate: '2024-12-15', paymentId: 'txn_456def', amount: 'JazzCash' },
+    { id: 'sub_2', courseId: 'course_7', courseName: 'Beginner French', courseImage: 'https://picsum.photos/seed/course7/150/100', status: 'active', startDate: '2024-09-15', endDate: '2024-12-15', paymentId: 'txn_456def', amount: '4500 PKR', paymentMethod: 'JazzCash' },
     { id: 'sub_3', courseId: 'course_12', courseName: 'Intermediate German', courseImage: 'https://picsum.photos/seed/course12/150/100', status: 'expired', startDate: '2024-06-12', endDate: '2024-09-12', paymentId: 'txn_789ghi', amount: '4800 PKR', paymentMethod: 'EasyPaisa' },
 ]);
 
@@ -119,9 +119,10 @@ export default function ProfilePage() {
           </div>
 
           <Tabs defaultValue="account" className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
+            <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="account">Account</TabsTrigger>
               <TabsTrigger value="password">Password</TabsTrigger>
+              <TabsTrigger value="subscriptions">My Subscriptions</TabsTrigger>
             </TabsList>
             <TabsContent value="account">
               {isLoading || !profile ? renderAccountSkeleton() : (
@@ -158,6 +159,74 @@ export default function ProfilePage() {
                   <Button onClick={handleUpdatePassword}>Update Password</Button>
                 </CardContent>
               </Card>
+            </TabsContent>
+            <TabsContent value="subscriptions">
+                 <Card className="rounded-2xl shadow-sm">
+                    <CardHeader>
+                        <CardTitle>My Subscriptions</CardTitle>
+                        <CardDescription>View your active and past course subscriptions.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="rounded-lg border">
+                          <Table>
+                              <TableHeader>
+                                  <TableRow>
+                                      <TableHead className="w-[50px]"></TableHead>
+                                      <TableHead>Course</TableHead>
+                                      <TableHead>Status</TableHead>
+                                      <TableHead>Expires On</TableHead>
+                                      <TableHead className="text-right">Amount</TableHead>
+                                  </TableRow>
+                              </TableHeader>
+                              <TableBody>
+                                  {isLoading ? renderSubscriptionSkeletons() : (
+                                      subscriptions.map((sub) => (
+                                        <Collapsible asChild key={sub.id}>
+                                          <>
+                                            <TableRow className="group">
+                                                <TableCell>
+                                                    <CollapsibleTrigger asChild>
+                                                      <Button variant="ghost" size="icon" className="group-data-[state=open]:rotate-180">
+                                                          <ChevronDown className="h-5 w-5" />
+                                                      </Button>
+                                                    </CollapsibleTrigger>
+                                                </TableCell>
+                                                <TableCell>
+                                                    <div className="flex items-center gap-3">
+                                                        <Image src={sub.courseImage} alt={sub.courseName} width={64} height={42} className="rounded-md object-cover" />
+                                                        <span className="font-medium">{sub.courseName}</span>
+                                                    </div>
+                                                </TableCell>
+                                                <TableCell>
+                                                    <Badge variant={sub.status === 'active' ? 'default' : 'secondary'}>{sub.status}</Badge>
+                                                </TableCell>
+                                                <TableCell>{format(new Date(sub.endDate), 'PPP')}</TableCell>
+                                                <TableCell className="text-right">{sub.amount}</TableCell>
+                                            </TableRow>
+                                            <CollapsibleContent asChild>
+                                                <TableRow>
+                                                    <TableCell colSpan={5} className="p-0">
+                                                        <div className="bg-muted/50 p-4">
+                                                           <h4 className="font-semibold mb-2">Subscription Details</h4>
+                                                           <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
+                                                                <div><p className="text-muted-foreground">Start Date</p><p>{format(new Date(sub.startDate), 'PPP')}</p></div>
+                                                                <div><p className="text-muted-foreground">End Date</p><p>{format(new Date(sub.endDate), 'PPP')}</p></div>
+                                                                <div><p className="text-muted-foreground">Payment ID</p><p>{sub.paymentId}</p></div>
+                                                                <div><p className="text-muted-foreground">Payment Method</p><p>{sub.paymentMethod}</p></div>
+                                                           </div>
+                                                        </div>
+                                                    </TableCell>
+                                                </TableRow>
+                                            </CollapsibleContent>
+                                          </>
+                                        </Collapsible>
+                                      ))
+                                  )}
+                              </TableBody>
+                          </Table>
+                        </div>
+                    </CardContent>
+                </Card>
             </TabsContent>
           </Tabs>
         </div>
