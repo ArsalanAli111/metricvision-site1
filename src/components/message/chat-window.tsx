@@ -8,8 +8,8 @@ import { ChatHeader } from "./chat-header"
 import { ChatMessages } from "./chat-messages"
 import { MessageInput } from "./message-input"
 import { useToast } from "@/hooks/use-toast";
-import { getConversationsForUser, getMessagesForConversation, sendMessage } from "@/lib/firebase/services/conversations";
-import type { Conversation, Message } from "@/types/messages";
+import { getConversationsForUser, getMessagesForConversation, sendMessage, createConversation } from "@/lib/firebase/services/conversations";
+import type { Conversation, Message, Participant } from "@/types/messages";
 import { useAuth } from "@/context/auth-context";
 
 export function ChatWindow() {
@@ -20,29 +20,39 @@ export function ChatWindow() {
   const [isLoadingMessages, setIsLoadingMessages] = React.useState(false);
   const { toast } = useToast();
   const { user } = useAuth();
+  const [searchQuery, setSearchQuery] = React.useState('');
 
-  // Fetch initial conversations
+  // Fetch initial conversations and search results
   React.useEffect(() => {
     if (!user) return;
+    
+    setIsLoadingConversations(true);
 
-    const unsubscribe = getConversationsForUser(user.email, (newConversations) => {
+    const unsubscribe = getConversationsForUser(user.email, user.role, (newConversations) => {
         setConversations(newConversations);
         if (isLoadingConversations) {
             // If it's the initial load and there's no active conversation, select the first one.
             if (!activeConversation && newConversations.length > 0) {
                  handleSelectConversation(newConversations[0]);
             }
-            setIsLoadingConversations(false);
         }
-    });
+        setIsLoadingConversations(false);
+    }, searchQuery);
 
     return () => unsubscribe(); // Cleanup subscription on unmount
-  }, [user, isLoadingConversations, activeConversation]);
+  }, [user, searchQuery]);
 
 
   // Listen for messages in the active conversation
   React.useEffect(() => {
     if (!activeConversation) return;
+
+    // A conversation created from a search result might not have an ID yet.
+    if (!activeConversation.id) {
+        setMessages([]);
+        setIsLoadingMessages(false);
+        return;
+    }
 
     const unsubscribe = getMessagesForConversation(activeConversation.id, (newMessages) => {
         setMessages(newMessages);
@@ -54,17 +64,39 @@ export function ChatWindow() {
   }, [activeConversation]);
 
 
-  const handleSelectConversation = (conversation: Conversation) => {
-    setIsLoadingMessages(true);
-    setMessages([]); // Clear old messages immediately
-    setActiveConversation(conversation);
+  const handleSelectConversation = async (conversation: Conversation) => {
+    if (conversation.id) {
+        setIsLoadingMessages(true);
+        setMessages([]); // Clear old messages immediately
+        setActiveConversation(conversation);
+    } else {
+        // This is a "potential" conversation from search results.
+        // We don't have an ID yet. We set it as active, but won't fetch messages.
+        // A message will be created when the user sends the first message.
+        setActiveConversation(conversation);
+        setMessages([]);
+        setIsLoadingMessages(false);
+    }
   }
 
   const handleSendMessage = async (messageText: string) => {
     if (!activeConversation || !user) return;
     
+    let conversationId = activeConversation.id;
+
     try {
-        await sendMessage(activeConversation.id, user.email, messageText);
+        // If the conversation has no ID, it's a new one that needs to be created.
+        if (!conversationId) {
+             const newConversationId = await createConversation(activeConversation.participants);
+             if (!newConversationId) {
+                throw new Error("Could not create new conversation.");
+             }
+             conversationId = newConversationId;
+             // Set the new ID on the active conversation to enable message listening
+             setActiveConversation(prev => prev ? { ...prev, id: newConversationId } : null);
+        }
+        
+        await sendMessage(conversationId, user.email, messageText, activeConversation.participants);
         // The message will appear automatically due to the real-time listener.
     } catch (error) {
         console.error("Error sending message:", error);
@@ -84,6 +116,8 @@ export function ChatWindow() {
             isLoading={isLoadingConversations}
             onSelectConversation={handleSelectConversation}
             activeConversation={activeConversation}
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
          />
       </div>
       <div className="flex flex-1 flex-col">

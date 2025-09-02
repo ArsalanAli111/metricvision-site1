@@ -5,6 +5,7 @@ import * as React from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Paperclip, Send, Loader2 } from 'lucide-react';
+import type { Participant } from '@/types/messages';
 
 interface MessageInputProps {
     disabled: boolean;

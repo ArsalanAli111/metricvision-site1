@@ -18,17 +18,13 @@ interface ConversationListProps {
     isLoading: boolean;
     onSelectConversation: (conversation: Conversation) => void;
     activeConversation: Conversation | null;
+    searchQuery: string;
+    setSearchQuery: (query: string) => void;
 }
 
-export function ConversationList({ conversations, isLoading, onSelectConversation, activeConversation }: ConversationListProps) {
+export function ConversationList({ conversations, isLoading, onSelectConversation, activeConversation, searchQuery, setSearchQuery }: ConversationListProps) {
     const { user } = useAuth();
-    const [searchQuery, setSearchQuery] = React.useState('');
-
-    const filteredConversations = conversations.filter(convo => {
-        const otherParticipant = convo.participants.find(p => p.email !== user?.email);
-        return otherParticipant?.name.toLowerCase().includes(searchQuery.toLowerCase());
-    });
-
+    
     const renderSkeletons = () => {
         return Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="flex items-center gap-4 p-3">
@@ -39,25 +35,6 @@ export function ConversationList({ conversations, isLoading, onSelectConversatio
                 </div>
             </div>
         ));
-    }
-    
-    if (isLoading) {
-       return (
-            <>
-                <CardHeader className="p-4">
-                    <CardTitle className="text-2xl">Messages</CardTitle>
-                    <div className="relative mt-2">
-                        <Input placeholder="Search conversations..." className="pl-10" value="" disabled />
-                        <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
-                    </div>
-                </CardHeader>
-                <ScrollArea className="flex-1">
-                    <CardContent className="p-2">
-                        {renderSkeletons()}
-                    </CardContent>
-                </ScrollArea>
-            </>
-       )
     }
 
   return (
@@ -70,26 +47,31 @@ export function ConversationList({ conversations, isLoading, onSelectConversatio
                 className="pl-10"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                disabled={isLoading}
             />
             <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
         </div>
       </CardHeader>
       <ScrollArea className="flex-1">
         <CardContent className="p-2">
-            {filteredConversations.length === 0 && !isLoading ? (
-                 <p className="p-4 text-center text-sm text-muted-foreground">No conversations found.</p>
+            {isLoading ? (
+                 renderSkeletons()
+            ) : conversations.length === 0 ? (
+                 <p className="p-4 text-center text-sm text-muted-foreground">
+                    {searchQuery ? 'No users found.' : 'No conversations found.'}
+                </p>
             ) : (
-                filteredConversations.map((convo) => {
+                conversations.map((convo) => {
                     const otherParticipant = convo.participants.find(p => p.email !== user?.email);
                     if (!otherParticipant) return null;
 
                     return (
                         <button 
-                            key={convo.id} 
+                            key={convo.id || otherParticipant.email} 
                             onClick={() => onSelectConversation(convo)}
                             className={cn(
                                 "flex w-full items-center gap-4 rounded-lg p-3 text-left transition-colors hover:bg-muted",
-                                activeConversation?.id === convo.id && "bg-primary/10"
+                                activeConversation?.participants.find(p => p.email === otherParticipant.email) && "bg-primary/10"
                             )}
                         >
                             <Avatar>
@@ -97,19 +79,21 @@ export function ConversationList({ conversations, isLoading, onSelectConversatio
                                 <AvatarFallback>{otherParticipant.name.charAt(0)}</AvatarFallback>
                             </Avatar>
                             <div className="flex-1 overflow-hidden">
-                                <p className={cn("font-semibold", activeConversation?.id === convo.id && "text-primary")}>{otherParticipant.name}</p>
-                                <p className="truncate text-sm text-muted-foreground">{convo.lastMessage}</p>
+                                <p className={cn("font-semibold", activeConversation?.participants.find(p => p.email === otherParticipant.email) && "text-primary")}>{otherParticipant.name}</p>
+                                <p className="truncate text-sm text-muted-foreground">{convo.lastMessage || otherParticipant.email}</p>
                             </div>
-                            <div className="text-right">
-                                <p className="text-xs text-muted-foreground">
-                                    {convo.lastMessageTimestamp ? formatDistanceToNow(new Date(convo.lastMessageTimestamp), { addSuffix: true }) : ''}
-                                </p>
-                                {convo.unreadCount > 0 && (
-                                    <div className="mt-1 flex items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">
-                                        {convo.unreadCount}
-                                    </div>
-                                )}
-                            </div>
+                            {convo.lastMessageTimestamp && (
+                                <div className="text-right">
+                                    <p className="text-xs text-muted-foreground">
+                                        {formatDistanceToNow(new Date(convo.lastMessageTimestamp), { addSuffix: true })}
+                                    </p>
+                                    {convo.unreadCount > 0 && (
+                                        <div className="mt-1 flex items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">
+                                            {convo.unreadCount}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
                         </button>
                     )
                 })
