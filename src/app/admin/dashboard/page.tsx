@@ -20,6 +20,7 @@ import {
   Server,
   CheckCircle2,
   type LucideIcon,
+  DollarSign,
 } from 'lucide-react';
 import { UserActivityChart } from '@/components/admin/dashboard/user-activity-chart';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -57,6 +58,7 @@ const iconMap: { [key: string]: LucideIcon } = {
   BookOpen: BookOpen,
   Calendar: Calendar,
   MessageSquare: MessageSquare,
+  DollarSign: DollarSign,
 };
 
 const activityIconMap: { [key: string]: LucideIcon } = {
@@ -78,28 +80,33 @@ export default function AdminDashboardPage() {
     const fetchDashboardData = async () => {
       setIsLoading(true);
       try {
-        // In a real app, you would fetch from multiple secure, role-based API endpoints.
-        // Example:
-        // const token = localStorage.getItem('authToken');
-        // const statsPromise = fetch('/api/admin/dashboard-stats', { headers: { 'Authorization': `Bearer ${token}` } });
-        // const activityPromise = fetch('/api/admin/recent-activity', { headers: { 'Authorization': `Bearer ${token}` } });
-        // const coursesPromise = fetch('/api/admin/trending-courses', { headers: { 'Authorization': `Bearer ${token}` } });
-        // const [statsRes, activityRes, coursesRes] = await Promise.all([statsPromise, activityPromise, coursesPromise]);
-        // if(!statsRes.ok || !activityRes.ok || !coursesRes.ok) throw new Error("Failed to fetch dashboard data");
-        // const statsData = await statsRes.json();
-        // const activityData = await activityRes.json();
-        // const courseData = await coursesRes.json();
-
-        // For this prototype, we'll use a single Genkit flow to simulate the data fetching.
         const allData = await getDashboardStats();
 
-        // Map icons for activities
         const mappedActivities = allData.recentActivities.map(act => ({
             ...act,
             icon: activityIconMap[act.type] || HelpCircle
         }));
         
-        setStats(allData.stats);
+        // Add new financial stats for admin
+        const financialStats: DashboardStat[] = [
+            {
+              title: 'Total Revenue',
+              value: '$48,950',
+              icon: 'DollarSign',
+              change: '+20.1% from last month',
+            },
+            {
+              title: 'Admin Commission',
+              value: '$9,790',
+              icon: 'DollarSign',
+              change: '+18.3% from last month',
+            }
+        ];
+        
+        // Combine original stats with new financial stats, ensuring financial stats appear first
+        const reorderedStats = [...financialStats, ...allData.stats.filter(s => s.title !== 'Total Revenue' && s.title !== 'Admin Commission')];
+        
+        setStats(reorderedStats);
         setRecentActivities(mappedActivities);
         setTrendingCourses(allData.trendingCourses);
 
@@ -281,5 +288,3 @@ export default function AdminDashboardPage() {
     </div>
   );
 }
-
-    
