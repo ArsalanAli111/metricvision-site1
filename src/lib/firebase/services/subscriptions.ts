@@ -1,6 +1,7 @@
 
+
 import { db } from '@/lib/firebase/config';
-import { collection, addDoc, serverTimestamp, doc, updateDoc } from 'firebase/firestore';
+import { collection, addDoc, serverTimestamp, doc, updateDoc, setDoc } from 'firebase/firestore';
 import { format, addDays } from 'date-fns';
 import type { Subscription } from '@/types';
 
@@ -17,12 +18,13 @@ export async function createSubscription(data: {
     instructorId: string;
     courseName: string;
     courseImage: string;
-    amount: number; // Amount in smallest currency unit (e.g., cents)
+    amount: number; // Amount in dollars
     paymentMethod: 'Stripe' | 'JazzCash' | 'EasyPaisa' | 'Free';
 }): Promise<Subscription> {
     
     // 1. Create the transaction document
-    const transactionRef = await addDoc(collection(db, "transactions"), {
+    const transactionRef = doc(collection(db, "transactions"));
+    await setDoc(transactionRef, {
         studentId: data.studentId,
         instructorId: data.instructorId,
         courseId: data.courseId,
@@ -36,7 +38,7 @@ export async function createSubscription(data: {
 
     // 2. Create the subscription document
     const today = new Date();
-    const subscriptionData = {
+    const subscriptionData: Omit<Subscription, 'id'> = {
         studentId: data.studentId,
         courseId: data.courseId,
         instructorId: data.instructorId,
@@ -49,7 +51,8 @@ export async function createSubscription(data: {
         amount: data.amount,
         paymentMethod: data.paymentMethod,
     };
-    const subscriptionRef = await addDoc(collection(db, "subscriptions"), subscriptionData);
+    const subscriptionRef = doc(collection(db, "subscriptions"));
+    await setDoc(subscriptionRef, subscriptionData);
 
     return {
         id: subscriptionRef.id,
@@ -81,3 +84,5 @@ export async function renewSubscription(subscriptionId: string) {
         // In a real app, you'd also create a new transaction record here.
     });
 }
+
+    

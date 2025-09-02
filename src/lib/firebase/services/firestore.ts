@@ -1,9 +1,10 @@
 
+
 'use client';
 
 import { db } from '@/lib/firebase/config';
 import { collection, getDocs, writeBatch, doc, getDoc, query, where, limit } from 'firebase/firestore';
-import type { User, Course, Event, Transaction, AdminDashboardData, InstructorDashboardData } from '@/types';
+import type { User, Course, Event, Transaction, AdminDashboardData, InstructorDashboardData, Subscription } from '@/types';
 import { USERS, COURSES, EVENTS, TRANSACTIONS, SUBSCRIPTIONS } from '../seed';
 
 // --- READ OPERATIONS ---
@@ -23,7 +24,6 @@ export async function getCourses(): Promise<Course[]> {
 export async function getAdminDashboardData(): Promise<AdminDashboardData> {
     const usersSnapshot = await getDocs(collection(db, 'users'));
     const coursesSnapshot = await getDocs(collection(db, 'courses'));
-    const eventsSnapshot = await getDocs(collection(db, 'events'));
     const transactionsSnapshot = await getDocs(collection(db, 'transactions'));
     
     const totalUsers = usersSnapshot.size;
@@ -33,8 +33,8 @@ export async function getAdminDashboardData(): Promise<AdminDashboardData> {
     // In a real app, changes would be calculated against a previous period
     return {
         stats: [
-             { title: 'Total Revenue', value: `$${(totalRevenue / 100).toFixed(2)}`, icon: 'DollarSign', change: '+20.1% from last month' },
-             { title: 'Admin Commission', value: `$${(adminCommission / 100).toFixed(2)}`, icon: 'DollarSign', change: '+18.3% from last month' },
+             { title: 'Total Revenue', value: `$${(totalRevenue).toFixed(2)}`, icon: 'DollarSign', change: '+20.1% from last month' },
+             { title: 'Admin Commission', value: `$${(adminCommission).toFixed(2)}`, icon: 'DollarSign', change: '+18.3% from last month' },
              { title: 'Total Users', value: totalUsers.toLocaleString(), icon: 'Users', change: `+15% from last month` },
              { title: 'Active Courses', value: coursesSnapshot.size.toLocaleString(), icon: 'BookOpen', change: '+5 this month' },
         ],
@@ -62,7 +62,11 @@ export async function getInstructorDashboardData(instructorId: string): Promise<
     const qTransactions = query(collection(db, 'transactions'), where('instructorId', '==', instructorId));
     const transactionsSnapshot = await getDocs(qTransactions);
 
-    const totalStudents = coursesSnapshot.docs.reduce((acc, doc) => acc + (doc.data().studentCount || 0), 0); // Assuming studentCount is on course doc
+    // To get total students, we'd query the 'enrollments' collection for each course.
+    // For simplicity in this dashboard view, we'll estimate this.
+    const enrollmentsSnapshot = await getDocs(query(collection(db, 'enrollments'), where('instructorId', '==', instructorId)));
+    const totalStudents = enrollmentsSnapshot.size;
+
     const totalEarnings = transactionsSnapshot.docs.reduce((acc, doc) => acc + doc.data().instructorAmount, 0);
 
     return {
@@ -70,11 +74,11 @@ export async function getInstructorDashboardData(instructorId: string): Promise<
         stats: [
             { title: 'Active Courses', value: coursesSnapshot.size.toString(), icon: 'BookOpen', change: '+1 this month' },
             { title: 'Total Students', value: totalStudents.toLocaleString(), icon: 'Users', change: '+32 this month' },
-            { title: 'Total Earnings', value: `$${(totalEarnings / 100).toFixed(2)}`, icon: 'DollarSign', change: '+15% this month' },
+            { title: 'Total Earnings', value: `$${(totalEarnings).toFixed(2)}`, icon: 'DollarSign', change: '+15% this month' },
             { title: 'Unread Messages', value: '4', icon: 'MessageSquare', change: 'From Klaus Mueller' },
         ],
         recentStudentActivity: [
-            // This would be fetched from an 'activity' collection in a real app
+            // This would be fetched from an 'activity' or 'progress' collection in a real app
              { student: { name: 'Olivia Martin', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704d' }, action: 'completed "Lesson 5: Subjunctive Tense"', course: 'Advanced Spanish', progress: 80, time: '15 minutes ago' },
              { student: { name: 'Yuki Tanaka', avatar: 'https://picsum.photos/id/1035/100/100' }, action: 'scored 95% on "Kanji Quiz 1"', course: 'Japanese N5', progress: 30, time: '1 hour ago' },
         ],
@@ -88,6 +92,7 @@ export async function getInstructorDashboardData(instructorId: string): Promise<
 
 export async function getStudentProfileData(studentId: string) {
     const userDocRef = doc(db, "users", studentId);
+    // This needs to be updated to query enrollments and then join with course data
     const subscriptionsQuery = query(collection(db, "subscriptions"), where("studentId", "==", studentId));
 
     const userDocSnap = await getDoc(userDocRef);
@@ -115,63 +120,30 @@ export async function getStudentProfileData(studentId: string) {
 export async function seedDatabase() {
     const batch = writeBatch(db);
 
-    // Check if users collection is empty
-    const usersSnapshot = await getDocs(query(collection(db, 'users'), limit(1)));
-    if (usersSnapshot.empty) {
-        console.log("Seeding users...");
-        USERS.forEach(user => {
-            const userRef = doc(db, 'users', user.id);
-            batch.set(userRef, user);
-        });
-    } else {
-        console.log("Users collection already has data. Skipping seed.");
-    }
-    
-    const coursesSnapshot = await getDocs(query(collection(db, 'courses'), limit(1)));
-    if (coursesSnapshot.empty) {
-        console.log("Seeding courses...");
-        COURSES.forEach(course => {
-            const courseRef = doc(db, 'courses', course.id);
-            batch.set(courseRef, course);
-        });
-    } else {
-        console.log("Courses collection already has data. Skipping seed.");
-    }
+    const collectionsToSeed = [
+        { name: 'users', data: USERS, idField: 'id' },
+        { name: 'courses', data: COURSES, idField: 'id' },
+        { name: 'schedules', data: EVENTS, idField: 'id'},
+        { name: 'enrollments', data: SUBSCRIPTIONS, idField: 'id'},
+        { name: 'transactions', data: TRANSACTIONS, idField: 'id' }
+    ];
 
-    const eventsSnapshot = await getDocs(query(collection(db, 'events'), limit(1)));
-    if (eventsSnapshot.empty) {
-        console.log("Seeding events...");
-        EVENTS.forEach(event => {
-            const eventRef = doc(collection(db, 'events'));
-            batch.set(eventRef, event);
-        });
-    } else {
-        console.log("Events collection already has data. Skipping seed.");
+    for (const { name, data, idField } of collectionsToSeed) {
+        const snapshot = await getDocs(query(collection(db, name), limit(1)));
+        if (snapshot.empty) {
+            console.log(`Seeding ${name}...`);
+            data.forEach((item: any) => {
+                const docRef = doc(db, name, item[idField]);
+                const { id, ...rest } = item;
+                batch.set(docRef, rest);
+            });
+        } else {
+            console.log(`${name} collection already has data. Skipping seed.`);
+        }
     }
-
-    const transactionsSnapshot = await getDocs(query(collection(db, 'transactions'), limit(1)));
-    if (transactionsSnapshot.empty) {
-        console.log("Seeding transactions...");
-        TRANSACTIONS.forEach(transaction => {
-            const transactionRef = doc(collection(db, 'transactions'));
-            batch.set(transactionRef, transaction);
-        });
-    } else {
-        console.log("Transactions collection already has data. Skipping seed.");
-    }
-
-    const subscriptionsSnapshot = await getDocs(query(collection(db, 'subscriptions'), limit(1)));
-    if (subscriptionsSnapshot.empty) {
-        console.log("Seeding subscriptions...");
-        SUBSCRIPTIONS.forEach(subscription => {
-            const subscriptionRef = doc(db, 'subscriptions', subscription.id);
-            batch.set(subscriptionRef, subscription);
-        });
-    } else {
-        console.log("Subscriptions collection already has data. Skipping seed.");
-    }
-
 
     await batch.commit();
     console.log("Database seeding process completed.");
 }
+
+    

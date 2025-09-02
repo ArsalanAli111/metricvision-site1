@@ -1,8 +1,10 @@
 
+
 import type { LucideIcon } from 'lucide-react';
 
 export interface User {
-  id: string; // email
+  id: string; // email also used as id
+  email: string;
   name: string;
   avatar: string;
   role: 'Student' | 'Instructor' | 'Admin';
@@ -19,7 +21,7 @@ export interface Course {
     level: 'Beginner' | 'Intermediate' | 'Advanced';
     category: string;
     duration: string; // e.g. "8 Weeks"
-    price: number; // in cents or smallest currency unit
+    price: number; // price in dollars
     image: string;
     imageHint: string;
     status: 'Published' | 'Draft' | 'Archived';
@@ -27,11 +29,11 @@ export interface Course {
 }
 
 export interface Enrollment {
-    id: string;
+    enrollmentId: string;
     userId: string;
     courseId: string;
-    enrollmentDate: string;
-    progress: number; // Percentage
+    enrolledAt: string; // ISO timestamp
+    status: 'active' | 'completed' | 'dropped';
 }
 
 export interface Event {
@@ -51,9 +53,9 @@ export interface Transaction {
     studentId: string;
     instructorId: string;
     courseId: string;
-    amount: number; // in cents
-    commission: number; // in cents
-    instructorAmount: number; // in cents
+    amount: number; // in dollars
+    commission: number; // in dollars
+    instructorAmount: number; // in dollars
     paymentMethod: 'Stripe' | 'JazzCash' | 'EasyPaisa' | 'Free';
     status: 'succeeded' | 'pending' | 'failed';
     timestamp: string; // ISO string
@@ -70,7 +72,7 @@ export interface Subscription {
   startDate: string;
   endDate: string;
   paymentId: string | null;
-  amount: number; // in cents
+  amount: number; // in dollars
   paymentMethod: 'Stripe' | 'JazzCash' | 'EasyPaisa' | 'Free';
 }
 
@@ -131,3 +133,5 @@ export interface InstructorDashboardData {
         engagement: 'High' | 'Medium' | 'Low';
     };
 }
+
+    
