@@ -7,7 +7,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { collection, getDocs, getCountFromServer, query, where } from 'firebase/firestore';
+import { collection, getDocs, getCountFromServer, query, where, doc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import type { AdminDashboardData, InstructorDashboardData } from '@/types';
 
@@ -91,15 +91,18 @@ export async function getInstructorDashboardData(instructorId: string): Promise<
     const coursesQuery = query(collection(db, 'courses'), where('instructorId', '==', instructorId));
     const transactionsQuery = query(collection(db, 'transactions'), where('instructorId', '==', instructorId));
     const enrollmentsQuery = query(collection(db, 'subscriptions'), where('instructorId', '==', instructorId));
+    const instructorDocRef = doc(db, 'users', instructorId);
     
     const [
         coursesCountSnapshot, 
         transactionsSnapshot, 
         enrollmentsCountSnapshot,
+        instructorDoc,
     ] = await Promise.all([
         getCountFromServer(coursesQuery),
         getDocs(transactionsQuery),
         getCountFromServer(enrollmentsQuery),
+        getDoc(instructorDocRef),
     ]);
     
     const totalCourses = coursesCountSnapshot.data().count;
@@ -109,7 +112,7 @@ export async function getInstructorDashboardData(instructorId: string): Promise<
     const totalEarnings = transactionsSnapshot.docs.reduce((acc, doc) => acc + doc.data().instructorAmount, 0);
 
     return {
-        instructorName: 'Instructor', // In a real app, fetch the instructor's name
+        instructorName: instructorDoc.data()?.name || 'Instructor',
         stats: [
             { title: 'Active Courses', value: totalCourses.toString(), icon: 'BookOpen', change: '+1 this month' },
             { title: 'Total Students', value: totalStudents.toLocaleString(), icon: 'Users', change: '+32 this month' },
