@@ -18,6 +18,10 @@ import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTheme } from 'next-themes';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { CreditCard, MoreVertical } from 'lucide-react';
 
 interface SettingsData {
   notifications: {
@@ -32,11 +36,30 @@ interface SettingsData {
   };
 }
 
+interface PaymentHistoryItem {
+    id: string;
+    courseName: string;
+    amount: string;
+    status: 'Success' | 'Pending' | 'Failed';
+    date: string;
+    transactionId: string;
+    paymentMethod: 'JazzCash' | 'EasyPaisa' | 'Stripe';
+    reference: string;
+}
+
+const generateDummyPayments = (): PaymentHistoryItem[] => ([
+    { id: '1', courseName: 'Advanced Spanish', amount: '5000 PKR', status: 'Success', date: '2024-10-21', transactionId: 'txn_123abc', paymentMethod: 'Stripe', reference: 'ch_123abc' },
+    { id: '2', courseName: 'Beginner French', amount: '4500 PKR', status: 'Success', date: '2024-09-15', transactionId: 'txn_456def', paymentMethod: 'JazzCash', reference: 'jj_456def' },
+    { id: '3', courseName: 'Intermediate German', amount: '4800 PKR', status: 'Failed', date: '2024-09-12', transactionId: 'txn_789ghi', paymentMethod: 'EasyPaisa', reference: 'ep_789ghi' },
+]);
+
+
 export default function SettingsPage() {
   const { toast } = useToast();
   const { theme, setTheme } = useTheme();
   const [isLoading, setIsLoading] = React.useState(true);
   const [settings, setSettings] = React.useState<SettingsData | null>(null);
+  const [paymentHistory, setPaymentHistory] = React.useState<PaymentHistoryItem[]>([]);
 
   React.useEffect(() => {
     // Simulate fetching settings
@@ -53,6 +76,7 @@ export default function SettingsPage() {
           language: 'en',
         },
       });
+      setPaymentHistory(generateDummyPayments());
       setIsLoading(false);
     }, 1000);
     return () => clearTimeout(timer);
@@ -103,15 +127,31 @@ export default function SettingsPage() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <main className="flex-1 p-4 sm:px-6 md:gap-8 md:p-8">
-        <div className="mx-auto w-full max-w-screen-md">
+        <div className="mx-auto w-full max-w-screen-lg">
           <div className="mb-8">
             <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
             <p className="text-lg text-muted-foreground">Customize your application experience.</p>
           </div>
-          <div className="grid gap-6">
-            {isLoading || !settings ? renderSkeletons() : (
-              <>
-                <Card className="rounded-2xl shadow-sm">
+          <Tabs defaultValue="notifications" className="w-full">
+             <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="notifications">Notifications</TabsTrigger>
+                <TabsTrigger value="appearance">Appearance</TabsTrigger>
+                <TabsTrigger value="billing">Billing</TabsTrigger>
+            </TabsList>
+            <TabsContent value="notifications">
+                {isLoading || !settings ? (
+                    <Card className="rounded-2xl shadow-sm mt-6">
+                        <CardHeader>
+                          <CardTitle>Notifications</CardTitle>
+                          <CardDescription>Manage how you receive notifications.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                          <Skeleton className="h-20 w-full" />
+                          <Skeleton className="h-20 w-full" />
+                        </CardContent>
+                    </Card>
+                ) : (
+                <Card className="rounded-2xl shadow-sm mt-6">
                   <CardHeader><CardTitle>Notifications</CardTitle><CardDescription>Manage how you receive notifications.</CardDescription></CardHeader>
                   <CardContent className="space-y-6">
                     <div className="flex items-center justify-between space-x-2 rounded-lg border p-4">
@@ -133,7 +173,19 @@ export default function SettingsPage() {
                   </CardContent>
                   <CardFooter><Button onClick={handleSave}>Save Preferences</Button></CardFooter>
                 </Card>
-                <Card className="rounded-2xl shadow-sm">
+                )}
+            </TabsContent>
+            <TabsContent value="appearance">
+                 {isLoading || !settings ? (
+                     <Card className="rounded-2xl shadow-sm mt-6">
+                        <CardHeader><CardTitle>Appearance</CardTitle><CardDescription>Customize the look and feel of the application.</CardDescription></CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="space-y-2"><Skeleton className="h-4 w-12" /><Skeleton className="h-10 w-full" /></div>
+                          <div className="space-y-2"><Skeleton className="h-4 w-20" /><Skeleton className="h-10 w-full" /></div>
+                        </CardContent>
+                     </Card>
+                 ) : (
+                <Card className="rounded-2xl shadow-sm mt-6">
                   <CardHeader><CardTitle>Appearance</CardTitle><CardDescription>Customize the look and feel of the application.</CardDescription></CardHeader>
                   <CardContent className="space-y-4">
                     <div className="space-y-2">
@@ -157,11 +209,68 @@ export default function SettingsPage() {
                   </CardContent>
                   <CardFooter><Button onClick={handleSave}>Save Preferences</Button></CardFooter>
                 </Card>
-              </>
-            )}
-          </div>
+                 )}
+            </TabsContent>
+            <TabsContent value="billing">
+                <div className="grid gap-6 mt-6">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Payment Method</CardTitle>
+                            <CardDescription>Manage your saved payment information.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                             <div className="flex items-center justify-between rounded-lg border p-4">
+                                <div className="flex items-center gap-4">
+                                    <CreditCard className="h-8 w-8 text-muted-foreground" />
+                                    <div>
+                                        <p className="font-semibold">Visa ending in 4242</p>
+                                        <p className="text-sm text-muted-foreground">Expires 12/2026</p>
+                                    </div>
+                                </div>
+                                <Button variant="outline">Update</Button>
+                            </div>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader>
+                            <CardTitle>Payment History</CardTitle>
+                            <CardDescription>A record of your transactions.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                             <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                    <TableHead>Course</TableHead>
+                                    <TableHead>Amount</TableHead>
+                                    <TableHead>Status</TableHead>
+                                    <TableHead>Date</TableHead>
+                                    <TableHead>
+                                        <span className="sr-only">Actions</span>
+                                    </TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {paymentHistory.map((item) => (
+                                        <TableRow key={item.id}>
+                                            <TableCell className="font-medium">{item.courseName}</TableCell>
+                                            <TableCell>{item.amount}</TableCell>
+                                            <TableCell>
+                                                <Badge variant={item.status === 'Success' ? 'default' : item.status === 'Failed' ? 'destructive' : 'secondary'}>{item.status}</Badge>
+                                            </TableCell>
+                                            <TableCell>{item.date}</TableCell>
+                                            <TableCell><Button variant="ghost" size="icon"><MoreVertical className="h-4 w-4" /></Button></TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                </div>
+            </TabsContent>
+          </Tabs>
         </div>
       </main>
     </div>
   );
-}
+
+    
