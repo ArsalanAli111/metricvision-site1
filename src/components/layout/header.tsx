@@ -11,7 +11,6 @@ import {
   Calendar,
   MessageSquare,
   LifeBuoy,
-  Bell,
 } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { SearchDialog } from './search-dialog';
@@ -25,7 +24,6 @@ const studentMenuItems = [
   { name: 'Courses', href: '/courses', icon: BookOpen },
   { name: 'Schedule', href: '/schedule', icon: Calendar },
   { name: 'Messages', href: '/message', icon: MessageSquare },
-  { name: 'Notifications', href: '/notifications', icon: Bell },
   { name: 'Support', href: '/support', icon: LifeBuoy },
 ];
 
