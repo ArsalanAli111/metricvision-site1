@@ -227,9 +227,9 @@ export default function ProfilePage() {
                                     </TableHeader>
                                     <TableBody>
                                         {paymentHistory.map((item) => (
-                                            <Collapsible key={item.id} asChild>
-                                                <React.Fragment>
-                                                    <TableRow className="group">
+                                            <Collapsible asChild key={item.id} className="group">
+                                                <tbody>
+                                                    <TableRow>
                                                         <TableCell>
                                                             <CollapsibleTrigger asChild>
                                                                 <Button variant="ghost" size="icon" className="h-8 w-8">
@@ -268,7 +268,7 @@ export default function ProfilePage() {
                                                           </TableCell>
                                                         </tr>
                                                     </CollapsibleContent>
-                                                </React.Fragment>
+                                                </tbody>
                                             </Collapsible>
                                         ))}
                                     </TableBody>
@@ -289,4 +289,3 @@ export default function ProfilePage() {
     </div>
   );
 }
-
