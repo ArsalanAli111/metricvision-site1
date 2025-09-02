@@ -37,6 +37,7 @@ import * as XLSX from 'xlsx';
 import { format } from 'date-fns';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
+import { ViewUserLogsDialog } from '@/components/admin/users/view-logs-dialog';
 
 
 const generateDummyUsers = () => {
@@ -90,24 +91,40 @@ const ITEMS_PER_PAGE = 10;
 
 export default function AdminUsersPage() {
   const [users, setUsers] = React.useState<User[]>([]);
+  const [filteredUsers, setFilteredUsers] = React.useState<User[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [selectedUser, setSelectedUser] = React.useState<User | null>(null);
   const [isFormOpen, setIsFormOpen] = React.useState(false);
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = React.useState(false);
+  const [isLogsOpen, setIsLogsOpen] = React.useState(false);
   const { toast } = useToast();
   const [currentPage, setCurrentPage] = React.useState(1);
+  const [searchQuery, setSearchQuery] = React.useState('');
 
   React.useEffect(() => {
     // Simulate fetching users
     const timer = setTimeout(() => {
-        setUsers(generateDummyUsers());
+        const dummyUsers = generateDummyUsers();
+        setUsers(dummyUsers);
+        setFilteredUsers(dummyUsers);
         setIsLoading(false);
     }, 1500);
     return () => clearTimeout(timer);
   }, []);
 
-  const totalPages = Math.ceil(users.length / ITEMS_PER_PAGE);
-  const paginatedUsers = users.slice(
+  React.useEffect(() => {
+    const lowercasedQuery = searchQuery.toLowerCase();
+    const filtered = users.filter(user =>
+      user.name.toLowerCase().includes(lowercasedQuery) ||
+      user.email.toLowerCase().includes(lowercasedQuery)
+    );
+    setFilteredUsers(filtered);
+    setCurrentPage(1); // Reset to first page on new search
+  }, [searchQuery, users]);
+
+
+  const totalPages = Math.ceil(filteredUsers.length / ITEMS_PER_PAGE);
+  const paginatedUsers = filteredUsers.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE
   );
@@ -126,6 +143,11 @@ export default function AdminUsersPage() {
     setSelectedUser(user);
     setIsDeleteAlertOpen(true);
   };
+
+  const handleViewLogs = (user: User) => {
+    setSelectedUser(user);
+    setIsLogsOpen(true);
+  };
   
   const handleApproveInstructor = (user: User) => {
     setUsers(users.map(u => u.id === user.id ? { ...u, status: 'Active' } : u));
@@ -133,9 +155,8 @@ export default function AdminUsersPage() {
   };
   
   const handleRejectInstructor = (user: User) => {
-    // In a real app, this might set a "Rejected" status or simply delete the user.
-    // For now, we'll just show a toast.
-    toast({ title: "Instructor Rejected", description: `${user.name}'s request has been rejected.` });
+    setUsers(users.map(u => u.id === user.id ? { ...u, status: 'Rejected' } : u));
+    toast({ title: "Instructor Rejected", description: `${user.name}'s request has been rejected.`, variant: 'destructive' });
   };
 
   const onUserFormSave = (data: UserFormValues) => {
@@ -173,7 +194,7 @@ export default function AdminUsersPage() {
   }
 
   const handleExport = () => {
-    if (users.length === 0) {
+    if (filteredUsers.length === 0) {
       toast({
         title: "No users to export",
         description: "There are no users available to export.",
@@ -182,7 +203,7 @@ export default function AdminUsersPage() {
       return;
     }
 
-    const dataToExport = users.map(user => ({
+    const dataToExport = filteredUsers.map(user => ({
       ID: user.id,
       Name: user.name,
       Email: user.email,
@@ -240,6 +261,11 @@ export default function AdminUsersPage() {
         onDelete={onUserDelete}
         user={selectedUser}
     />
+    <ViewUserLogsDialog
+        isOpen={isLogsOpen}
+        onOpenChange={setIsLogsOpen}
+        user={selectedUser}
+    />
     <div className="flex-1 bg-muted/40">
       <main className="flex-1 p-4 sm:px-6 md:p-8">
         <div className="mx-auto w-full max-w-screen-xl">
@@ -251,7 +277,12 @@ export default function AdminUsersPage() {
                 <CardHeader>
                     <div className='flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center'>
                         <div className="relative">
-                            <Input placeholder="Search users..." className="w-full sm:w-64 pl-10" />
+                            <Input
+                                placeholder="Search users by name or email..."
+                                className="w-full sm:w-64 pl-10"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                            />
                             <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
                         </div>
                         <div className='flex gap-2 flex-wrap'>
@@ -300,7 +331,9 @@ export default function AdminUsersPage() {
                                 </TableCell>
                                 <TableCell>{user.role}</TableCell>
                                 <TableCell>
-                                    <Badge variant={user.status === 'Active' ? 'default' : 'secondary'}>
+                                    <Badge
+                                        variant={user.status === 'Active' ? 'default' : user.status === 'Rejected' ? 'destructive' : 'secondary'}
+                                    >
                                         {user.status === 'Inactive' && user.role === 'Instructor' ? 'Pending' : user.status}
                                     </Badge>
                                 </TableCell>
@@ -327,7 +360,7 @@ export default function AdminUsersPage() {
                                             ) : (
                                                 <>
                                                     <DropdownMenuItem onSelect={() => handleEditUser(user)}>Edit</DropdownMenuItem>
-                                                    <DropdownMenuItem>View Logs</DropdownMenuItem>
+                                                    <DropdownMenuItem onSelect={() => handleViewLogs(user)}>View Logs</DropdownMenuItem>
                                                     <DropdownMenuSeparator />
                                                     <DropdownMenuItem className="text-destructive" onSelect={() => handleDeleteUser(user)}>Delete</DropdownMenuItem>
                                                 </>

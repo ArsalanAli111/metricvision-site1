@@ -59,24 +59,37 @@ const ITEMS_PER_PAGE = 10;
 
 export default function AdminCoursesPage() {
   const [courses, setCourses] = React.useState<Course[]>([]);
+  const [filteredCourses, setFilteredCourses] = React.useState<Course[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [selectedCourse, setSelectedCourse] = React.useState<Course | null>(null);
   const [isFormOpen, setIsFormOpen] = React.useState(false);
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = React.useState(false);
   const { toast } = useToast();
   const [currentPage, setCurrentPage] = React.useState(1);
+  const [searchQuery, setSearchQuery] = React.useState('');
 
   React.useEffect(() => {
     // Simulate fetching courses
     const timer = setTimeout(() => {
-        setCourses(generateDummyCourses());
+        const dummyCourses = generateDummyCourses();
+        setCourses(dummyCourses);
+        setFilteredCourses(dummyCourses);
         setIsLoading(false);
     }, 1500);
     return () => clearTimeout(timer);
   }, []);
 
-  const totalPages = Math.ceil(courses.length / ITEMS_PER_PAGE);
-  const paginatedCourses = courses.slice(
+  React.useEffect(() => {
+    const lowercasedQuery = searchQuery.toLowerCase();
+    const filtered = courses.filter(course =>
+      course.title.toLowerCase().includes(lowercasedQuery)
+    );
+    setFilteredCourses(filtered);
+    setCurrentPage(1); // Reset to first page on new search
+  }, [searchQuery, courses]);
+
+  const totalPages = Math.ceil(filteredCourses.length / ITEMS_PER_PAGE);
+  const paginatedCourses = filteredCourses.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE
   );
@@ -128,7 +141,7 @@ export default function AdminCoursesPage() {
   }
 
   const handleExport = () => {
-    if (courses.length === 0) {
+    if (filteredCourses.length === 0) {
       toast({
         title: "No courses to export",
         description: "There are no courses available to export.",
@@ -137,7 +150,7 @@ export default function AdminCoursesPage() {
       return;
     }
 
-    const dataToExport = courses.map(course => ({
+    const dataToExport = filteredCourses.map(course => ({
       ID: course.id,
       'Image URL': course.image,
       Title: course.title,
@@ -206,7 +219,12 @@ export default function AdminCoursesPage() {
                 <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
                   <div className="flex gap-4">
                     <div className="relative">
-                      <Input placeholder="Search courses..." className="w-full sm:w-64 pl-10" />
+                      <Input
+                        placeholder="Search courses..."
+                        className="w-full sm:w-64 pl-10"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                      />
                       <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
                     </div>
                      <Select>

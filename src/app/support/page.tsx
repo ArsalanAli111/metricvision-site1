@@ -1,4 +1,7 @@
 
+'use client';
+
+import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -32,6 +35,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
 
 
 const sections = [
@@ -98,6 +102,19 @@ const sections = [
 ];
 
 export default function SupportPage() {
+  const { toast } = useToast();
+
+  const handleSupportSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    // In a real app, you'd handle form data submission here (e.g., via an API call).
+    toast({
+      title: 'Message Sent!',
+      description: "Thanks for reaching out. We'll get back to you within 24 hours.",
+    });
+    // Reset the form fields after submission
+    (event.target as HTMLFormElement).reset();
+  };
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <main className="flex-1 p-4 sm:px-6 md:gap-8 md:p-8">
@@ -175,57 +192,61 @@ export default function SupportPage() {
             {/* Contact Support Column */}
             <div className="lg:sticky lg:top-24">
               <Card className="rounded-2xl shadow-sm transition-all hover:shadow-lg">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <MessageSquareText className="h-6 w-6" />
-                    Send us a Message
-                  </CardTitle>
-                  <CardDescription>
-                    Can&apos;t find what you&apos;re looking for? Reach out
-                    and we&apos;ll get back to you.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="grid grid-cols-1 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="name">Name</Label>
-                      <Input id="name" placeholder="Enter your name" />
+                <form onSubmit={handleSupportSubmit}>
+                    <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                        <MessageSquareText className="h-6 w-6" />
+                        Send us a Message
+                    </CardTitle>
+                    <CardDescription>
+                        Can&apos;t find what you&apos;re looking for? Reach out
+                        and we&apos;ll get back to you.
+                    </CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 gap-4">
+                        <div className="space-y-2">
+                        <Label htmlFor="name">Name</Label>
+                        <Input id="name" placeholder="Enter your name" required />
+                        </div>
+                        <div className="space-y-2">
+                        <Label htmlFor="email">Email</Label>
+                        <Input
+                            id="email"
+                            type="email"
+                            placeholder="Enter your email"
+                            required
+                        />
+                        </div>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="email">Email</Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        placeholder="Enter your email"
-                      />
+                        <Label htmlFor="subject">Subject</Label>
+                        <Select required>
+                        <SelectTrigger id="subject">
+                            <SelectValue placeholder="Select a topic" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="general">General Inquiry</SelectItem>
+                            <SelectItem value="billing">Billing Issue</SelectItem>
+                            <SelectItem value="technical">Technical Support</SelectItem>
+                            <SelectItem value="course">Course Question</SelectItem>
+                        </SelectContent>
+                        </Select>
                     </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="subject">Subject</Label>
-                    <Select>
-                      <SelectTrigger id="subject">
-                        <SelectValue placeholder="Select a topic" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="general">General Inquiry</SelectItem>
-                        <SelectItem value="billing">Billing Issue</SelectItem>
-                        <SelectItem value="technical">Technical Support</SelectItem>
-                        <SelectItem value="course">Course Question</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="message">Message</Label>
-                    <Textarea
-                      id="message"
-                      placeholder="Describe your issue or question..."
-                      className="min-h-[120px]"
-                    />
-                  </div>
-                  <Button className="w-full">
-                    Send Message
-                  </Button>
-                </CardContent>
+                    <div className="space-y-2">
+                        <Label htmlFor="message">Message</Label>
+                        <Textarea
+                        id="message"
+                        placeholder="Describe your issue or question..."
+                        className="min-h-[120px]"
+                        required
+                        />
+                    </div>
+                    <Button type="submit" className="w-full">
+                        Send Message
+                    </Button>
+                    </CardContent>
+                </form>
               </Card>
             </div>
           </div>

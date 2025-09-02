@@ -38,6 +38,7 @@ import { DeleteCourseDialog } from '@/components/instructor/courses/delete-cours
 import { LessonManagerDialog } from '@/components/instructor/courses/lesson-manager-dialog';
 import { StudentRosterDialog } from '@/components/instructor/courses/student-roster-dialog';
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
+import { AnnouncementFormDialog } from '@/components/instructor/courses/announcement-form-dialog';
 
 
 const generateDummyCourses = (instructorId: string) => {
@@ -78,6 +79,7 @@ export default function InstructorCoursesPage() {
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = React.useState(false);
   const [isLessonManagerOpen, setIsLessonManagerOpen] = React.useState(false);
   const [isRosterOpen, setIsRosterOpen] = React.useState(false);
+  const [isAnnouncementOpen, setIsAnnouncementOpen] = React.useState(false);
   const { toast } = useToast();
   const [currentPage, setCurrentPage] = React.useState(1);
 
@@ -122,6 +124,11 @@ export default function InstructorCoursesPage() {
   const handleViewRoster = (course: Course) => {
       setSelectedCourse(course);
       setIsRosterOpen(true);
+  };
+
+  const handleSendAnnouncement = (course: Course) => {
+    setSelectedCourse(course);
+    setIsAnnouncementOpen(true);
   };
 
   const onCourseFormSave = (data: InstructorCourseFormValues) => {
@@ -201,6 +208,11 @@ export default function InstructorCoursesPage() {
         onOpenChange={setIsRosterOpen}
         course={selectedCourse}
       />
+      <AnnouncementFormDialog
+        isOpen={isAnnouncementOpen}
+        onOpenChange={setIsAnnouncementOpen}
+        course={selectedCourse}
+       />
       <div className="flex-1 bg-muted/40">
         <main className="p-4 sm:px-6 md:p-8">
           <div className="mx-auto w-full max-w-screen-xl">
@@ -296,7 +308,7 @@ export default function InstructorCoursesPage() {
                               <DropdownMenuItem onSelect={() => handleEditCourse(course)}>Edit Course Details</DropdownMenuItem>
                               <DropdownMenuItem onSelect={() => handleManageLessons(course)}>Manage Lessons</DropdownMenuItem>
                               <DropdownMenuItem onSelect={() => handleViewRoster(course)}>View Student Roster</DropdownMenuItem>
-                              <DropdownMenuItem>Send Announcement</DropdownMenuItem>
+                              <DropdownMenuItem onSelect={() => handleSendAnnouncement(course)}>Send Announcement</DropdownMenuItem>
                                <DropdownMenuSeparator />
                               <DropdownMenuItem className="text-destructive" onSelect={() => handleDeleteCourse(course)}>
                                 Delete Course

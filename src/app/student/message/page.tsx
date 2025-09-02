@@ -21,7 +21,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Skeleton } from '@/components/ui/skeleton';
 
-interface Announcement {
+export interface Announcement {
+    id: string;
     title: string;
     content: string;
     time: string;
@@ -29,11 +30,13 @@ interface Announcement {
 
 const generateDummyAnnouncements = (): Announcement[] => [
     {
+        id: 'anno-1',
         title: 'Scheduled Maintenance',
         content: 'Our platform will be undergoing scheduled maintenance on Sunday from 2:00 AM to 4:00 AM EST. The service may be temporarily unavailable.',
         time: '3 days ago'
     },
     {
+        id: 'anno-2',
         title: 'New Feature: VR Practice Rooms',
         content: 'We are excited to launch our new VR practice rooms! Immerse yourself in virtual environments to practice your language skills. Available now for all Pro members.',
         time: '1 week ago'
@@ -45,12 +48,33 @@ export default function MessagePage() {
   const [announcements, setAnnouncements] = React.useState<Announcement[]>([]);
   
   React.useEffect(() => {
-    // Simulate fetching announcements
-    const timer = setTimeout(() => {
-        setAnnouncements(generateDummyAnnouncements());
-        setIsLoading(false);
-    }, 1000);
-    return () => clearTimeout(timer);
+    // Check local storage for announcements sent by instructors
+    const storedAnnouncements = localStorage.getItem('announcements');
+    const existingAnnouncements = storedAnnouncements ? JSON.parse(storedAnnouncements) : [];
+    const allAnnouncements = [...generateDummyAnnouncements(), ...existingAnnouncements];
+    
+    // Use a Set to ensure unique announcements by ID
+    const uniqueAnnouncements = Array.from(new Set(allAnnouncements.map(a => a.id)))
+      .map(id => allAnnouncements.find(a => a.id === id));
+
+    setAnnouncements(uniqueAnnouncements as Announcement[]);
+    setIsLoading(false);
+
+    // Optional: Listen for storage changes to update in real-time across tabs
+    const handleStorageChange = () => {
+        const updatedStoredAnnouncements = localStorage.getItem('announcements');
+        const updatedAnnouncements = updatedStoredAnnouncements ? JSON.parse(updatedStoredAnnouncements) : [];
+        setAnnouncements(prev => {
+            const combined = [...generateDummyAnnouncements(), ...updatedAnnouncements];
+            const unique = Array.from(new Set(combined.map(a => a.id)))
+                .map(id => combined.find(a => a.id === id));
+            return unique as Announcement[];
+        });
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+
   }, []);
 
   const renderAnnouncementSkeletons = () => {
@@ -97,8 +121,8 @@ export default function MessagePage() {
                 <Card className="rounded-2xl shadow-sm">
                     <CardHeader><CardTitle>Announcements</CardTitle></CardHeader>
                     <CardContent className="space-y-4">
-                        {isLoading ? renderAnnouncementSkeletons() : announcements.map((announcement, index) => (
-                           <div key={index} className="flex items-start gap-4 rounded-lg border p-4">
+                        {isLoading ? renderAnnouncementSkeletons() : announcements.map((announcement) => (
+                           <div key={announcement.id} className="flex items-start gap-4 rounded-lg border p-4">
                                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10"><Bell className="h-6 w-6 text-primary" /></div>
                                 <div className="flex-1">
                                     <p className="font-semibold">{announcement.title}</p>

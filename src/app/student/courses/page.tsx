@@ -43,6 +43,7 @@ interface Course {
   progress: number;
   image: string;
   imageHint: string;
+  level: 'Beginner' | 'Intermediate' | 'Advanced';
 }
 interface Certificate {
   title: string;
@@ -62,6 +63,7 @@ const generateDummyData = () => {
 
     const allCourses: Course[] = Array.from({ length: 20 }, (_, i) => {
         const instructor = instructors[i % instructors.length];
+        const levels: ['Beginner', 'Intermediate', 'Advanced'] = ['Beginner', 'Intermediate', 'Advanced'];
         return {
             id: `course_${i + 1}`,
             title: `Language Course ${i + 1}`,
@@ -71,6 +73,7 @@ const generateDummyData = () => {
             progress: 0,
             image: `https://picsum.photos/seed/course${i+1}/600/400`,
             imageHint: 'language education',
+            level: levels[i % 3],
         };
     });
 
@@ -107,19 +110,50 @@ export default function CoursesPage() {
   const [isLoading, setIsLoading] = React.useState(true);
   const [allCourses, setAllCourses] = React.useState<Course[]>([]);
   const [myCourses, setMyCourses] = React.useState<Course[]>([]);
+  const [filteredCourses, setFilteredCourses] = React.useState<Course[]>([]);
   const [certificates, setCertificates] = React.useState<Certificate[]>([]);
+  const [searchQuery, setSearchQuery] = React.useState('');
+  const [selectedLevels, setSelectedLevels] = React.useState<string[]>([]);
   
   React.useEffect(() => {
     // Simulate fetching data
     const timer = setTimeout(() => {
       const data = generateDummyData();
       setAllCourses(data.allCourses);
+      setFilteredCourses(data.allCourses);
       setMyCourses(data.myCourses);
       setCertificates(data.certificates);
       setIsLoading(false);
     }, 1500);
     return () => clearTimeout(timer);
   }, []);
+
+  React.useEffect(() => {
+    let coursesToFilter = allCourses;
+
+    // Filter by search query
+    if (searchQuery) {
+        coursesToFilter = coursesToFilter.filter(course =>
+            course.title.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+    }
+    
+    // Filter by selected levels
+    if (selectedLevels.length > 0) {
+        coursesToFilter = coursesToFilter.filter(course =>
+            selectedLevels.includes(course.level.toLowerCase())
+        );
+    }
+
+    setFilteredCourses(coursesToFilter);
+  }, [searchQuery, selectedLevels, allCourses]);
+
+
+  const handleLevelChange = (levelId: string, checked: boolean) => {
+    setSelectedLevels(prev => 
+        checked ? [...prev, levelId] : prev.filter(l => l !== levelId)
+    );
+  }
 
   const renderCourseSkeletons = (count: number) => {
     return Array.from({ length: count }).map((_, i) => (
@@ -207,16 +241,38 @@ export default function CoursesPage() {
                 <div className="grid auto-rows-max items-start gap-6">
                   <Card className="rounded-2xl shadow-sm transition-all hover:shadow-lg"><CardHeader><CardTitle>Filters</CardTitle><CardDescription>Refine your course search</CardDescription></CardHeader>
                     <CardContent className="grid gap-6">
-                      <div className="relative"><Input placeholder="Search courses..." className="pl-10" /><Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" /></div>
+                      <div className="relative">
+                        <Input
+                            placeholder="Search courses..."
+                            className="pl-10"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                         />
+                        <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+                      </div>
                       <div><h4 className="mb-2 font-semibold">Language</h4><Select defaultValue="all"><SelectTrigger><SelectValue placeholder="Select language" /></SelectTrigger><SelectContent><SelectItem value="all">All Languages</SelectItem><SelectItem value="spanish">Spanish</SelectItem><SelectItem value="french">French</SelectItem><SelectItem value="german">German</SelectItem><SelectItem value="italian">Italian</SelectItem></SelectContent></Select></div>
-                      <div><h4 className="mb-2 font-semibold">Level</h4><div className="grid gap-2">{filterLevels.map((level) => (<div key={level.id} className="flex items-center space-x-2"><Checkbox id={`filter-${level.id}`} /><label htmlFor={`filter-${level.id}`} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">{level.label}</label></div>))}</div></div>
+                      <div>
+                        <h4 className="mb-2 font-semibold">Level</h4>
+                        <div className="grid gap-2">
+                            {filterLevels.map((level) => (
+                                <div key={level.id} className="flex items-center space-x-2">
+                                    <Checkbox 
+                                        id={`filter-${level.id}`} 
+                                        onCheckedChange={(checked) => handleLevelChange(level.id, !!checked)}
+                                    />
+                                    <label htmlFor={`filter-${level.id}`} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                                        {level.label}
+                                    </label>
+                                </div>
+                            ))}
+                        </div>
+                      </div>
                       <div><h4 className="mb-2 font-semibold">Category</h4><div className="grid gap-2">{filterCategories.map((cat) => (<div key={cat.id} className="flex items-center space-x-2"><Checkbox id={`filter-${cat.id}`} /><label htmlFor={`filter-${cat.id}`} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">{cat.label}</label></div>))}</div></div>
-                      <Button className='w-full'>Apply Filters</Button>
                     </CardContent>
                   </Card>
                 </div>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                    {isLoading ? renderCourseSkeletons(9) : allCourses.map((course) => (
+                    {isLoading ? renderCourseSkeletons(9) : filteredCourses.map((course) => (
                       <Card key={course.id} className="flex flex-col overflow-hidden rounded-2xl shadow-sm transition-all hover:shadow-lg">
                         <CardHeader className="relative h-48 w-full p-0"><Image src={course.image} alt={course.title} fill className="object-cover" data-ai-hint={course.imageHint} /></CardHeader>
                         <CardContent className="flex flex-1 flex-col p-4">
