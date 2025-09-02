@@ -7,7 +7,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Header } from '@/components/layout/header';
 import { InstructorHeader } from '@/components/layout/instructor-header';
 import { AdminHeader } from '@/components/layout/admin-header';
-import { Footer } from '@/components/layout/footer';
 
 export default function NotificationsLayout({
   children,
@@ -36,10 +35,9 @@ export default function NotificationsLayout({
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <>
       {renderHeader()}
-      <main className="flex-grow">{children}</main>
-      <Footer />
-    </div>
+      {children}
+    </>
   );
 }
