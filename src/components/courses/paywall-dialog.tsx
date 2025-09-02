@@ -15,11 +15,13 @@ import {
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { CreditCard, Lock, Loader2 } from 'lucide-react';
+import type { Subscription } from '@/types';
+import { addDays, format } from 'date-fns';
 
 interface PaywallDialogProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  onConfirm: () => void;
+  onConfirm: (subscription: Subscription) => void;
   courseTitle: string;
   courseId: string;
 }
@@ -38,31 +40,46 @@ export function PaywallDialog({ isOpen, onOpenChange, onConfirm, courseTitle, co
     try {
         // --- REAL-WORLD API CALL ---
         // In a real application, you would make a secure API call to your backend here.
+        // This call would create a payment session and return a URL to redirect the user.
         // const response = await fetch('/api/payments/initiate', {
         //   method: 'POST',
-        //   headers: { 
-        //       'Content-Type': 'application/json',
-        //       // Include the authentication token
-        //       'Authorization': `Bearer ${localStorage.getItem('authToken')}` 
-        //   },
+        //   headers: { 'Authorization': `Bearer ${token}` },
         //   body: JSON.stringify({ courseId }),
         // });
-        // if (!response.ok) {
-        //   throw new Error('Failed to initiate payment.');
-        // }
         // const { checkoutUrl } = await response.json();
-        // window.location.href = checkoutUrl; // Redirect to payment gateway
+        // window.location.href = checkoutUrl;
 
         // --- SIMULATION FOR PROTOTYPE ---
-        // We'll simulate the process with a delay.
-        await new Promise(resolve => setTimeout(resolve, 2000));
+        // This section simulates the entire backend flow:
+        // 1. Payment gateway processing.
+        // 2. Webhook call from gateway to our backend.
+        // 3. Backend verifies payment and creates a subscription in Firestore.
+        // 4. The new subscription data is returned to the frontend.
+        await new Promise(resolve => setTimeout(resolve, 2500));
 
-        console.log('Simulating successful payment initiation for courseId:', courseId);
+        // Simulate creating a new subscription object, as the backend would.
+        const today = new Date();
+        const newSubscription: Subscription = {
+            id: `sub_${Date.now()}`,
+            courseId: courseId,
+            courseName: courseTitle,
+            courseImage: `https://picsum.photos/seed/${courseId}/150/100`, // Placeholder image
+            status: 'active',
+            startDate: format(today, 'yyyy-MM-dd'),
+            endDate: format(addDays(today, 90), 'yyyy-MM-dd'), // Assume 90-day access
+            paymentId: `txn_${Math.random().toString(36).substring(2, 15)}`,
+            amount: '5000 PKR',
+            paymentMethod: 'Stripe',
+        };
 
-        // After the simulated payment gateway process, we call onConfirm to unlock the course.
-        // In a real app, the user would be redirected back to a success page,
-        // and the app state would be updated based on the successful webhook verification.
-        onConfirm();
+        console.log('Simulating successful payment and subscription creation for courseId:', courseId, newSubscription);
+        toast({
+            title: 'Payment Successful!',
+            description: `You now have full access to "${courseTitle}".`
+        });
+
+        // Pass the new subscription data back to the course page to unlock content.
+        onConfirm(newSubscription);
 
     } catch (error) {
         console.error(error);
@@ -91,7 +108,7 @@ export function PaywallDialog({ isOpen, onOpenChange, onConfirm, courseTitle, co
         <AlertDialogFooter className="flex-col sm:flex-row gap-2 mt-4">
           <AlertDialogCancel disabled={isProcessing}>Maybe Later</AlertDialogCancel>
           <AlertDialogAction onClick={handlePayNow} asChild>
-            <Button disabled={isProcessing}>
+            <Button disabled={isProcessing} className="w-[140px]">
                 {isProcessing ? (
                     <>
                         <Loader2 className="mr-2 h-5 w-5 animate-spin" />

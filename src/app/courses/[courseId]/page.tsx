@@ -24,6 +24,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { use } from 'react';
 import { PaywallDialog } from '@/components/courses/paywall-dialog';
+import type { Subscription } from '@/types';
 
 // --- Mock Data ---
 const courseDetails = {
@@ -99,11 +100,11 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
     }));
   }
 
-  const handlePaymentSuccess = () => {
+  const handlePaymentSuccess = (subscription: Subscription) => {
     // This function is called after the simulated payment process.
     // In a real app, this would re-fetch the course data from the server,
     // which would now show `isPurchased: true` after the webhook has been processed.
-    console.log('Payment successful! Unlocking course...');
+    console.log('Payment successful! Unlocking course with new subscription:', subscription);
     setCourse(prevCourse => ({
       ...prevCourse,
       isPurchased: true,
