@@ -5,6 +5,7 @@ import * as React from 'react';
 import {
   Card,
   CardContent,
+  CardFooter,
   CardHeader,
 } from '@/components/ui/card';
 import {
@@ -31,14 +32,15 @@ import { format } from 'date-fns';
 import { EventFormDialog, EventFormValues } from '@/components/admin/schedule/event-form-dialog';
 import { DeleteEventDialog } from '@/components/admin/schedule/delete-event-dialog';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
 
 const generateDummyEvents = () => {
-    return Array.from({ length: 10 }, (_, i) => ({
+    return Array.from({ length: 25 }, (_, i) => ({
         id: `event_${i + 1}`,
         title: `Language Workshop ${i + 1}`,
         description: `An interactive workshop for level ${i % 3 === 0 ? 'Beginner' : i % 3 === 1 ? 'Intermediate' : 'Advanced'}.`,
         date: format(new Date(2024, 10, 25 + i), 'yyyy-MM-dd'),
-        time: `${10 + i}:00`,
+        time: `${10 + (i % 8)}:00`,
         location: i % 2 === 0 ? 'Online' : `Room ${101 + i}`,
         instructor: `Instructor ${i % 5 + 1}`,
         maxParticipants: 20 + i * 5,
@@ -48,6 +50,7 @@ const generateDummyEvents = () => {
 };
 
 type Event = ReturnType<typeof generateDummyEvents>[0];
+const ITEMS_PER_PAGE = 10;
 
 export default function AdminSchedulePage() {
   const [events, setEvents] = React.useState<Event[]>([]);
@@ -56,6 +59,7 @@ export default function AdminSchedulePage() {
   const [isFormOpen, setIsFormOpen] = React.useState(false);
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = React.useState(false);
   const { toast } = useToast();
+  const [currentPage, setCurrentPage] = React.useState(1);
 
   React.useEffect(() => {
     // Simulate fetching events
@@ -65,6 +69,12 @@ export default function AdminSchedulePage() {
     }, 1500);
     return () => clearTimeout(timer);
   }, []);
+
+  const totalPages = Math.ceil(events.length / ITEMS_PER_PAGE);
+  const paginatedEvents = events.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
 
   const handleAddEvent = () => {
     setSelectedEvent(null);
@@ -168,7 +178,7 @@ export default function AdminSchedulePage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {isLoading ? renderSkeletons() : events.map((event) => (
+                            {isLoading ? renderSkeletons() : paginatedEvents.map((event) => (
                             <TableRow key={event.id}>
                                 <TableCell className="font-medium">{event.title}</TableCell>
                                 <TableCell>{format(new Date(event.date), 'PPP')} at {event.time}</TableCell>
@@ -204,6 +214,48 @@ export default function AdminSchedulePage() {
                         </TableBody>
                     </Table>
                 </CardContent>
+                 {totalPages > 1 && (
+                    <CardFooter>
+                        <Pagination>
+                            <PaginationContent>
+                                <PaginationItem>
+                                    <PaginationPrevious
+                                    href="#"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        setCurrentPage((prev) => Math.max(prev - 1, 1));
+                                    }}
+                                    aria-disabled={currentPage === 1}
+                                    />
+                                </PaginationItem>
+                                {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                                    <PaginationItem key={page}>
+                                        <PaginationLink 
+                                        href="#"
+                                        isActive={currentPage === page}
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            setCurrentPage(page)
+                                        }}
+                                        >
+                                        {page}
+                                        </PaginationLink>
+                                    </PaginationItem>
+                                ))}
+                                <PaginationItem>
+                                    <PaginationNext
+                                    href="#"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+                                    }}
+                                    aria-disabled={currentPage === totalPages}
+                                    />
+                                </PaginationItem>
+                            </PaginationContent>
+                        </Pagination>
+                    </CardFooter>
+                 )}
               </Card>
           </div>
         </main>

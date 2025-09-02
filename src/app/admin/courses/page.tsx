@@ -5,6 +5,7 @@ import * as React from 'react';
 import {
   Card,
   CardContent,
+  CardFooter,
   CardHeader,
 } from '@/components/ui/card';
 import {
@@ -36,6 +37,7 @@ import { DeleteCourseDialog } from '@/components/admin/courses/delete-course-dia
 import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
 
 const generateDummyCourses = () => {
     return Array.from({ length: 20 }, (_, i) => ({
@@ -53,6 +55,7 @@ const generateDummyCourses = () => {
 };
 
 type Course = ReturnType<typeof generateDummyCourses>[0];
+const ITEMS_PER_PAGE = 10;
 
 export default function AdminCoursesPage() {
   const [courses, setCourses] = React.useState<Course[]>([]);
@@ -61,6 +64,7 @@ export default function AdminCoursesPage() {
   const [isFormOpen, setIsFormOpen] = React.useState(false);
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = React.useState(false);
   const { toast } = useToast();
+  const [currentPage, setCurrentPage] = React.useState(1);
 
   React.useEffect(() => {
     // Simulate fetching courses
@@ -70,6 +74,12 @@ export default function AdminCoursesPage() {
     }, 1500);
     return () => clearTimeout(timer);
   }, []);
+
+  const totalPages = Math.ceil(courses.length / ITEMS_PER_PAGE);
+  const paginatedCourses = courses.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
 
   const handleAddCourse = () => {
     setSelectedCourse(null);
@@ -253,7 +263,7 @@ export default function AdminCoursesPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {isLoading ? renderSkeletons() : courses.map((course) => (
+                    {isLoading ? renderSkeletons() : paginatedCourses.map((course) => (
                       <TableRow key={course.id}>
                         <TableCell>
                           <Checkbox />
@@ -298,6 +308,48 @@ export default function AdminCoursesPage() {
                   </TableBody>
                 </Table>
               </CardContent>
+              {totalPages > 1 && (
+                <CardFooter>
+                  <Pagination>
+                    <PaginationContent>
+                      <PaginationItem>
+                        <PaginationPrevious
+                          href="#"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            setCurrentPage((prev) => Math.max(prev - 1, 1));
+                          }}
+                          aria-disabled={currentPage === 1}
+                        />
+                      </PaginationItem>
+                      {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                          <PaginationItem key={page}>
+                               <PaginationLink 
+                                href="#"
+                                isActive={currentPage === page}
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    setCurrentPage(page)
+                                }}
+                               >
+                                {page}
+                               </PaginationLink>
+                          </PaginationItem>
+                      ))}
+                      <PaginationItem>
+                        <PaginationNext
+                          href="#"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+                          }}
+                          aria-disabled={currentPage === totalPages}
+                        />
+                      </PaginationItem>
+                    </PaginationContent>
+                  </Pagination>
+                </CardFooter>
+              )}
             </Card>
           </div>
         </main>

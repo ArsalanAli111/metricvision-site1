@@ -22,6 +22,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { CreditCard, MoreVertical } from 'lucide-react';
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
 
 interface SettingsData {
   notifications: {
@@ -46,12 +47,20 @@ interface PaymentHistoryItem {
     paymentMethod: 'JazzCash' | 'EasyPaisa' | 'Stripe';
     reference: string;
 }
+const ITEMS_PER_PAGE = 10;
 
-const generateDummyPayments = (): PaymentHistoryItem[] => ([
-    { id: '1', courseName: 'Advanced Spanish', amount: '5000 PKR', status: 'Success', date: '2024-10-21', transactionId: 'txn_123abc', paymentMethod: 'Stripe', reference: 'ch_123abc' },
-    { id: '2', courseName: 'Beginner French', amount: '4500 PKR', status: 'Success', date: '2024-09-15', transactionId: 'txn_456def', paymentMethod: 'JazzCash', reference: 'jj_456def' },
-    { id: '3', courseName: 'Intermediate German', amount: '4800 PKR', status: 'Failed', date: '2024-09-12', transactionId: 'txn_789ghi', paymentMethod: 'EasyPaisa', reference: 'ep_789ghi' },
-]);
+const generateDummyPayments = (): PaymentHistoryItem[] => {
+    return Array.from({ length: 25 }, (_, i) => ({
+        id: `${i+1}`, 
+        courseName: `Course ${i+1}`, 
+        amount: `${4000 + i * 100} PKR`, 
+        status: ['Success', 'Pending', 'Failed'][i % 3] as 'Success' | 'Pending' | 'Failed', 
+        date: `2024-10-${25-i}`, 
+        transactionId: `txn_${Math.random().toString(36).substring(2, 15)}`, 
+        paymentMethod: ['JazzCash', 'EasyPaisa', 'Stripe'][i % 3] as 'JazzCash' | 'EasyPaisa' | 'Stripe', 
+        reference: `ref_${Math.random().toString(36).substring(2, 15)}`
+    }));
+};
 
 
 export default function SettingsPage() {
@@ -60,6 +69,7 @@ export default function SettingsPage() {
   const [isLoading, setIsLoading] = React.useState(true);
   const [settings, setSettings] = React.useState<SettingsData | null>(null);
   const [paymentHistory, setPaymentHistory] = React.useState<PaymentHistoryItem[]>([]);
+  const [currentPage, setCurrentPage] = React.useState(1);
 
   React.useEffect(() => {
     // Simulate fetching settings
@@ -81,6 +91,12 @@ export default function SettingsPage() {
     }, 1000);
     return () => clearTimeout(timer);
   }, []);
+
+  const totalPages = Math.ceil(paymentHistory.length / ITEMS_PER_PAGE);
+  const paginatedHistory = paymentHistory.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
 
   const handleSave = () => {
     // In a real app, you would send the updated settings to your API
@@ -250,7 +266,7 @@ export default function SettingsPage() {
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
-                                    {paymentHistory.map((item) => (
+                                    {paginatedHistory.map((item) => (
                                         <TableRow key={item.id}>
                                             <TableCell className="font-medium">{item.courseName}</TableCell>
                                             <TableCell>{item.amount}</TableCell>
@@ -264,6 +280,48 @@ export default function SettingsPage() {
                                 </TableBody>
                             </Table>
                         </CardContent>
+                         {totalPages > 1 && (
+                            <CardFooter>
+                                <Pagination>
+                                    <PaginationContent>
+                                        <PaginationItem>
+                                            <PaginationPrevious
+                                            href="#"
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                setCurrentPage((prev) => Math.max(prev - 1, 1));
+                                            }}
+                                            aria-disabled={currentPage === 1}
+                                            />
+                                        </PaginationItem>
+                                        {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                                            <PaginationItem key={page}>
+                                                <PaginationLink 
+                                                href="#"
+                                                isActive={currentPage === page}
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    setCurrentPage(page)
+                                                }}
+                                                >
+                                                {page}
+                                                </PaginationLink>
+                                            </PaginationItem>
+                                        ))}
+                                        <PaginationItem>
+                                            <PaginationNext
+                                            href="#"
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+                                            }}
+                                            aria-disabled={currentPage === totalPages}
+                                            />
+                                        </PaginationItem>
+                                    </PaginationContent>
+                                </Pagination>
+                            </CardFooter>
+                         )}
                     </Card>
                 </div>
             </TabsContent>

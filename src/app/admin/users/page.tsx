@@ -5,6 +5,7 @@ import * as React from 'react';
 import {
   Card,
   CardContent,
+  CardFooter,
   CardHeader,
 } from '@/components/ui/card';
 import {
@@ -35,6 +36,7 @@ import { useToast } from '@/hooks/use-toast';
 import * as XLSX from 'xlsx';
 import { format } from 'date-fns';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
 
 
 const generateDummyUsers = () => {
@@ -83,6 +85,8 @@ const generateDummyUsers = () => {
 };
 
 type User = ReturnType<typeof generateDummyUsers>[0];
+const ITEMS_PER_PAGE = 10;
+
 
 export default function AdminUsersPage() {
   const [users, setUsers] = React.useState<User[]>([]);
@@ -91,6 +95,7 @@ export default function AdminUsersPage() {
   const [isFormOpen, setIsFormOpen] = React.useState(false);
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = React.useState(false);
   const { toast } = useToast();
+  const [currentPage, setCurrentPage] = React.useState(1);
 
   React.useEffect(() => {
     // Simulate fetching users
@@ -100,6 +105,12 @@ export default function AdminUsersPage() {
     }, 1500);
     return () => clearTimeout(timer);
   }, []);
+
+  const totalPages = Math.ceil(users.length / ITEMS_PER_PAGE);
+  const paginatedUsers = users.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
 
   const handleAddUser = () => {
     setSelectedUser(null);
@@ -270,7 +281,7 @@ export default function AdminUsersPage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {isLoading ? renderSkeletons() : users.map((user) => (
+                            {isLoading ? renderSkeletons() : paginatedUsers.map((user) => (
                             <TableRow key={user.id}>
                                 <TableCell>
                                     <Checkbox />
@@ -329,6 +340,48 @@ export default function AdminUsersPage() {
                         </TableBody>
                     </Table>
                 </CardContent>
+                {totalPages > 1 && (
+                    <CardFooter>
+                        <Pagination>
+                            <PaginationContent>
+                                <PaginationItem>
+                                    <PaginationPrevious
+                                    href="#"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        setCurrentPage((prev) => Math.max(prev - 1, 1));
+                                    }}
+                                    aria-disabled={currentPage === 1}
+                                    />
+                                </PaginationItem>
+                                {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                                    <PaginationItem key={page}>
+                                        <PaginationLink 
+                                        href="#"
+                                        isActive={currentPage === page}
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            setCurrentPage(page)
+                                        }}
+                                        >
+                                        {page}
+                                        </PaginationLink>
+                                    </PaginationItem>
+                                ))}
+                                <PaginationItem>
+                                    <PaginationNext
+                                    href="#"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+                                    }}
+                                    aria-disabled={currentPage === totalPages}
+                                    />
+                                </PaginationItem>
+                            </PaginationContent>
+                        </Pagination>
+                    </CardFooter>
+                )}
             </Card>
         </div>
       </main>

@@ -20,55 +20,24 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
 
-const generateDummyLogs = () => [
-  {
-    id: 1,
-    admin: {
-      name: 'Admin User',
-      avatar: 'https://i.pravatar.cc/150?u=admin',
-    },
-    action: 'Updated user role for "Learner 5" to "Instructor".',
-    ip: '192.168.1.1',
-    timestamp: '2024-10-26 10:45 AM',
-    type: 'User Management',
-  },
-  {
-    id: 2,
-    admin: {
-      name: 'Admin User',
-      avatar: 'https://i.pravatar.cc/150?u=admin',
-    },
-    action: 'Deleted course "Obsolete French Course".',
-    ip: '192.168.1.1',
-    timestamp: '2024-10-26 09:30 AM',
-    type: 'Course Management',
-  },
-  {
-    id: 3,
-    admin: {
-      name: 'Admin User',
-      avatar: 'https://i.pravatar.cc/150?u=admin',
-    },
-    action: 'Enabled Maintenance Mode.',
-    ip: '203.0.113.25',
-    timestamp: '2024-10-25 18:00 PM',
-    type: 'System Settings',
-  },
-  {
-    id: 4,
-    admin: {
-      name: 'Admin User',
-      avatar: 'https://i.pravatar.cc/150?u=admin',
-    },
-    action: 'Exported user data.',
-    ip: '192.168.1.1',
-    timestamp: '2024-10-25 11:15 AM',
-    type: 'Data Export',
-  },
-];
+const generateDummyLogs = () => {
+    return Array.from({length: 30}, (_, i) => ({
+      id: i + 1,
+      admin: {
+        name: 'Admin User',
+        avatar: 'https://i.pravatar.cc/150?u=admin',
+      },
+      action: `Performed action #${i+1} on the system.`,
+      ip: `192.168.1.${i+1}`,
+      timestamp: `2024-10-26 10:${String(45-i).padStart(2, '0')} AM`,
+      type: ['User Management', 'Course Management', 'System Settings', 'Data Export'][i % 4],
+    }));
+};
 
 type AuditLog = ReturnType<typeof generateDummyLogs>[0];
+const ITEMS_PER_PAGE = 10;
 
 export default function AdminSettingsPage() {
   const { toast } = useToast();
@@ -85,6 +54,7 @@ export default function AdminSettingsPage() {
 
   // State for Audit Logs
   const [auditLogs, setAuditLogs] = React.useState<AuditLog[]>([]);
+  const [currentPage, setCurrentPage] = React.useState(1);
 
   React.useEffect(() => {
     // Simulate fetching settings and logs from a database
@@ -99,6 +69,13 @@ export default function AdminSettingsPage() {
     }, 1000);
     return () => clearTimeout(timer);
   }, []);
+
+  const totalPages = Math.ceil(auditLogs.length / ITEMS_PER_PAGE);
+  const paginatedLogs = auditLogs.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
 
   const handleGeneralSave = () => {
     // In a real app, you'd call an API to save these values.
@@ -265,7 +242,7 @@ export default function AdminSettingsPage() {
                         </TableRow>
                       </TableHeader>
                       <TableBody>
-                        {isLoading ? renderAuditLogSkeletons() : auditLogs.map((log) => (
+                        {isLoading ? renderAuditLogSkeletons() : paginatedLogs.map((log) => (
                           <TableRow key={log.id}>
                             <TableCell>
                               <div className="flex items-center gap-3">
@@ -287,6 +264,48 @@ export default function AdminSettingsPage() {
                       </TableBody>
                     </Table>
                 </CardContent>
+                {totalPages > 1 && (
+                    <CardFooter>
+                        <Pagination>
+                            <PaginationContent>
+                                <PaginationItem>
+                                    <PaginationPrevious
+                                    href="#"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        setCurrentPage((prev) => Math.max(prev - 1, 1));
+                                    }}
+                                    aria-disabled={currentPage === 1}
+                                    />
+                                </PaginationItem>
+                                {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                                    <PaginationItem key={page}>
+                                        <PaginationLink 
+                                        href="#"
+                                        isActive={currentPage === page}
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            setCurrentPage(page)
+                                        }}
+                                        >
+                                        {page}
+                                        </PaginationLink>
+                                    </PaginationItem>
+                                ))}
+                                <PaginationItem>
+                                    <PaginationNext
+                                    href="#"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+                                    }}
+                                    aria-disabled={currentPage === totalPages}
+                                    />
+                                </PaginationItem>
+                            </PaginationContent>
+                        </Pagination>
+                    </CardFooter>
+                )}
             </Card>
             </div>
         </div>
