@@ -24,7 +24,6 @@ const studentMenuItems = [
   { name: 'Courses', href: '/courses', icon: BookOpen },
   { name: 'Schedule', href: '/schedule', icon: Calendar },
   { name: 'Messages', href: '/message', icon: MessageSquare },
-  { name: 'Support', href: '/support', icon: LifeBuoy },
 ];
 
 
@@ -34,11 +33,11 @@ export function Header() {
 
   // Do not render this header on non-student pages or auth pages
   const isAuthPage = pathname === '/login' || pathname === '/signup' || pathname === '/access-denied';
+  const isStudentPage = user?.role === 'Student' && !pathname.startsWith('/admin') && !pathname.startsWith('/instructor');
 
-  if (isAuthPage || (user && user.role !== 'Student')) {
+  if (isAuthPage || !isStudentPage) {
     return null;
   }
-
 
   return (
     <div className="w-full px-4 pt-4 sm:px-6 md:px-8">

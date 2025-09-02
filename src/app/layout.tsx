@@ -7,8 +7,6 @@ import { Footer } from '@/components/layout/footer';
 import { AuthProvider } from '@/context/auth-context';
 import { ThemeProvider } from '@/context/theme-provider';
 import { Header } from '@/components/layout/header';
-import { AdminHeader } from '@/components/layout/admin-header';
-import { InstructorHeader } from '@/components/layout/instructor-header';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -36,6 +34,8 @@ export default function RootLayout({
         >
           <AuthProvider>
               <div className="flex-grow flex flex-col">
+                  {/* The main student header will be rendered conditionally inside this component */}
+                  <Header />
                   {children}
               </div>
               <Footer />
