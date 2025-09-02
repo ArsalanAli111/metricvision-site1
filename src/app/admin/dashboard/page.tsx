@@ -28,9 +28,10 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { getAdminDashboardData, seedDatabase } from '@/lib/firebase/services/firestore';
+import { seedDatabase } from '@/lib/firebase/services/firestore';
 import type { AdminDashboardData } from '@/types';
 import { Button } from '@/components/ui/button';
+import { getDashboardStats } from '@/ai/flows/dashboard-stats-flow';
 
 // --- Icon Mapping ---
 const iconMap: { [key: string]: LucideIcon } = {
@@ -59,7 +60,7 @@ export default function AdminDashboardPage() {
     const fetchDashboardData = async () => {
       setIsLoading(true);
       try {
-        const dashboardData = await getAdminDashboardData();
+        const dashboardData = await getDashboardStats();
         setData(dashboardData);
       } catch (error) {
         console.error("Failed to fetch dashboard data:", error);

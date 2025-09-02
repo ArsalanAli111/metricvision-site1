@@ -64,7 +64,9 @@ export default function InstructorDashboardPage() {
         }
     };
     
-    fetchDashboardData();
+    if (user?.email) {
+      fetchDashboardData();
+    }
   }, [user, toast]);
   
 

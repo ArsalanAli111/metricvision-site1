@@ -91,7 +91,6 @@ export async function getInstructorDashboardData(instructorId: string): Promise<
 
 export async function getStudentProfileData(studentId: string) {
     const userDocRef = doc(db, "users", studentId);
-    // This needs to be updated to query enrollments and then join with course data
     const subscriptionsQuery = query(collection(db, "subscriptions"), where("studentId", "==", studentId));
 
     const userDocSnap = await getDoc(userDocRef);
@@ -118,9 +117,23 @@ export async function getStudentProfileData(studentId: string) {
  */
 export async function seedDatabase() {
     const batch = writeBatch(db);
+    let hasData = false;
+
+    // Check if the users collection already has data
+    const usersSnapshot = await getDocs(query(collection(db, 'users'), limit(1)));
+    if (!usersSnapshot.empty) {
+        hasData = true;
+    }
+
+    if (hasData) {
+        console.log("Database already has data. Skipping seed.");
+        return;
+    }
+
+    console.log("Seeding database...");
 
     const collectionsToSeed = [
-        { name: 'users', data: USERS, idField: 'id' },
+        { name: 'users', data: USERS, idField: 'email' }, // Use email as the document ID for users
         { name: 'courses', data: COURSES, idField: 'id' },
         { name: 'schedules', data: EVENTS, idField: 'id'},
         { name: 'subscriptions', data: SUBSCRIPTIONS, idField: 'id'},
@@ -128,17 +141,11 @@ export async function seedDatabase() {
     ];
 
     for (const { name, data, idField } of collectionsToSeed) {
-        const snapshot = await getDocs(query(collection(db, name), limit(1)));
-        if (snapshot.empty) {
-            console.log(`Seeding ${name}...`);
-            data.forEach((item: any) => {
-                const docRef = doc(db, name, item[idField]);
-                const { id, ...rest } = item;
-                batch.set(docRef, rest);
-            });
-        } else {
-            console.log(`${name} collection already has data. Skipping seed.`);
-        }
+        data.forEach((item: any) => {
+            const docRef = doc(db, name, item[idField]);
+            const { id, ...rest } = item;
+            batch.set(docRef, idField === 'email' ? rest : item);
+        });
     }
 
     await batch.commit();
