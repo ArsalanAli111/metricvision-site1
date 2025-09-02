@@ -19,6 +19,9 @@ import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTheme } from 'next-themes';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { DollarSign, Users, BookOpen, Download } from 'lucide-react';
+import Image from 'next/image';
 
 interface SettingsData {
   notifications: {
@@ -33,11 +36,41 @@ interface SettingsData {
   };
 }
 
+interface Earning {
+    courseId: string;
+    courseName: string;
+    courseImage: string;
+    students: number;
+    price: number;
+    commissionRate: number;
+    netEarnings: number;
+}
+
+const generateDummyEarnings = (): Earning[] => {
+    const courses = [
+        { id: 'course_1', name: 'Advanced Spanish', image: 'https://picsum.photos/seed/course1/150/100', price: 50, students: 45 },
+        { id: 'course_6', name: 'Intro to Spanish Culture', image: 'https://picsum.photos/seed/course6/150/100', price: 30, students: 82 },
+        { id: 'course_11', name: 'Conversational Spanish', image: 'https://picsum.photos/seed/course11/150/100', price: 45, students: 61 },
+    ];
+    const commissionRate = 0.20; // 20%
+    return courses.map(course => ({
+        courseId: course.id,
+        courseName: course.name,
+        courseImage: course.image,
+        students: course.students,
+        price: course.price,
+        commissionRate,
+        netEarnings: course.students * course.price * (1 - commissionRate)
+    }));
+}
+
+
 export default function InstructorSettingsPage() {
   const { toast } = useToast();
   const { theme, setTheme } = useTheme();
   const [isLoading, setIsLoading] = React.useState(true);
   const [settings, setSettings] = React.useState<SettingsData | null>(null);
+  const [earnings, setEarnings] = React.useState<Earning[]>([]);
 
   React.useEffect(() => {
     // Simulate fetching settings
@@ -54,6 +87,7 @@ export default function InstructorSettingsPage() {
           language: 'en',
         },
       });
+      setEarnings(generateDummyEarnings());
       setIsLoading(false);
     }, 1000);
     return () => clearTimeout(timer);
@@ -66,6 +100,9 @@ export default function InstructorSettingsPage() {
       description: 'Your settings have been updated successfully.',
     });
   };
+
+  const totalEarnings = earnings.reduce((acc, earning) => acc + earning.netEarnings, 0);
+  const totalStudents = earnings.reduce((acc, earning) => acc + earning.students, 0);
 
   const renderSkeletons = () => (
     <>
@@ -97,9 +134,10 @@ export default function InstructorSettingsPage() {
             <p className="text-lg text-muted-foreground">Customize your instructor dashboard experience.</p>
           </div>
           <Tabs defaultValue="notifications" className="w-full">
-             <TabsList className="grid w-full grid-cols-2">
+             <TabsList className="grid w-full grid-cols-3">
                 <TabsTrigger value="notifications">Notifications</TabsTrigger>
                 <TabsTrigger value="appearance">Appearance</TabsTrigger>
+                <TabsTrigger value="earnings">Earnings</TabsTrigger>
             </TabsList>
             <TabsContent value="notifications">
                 {isLoading || !settings ? (
@@ -169,6 +207,72 @@ export default function InstructorSettingsPage() {
                   <CardFooter><Button onClick={handleSave}>Save Preferences</Button></CardFooter>
                 </Card>
                  )}
+            </TabsContent>
+            <TabsContent value="earnings">
+                <div className="grid gap-6 mt-6">
+                    <div className="grid gap-4 md:grid-cols-3">
+                        <Card>
+                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2"><CardTitle className="text-sm font-medium">Total Revenue</CardTitle><DollarSign className="h-4 w-4 text-muted-foreground" /></CardHeader>
+                            <CardContent><div className="text-2xl font-bold">${totalEarnings.toFixed(2)}</div><p className="text-xs text-muted-foreground">From {earnings.length} courses</p></CardContent>
+                        </Card>
+                         <Card>
+                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2"><CardTitle className="text-sm font-medium">Total Students</CardTitle><Users className="h-4 w-4 text-muted-foreground" /></CardHeader>
+                            <CardContent><div className="text-2xl font-bold">+{totalStudents}</div><p className="text-xs text-muted-foreground">Across all courses</p></CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2"><CardTitle className="text-sm font-medium">Courses Sold</CardTitle><BookOpen className="h-4 w-4 text-muted-foreground" /></CardHeader>
+                            <CardContent><div className="text-2xl font-bold">{earnings.length}</div><p className="text-xs text-muted-foreground">Number of unique courses sold</p></CardContent>
+                        </Card>
+                    </div>
+                    <Card>
+                        <CardHeader className="flex flex-row items-center justify-between">
+                            <div>
+                                <CardTitle>Earnings by Course</CardTitle>
+                                <CardDescription>A detailed breakdown of your revenue.</CardDescription>
+                            </div>
+                            <Button variant="outline"><Download className="mr-2 h-4 w-4" /> Export</Button>
+                        </CardHeader>
+                        <CardContent>
+                             <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Course</TableHead>
+                                        <TableHead className="text-center">Students</TableHead>
+                                        <TableHead className="text-center">Price</TableHead>
+                                        <TableHead className="text-center">Commission</TableHead>
+                                        <TableHead className="text-right">Net Earnings</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {isLoading ? (
+                                        Array.from({length: 3}).map((_, i) => (
+                                        <TableRow key={i}>
+                                            <TableCell><div className="flex items-center gap-3"><Skeleton className="h-10 w-16 rounded-md" /><Skeleton className="h-5 w-32" /></div></TableCell>
+                                            <TableCell className="text-center"><Skeleton className="h-5 w-10 mx-auto" /></TableCell>
+                                            <TableCell className="text-center"><Skeleton className="h-5 w-10 mx-auto" /></TableCell>
+                                            <TableCell className="text-center"><Skeleton className="h-5 w-10 mx-auto" /></TableCell>
+                                            <TableCell className="text-right"><Skeleton className="h-5 w-16 ml-auto" /></TableCell>
+                                        </TableRow>
+                                        ))
+                                    ) : earnings.map((earning) => (
+                                        <TableRow key={earning.courseId}>
+                                            <TableCell>
+                                                <div className="flex items-center gap-3">
+                                                    <Image src={earning.courseImage} alt={earning.courseName} width={64} height={42} className="rounded-md object-cover"/>
+                                                    <span className="font-medium">{earning.courseName}</span>
+                                                </div>
+                                            </TableCell>
+                                            <TableCell className="text-center">{earning.students}</TableCell>
+                                            <TableCell className="text-center">${earning.price.toFixed(2)}</TableCell>
+                                            <TableCell className="text-center">{earning.commissionRate * 100}%</TableCell>
+                                            <TableCell className="text-right font-semibold">${earning.netEarnings.toFixed(2)}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                </div>
             </TabsContent>
           </Tabs>
         </div>
