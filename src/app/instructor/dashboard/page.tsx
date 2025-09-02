@@ -24,7 +24,7 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useAuth } from '@/context/auth-context';
-import { getInstructorDashboardData } from '@/lib/firebase/services/firestore';
+import { getInstructorDashboardData } from '@/ai/flows/dashboard-stats-flow';
 import type { InstructorDashboardData } from '@/types';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
