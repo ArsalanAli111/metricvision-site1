@@ -1,6 +1,7 @@
 
-import { InstructorHeader } from '@/components/instructor/layout/header';
+import { InstructorHeader } from '@/components/layout/instructor-header';
 import ProtectedRoute from '@/components/layout/protected-route';
+import { Footer } from '@/components/layout/footer';
 
 export default function InstructorLayout({
   children,

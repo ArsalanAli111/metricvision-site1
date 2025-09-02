@@ -28,10 +28,8 @@ export function InstructorHeader() {
   const { user } = useAuth();
   const pathname = usePathname();
 
-  // Do not render this header on non-instructor pages
-  if (!user || user.role !== 'Instructor' || !pathname.startsWith('/instructor')) {
-    return null;
-  }
+  // This component will only be rendered within InstructorLayout, which is a ProtectedRoute.
+  // So we can assume the user is an Instructor.
 
   return (
     <div className="w-full px-4 pt-4 sm:px-6 md:px-8">

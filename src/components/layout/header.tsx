@@ -11,6 +11,7 @@ import {
   Calendar,
   MessageSquare,
   LifeBuoy,
+  Bell,
 } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { SearchDialog } from './search-dialog';
@@ -24,6 +25,7 @@ const studentMenuItems = [
   { name: 'Courses', href: '/courses', icon: BookOpen },
   { name: 'Schedule', href: '/schedule', icon: Calendar },
   { name: 'Messages', href: '/message', icon: MessageSquare },
+  { name: 'Notifications', href: '/notifications', icon: Bell },
   { name: 'Support', href: '/support', icon: LifeBuoy },
 ];
 
@@ -33,12 +35,12 @@ export function Header() {
   const pathname = usePathname();
 
   // Do not render this header on non-student pages or auth pages
-  const isStudentPage = !pathname.startsWith('/admin') && !pathname.startsWith('/instructor');
   const isAuthPage = pathname === '/login' || pathname === '/signup' || pathname === '/access-denied';
 
-  if (!user || user.role !== 'Student' || !isStudentPage || isAuthPage) {
+  if (isAuthPage || (user && user.role !== 'Student')) {
     return null;
   }
+
 
   return (
     <div className="w-full px-4 pt-4 sm:px-6 md:px-8">

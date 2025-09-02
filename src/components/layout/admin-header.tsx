@@ -34,10 +34,8 @@ export function AdminHeader() {
   const { user } = useAuth();
   const pathname = usePathname();
 
-  // Do not render this header on non-admin pages
-  if (!user || user.role !== 'Admin' || !pathname.startsWith('/admin')) {
-    return null;
-  }
+  // This component will only be rendered within AdminLayout, which is already a ProtectedRoute.
+  // So we can assume the user is an Admin.
 
   return (
     <div className="w-full px-4 pt-4 sm:px-6 md:px-8">

@@ -1,7 +1,7 @@
 
-import { Header } from '@/components/layout/header';
-import { AdminHeader } from '@/components/admin/layout/header';
+import { AdminHeader } from '@/components/layout/admin-header';
 import ProtectedRoute from '@/components/layout/protected-route';
+import { Footer } from '@/components/layout/footer';
 
 export default function AdminLayout({
   children,
