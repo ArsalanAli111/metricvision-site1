@@ -1,4 +1,6 @@
 
+'use client';
+
 import Link from 'next/link';
 import {
   DropdownMenu,
@@ -11,6 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Bell, Check } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { useAuth } from '@/context/auth-context';
 
 const notifications = [
   {
@@ -37,6 +40,21 @@ const notifications = [
 ];
 
 export function NotificationsDropdown() {
+  const { user } = useAuth();
+
+  const getNotificationLink = () => {
+    switch (user?.role) {
+      case 'Admin':
+        return '/admin/notifications';
+      case 'Instructor':
+        return '/instructor/notifications';
+      case 'Student':
+      default:
+        return '/student/notifications';
+    }
+  };
+
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -75,7 +93,7 @@ export function NotificationsDropdown() {
         ))}
         <DropdownMenuSeparator />
          <DropdownMenuItem asChild className='justify-center p-0'>
-            <Link href="/notifications" className="w-full text-center py-2">
+            <Link href={getNotificationLink()} className="w-full text-center py-2">
                 <Button variant="ghost" className='w-full'>View all notifications</Button>
             </Link>
         </DropdownMenuItem>

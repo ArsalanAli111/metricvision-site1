@@ -54,7 +54,7 @@ const generateDummyNotifications = (): Notification[] => [
   },
 ];
 
-export default function NotificationsPage() {
+export function NotificationsPageContent() {
   const [isLoading, setIsLoading] = React.useState(true);
   const [notifications, setNotifications] = React.useState<Notification[]>([]);
 
