@@ -81,16 +81,17 @@ export default function InstructorCoursesPage() {
   const { toast } = useToast();
   const [currentPage, setCurrentPage] = React.useState(1);
 
-  const instructorId = 'inst_1'; // Sample instructor ID
+  // In a real app, this would come from the logged-in user's context.
+  const instructorId = 'inst_1'; // Sample instructor ID for 'Maria Garcia'
 
   React.useEffect(() => {
-    // Simulate fetching courses
+    // Simulate fetching courses for a specific instructor
     const timer = setTimeout(() => {
         setCourses(generateDummyCourses(instructorId));
         setIsLoading(false);
     }, 1500);
     return () => clearTimeout(timer);
-  }, []);
+  }, [instructorId]);
 
   const totalPages = Math.ceil(courses.length / ITEMS_PER_PAGE);
   const paginatedCourses = courses.slice(

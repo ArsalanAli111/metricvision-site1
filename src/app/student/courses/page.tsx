@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import * as React from 'react';
@@ -228,9 +227,9 @@ export default function CoursesPage() {
                         <CardFooter className="p-4 pt-0">
                             <Button asChild className="w-full" variant={course.progress > 0 ? 'secondary' : 'default'}>
                                 {course.progress > 0 ? (
-                                    <Link href={`/student/courses/${course.id}`}>Continue</Link>
+                                    <Link href={`/student/courses/${course.id}`}>Continue Learning</Link>
                                 ) : (
-                                    <Link href="#">Enroll Now</Link> 
+                                    <Link href={`/student/courses/${course.id}`}>Enroll Now</Link> 
                                 )}
                             </Button>
                         </CardFooter>
