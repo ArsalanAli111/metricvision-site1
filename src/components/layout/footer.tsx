@@ -7,16 +7,17 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Twitter, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { useAuth } from '@/context/auth-context';
+import { usePathname } from 'next/navigation';
 
 export function Footer() {
   const { user } = useAuth();
-  // Don't render the footer on login/signup pages or for non-student roles
-  if (!user || user.role !== 'Student') {
-      const isPublicPage = ['/login', '/signup', '/access-denied'].includes(typeof window !== 'undefined' ? window.location.pathname : '');
-      if(!isPublicPage && user) return null;
-      if(isPublicPage) return null;
+  const pathname = usePathname();
+  
+  // Don't render the footer on login/signup pages
+  const isAuthPage = ['/login', '/signup', '/access-denied'].includes(pathname);
+  if (isAuthPage) {
+      return null;
   }
-
 
   return (
     <div className="w-full px-4 pb-4 sm:px-6 md:px-8">
