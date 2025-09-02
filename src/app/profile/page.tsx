@@ -182,7 +182,7 @@ export default function ProfilePage() {
                                   {isLoading ? renderSubscriptionSkeletons() : (
                                       subscriptions.map((sub) => (
                                         <Collapsible asChild key={sub.id}>
-                                          <>
+                                          <React.Fragment>
                                             <TableRow className="group">
                                                 <TableCell>
                                                     <CollapsibleTrigger asChild>
@@ -218,7 +218,7 @@ export default function ProfilePage() {
                                                     </TableCell>
                                                 </TableRow>
                                             </CollapsibleContent>
-                                          </>
+                                          </React.Fragment>
                                         </Collapsible>
                                       ))
                                   )}
