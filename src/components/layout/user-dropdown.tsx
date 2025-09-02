@@ -28,14 +28,40 @@ export function UserDropdown() {
   const { user, logout } = useAuth();
   const userRole = user?.role;
 
-  const userMenuItems = [
-    { href: '/profile', icon: User, label: 'Profile' },
-    { href: '/settings', icon: Settings, label: 'Settings' },
+  const studentMenuItems = [
+    { href: '/student/profile', icon: User, label: 'Profile' },
+    { href: '/student/settings', icon: Settings, label: 'Settings' },
+    { href: '/support', icon: LifeBuoy, label: 'Support' },
+  ];
+  
+  const instructorMenuItems = [
+    { href: '/instructor/profile', icon: User, label: 'Profile' }, // Assuming this page will be created
+    { href: '/instructor/settings', icon: Settings, label: 'Settings' }, // Assuming this page will be created
     { href: '/support', icon: LifeBuoy, label: 'Support' },
   ];
 
+  const adminMenuItems = [
+    { href: '/admin/settings', icon: Settings, label: 'Settings' },
+    { href: '/support', icon: LifeBuoy, label: 'Support' },
+  ];
+
+  let menuItems;
+  switch (userRole) {
+      case 'Student':
+          menuItems = studentMenuItems;
+          break;
+      case 'Instructor':
+          menuItems = instructorMenuItems;
+          break;
+      case 'Admin':
+          menuItems = adminMenuItems;
+          break;
+      default:
+          menuItems = [];
+  }
+  
   const dashboardLinks = {
-    Student: { href: '/', icon: LayoutDashboard, label: 'My Dashboard' },
+    Student: { href: '/student/dashboard', icon: LayoutDashboard, label: 'My Dashboard' },
     Instructor: { href: '/instructor/dashboard', icon: UserSquare, label: 'Instructor Dashboard' },
     Admin: { href: '/admin/dashboard', icon: Shield, label: 'Admin Panel' },
   };
@@ -64,7 +90,7 @@ export function UserDropdown() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-            {userRole === 'Student' && currentDashboard && (
+            {currentDashboard && (
                  <DropdownMenuItem asChild>
                     <Link href={currentDashboard.href}>
                         <currentDashboard.icon className="mr-2 h-4 w-4" />
@@ -72,7 +98,7 @@ export function UserDropdown() {
                     </Link>
                  </DropdownMenuItem>
             )}
-            {userMenuItems.map(item => (
+            {menuItems.map(item => (
                 <DropdownMenuItem key={item.href} asChild>
                     <Link href={item.href}>
                         <item.icon className="mr-2 h-4 w-4" />
@@ -96,5 +122,3 @@ export function UserDropdown() {
     </DropdownMenu>
   );
 }
-
-    

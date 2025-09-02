@@ -51,7 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             return '/instructor/dashboard';
         case 'Student':
         default:
-            return '/';
+            return '/student/dashboard';
     }
   };
 

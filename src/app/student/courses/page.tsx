@@ -185,7 +185,7 @@ export default function CoursesPage() {
                             </CardContent>
                             <CardFooter className="p-4 pt-0">
                               <Button asChild className="w-full">
-                                <Link href={`/courses/${course.id}`}>Continue Learning</Link>
+                                <Link href={`/student/courses/${course.id}`}>Continue Learning</Link>
                               </Button>
                             </CardFooter>
                           </Card>
@@ -198,7 +198,7 @@ export default function CoursesPage() {
                         <h3 className="mt-6 text-2xl font-semibold">No Courses Yet</h3>
                         <p className="mt-2 text-muted-foreground">You haven&apos;t enrolled in any courses. Let&apos;s find one for you!</p>
                         <Button asChild className="mt-6">
-                            <Link href="/courses?tab=all-courses">Browse Courses</Link>
+                            <Link href="/student/courses?tab=all-courses">Browse Courses</Link>
                         </Button>
                     </div>
                 )}
@@ -228,7 +228,7 @@ export default function CoursesPage() {
                         <CardFooter className="p-4 pt-0">
                             <Button asChild className="w-full" variant={course.progress > 0 ? 'secondary' : 'default'}>
                                 {course.progress > 0 ? (
-                                    <Link href={`/courses/${course.id}`}>Continue</Link>
+                                    <Link href={`/student/courses/${course.id}`}>Continue</Link>
                                 ) : (
                                     <Link href="#">Enroll Now</Link> 
                                 )}
@@ -270,5 +270,3 @@ export default function CoursesPage() {
     </div>
   );
 }
-
-    

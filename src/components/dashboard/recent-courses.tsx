@@ -1,3 +1,4 @@
+
 import {
   Card,
   CardContent,
@@ -62,7 +63,7 @@ export function RecentCourses() {
       </CardContent>
       <CardFooter>
         <Button asChild variant="secondary" className="w-full">
-            <Link href="/courses">View All Courses</Link>
+            <Link href="/student/courses">View All Courses</Link>
         </Button>
       </CardFooter>
     </Card>

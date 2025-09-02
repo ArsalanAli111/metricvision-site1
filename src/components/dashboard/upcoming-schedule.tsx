@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -58,7 +59,7 @@ export function UpcomingSchedule() {
       </CardContent>
        <CardFooter>
         <Button asChild variant="secondary" className="w-full">
-            <Link href="/schedule">View Full Schedule</Link>
+            <Link href="/student/schedule">View Full Schedule</Link>
         </Button>
       </CardFooter>
     </Card>

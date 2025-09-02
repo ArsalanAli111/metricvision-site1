@@ -179,51 +179,63 @@ export default function ProfilePage() {
                                   </TableRow>
                               </TableHeader>
                               <TableBody>
-                                  {isLoading ? renderSubscriptionSkeletons() : (
-                                      subscriptions.map((sub) => (
-                                        <React.Fragment key={sub.id}>
-                                          <Collapsible asChild>
-                                            <>
-                                              <TableRow className="group">
-                                                  <TableCell>
-                                                      <CollapsibleTrigger asChild>
-                                                        <Button variant="ghost" size="icon" className="group-data-[state=open]:rotate-180">
-                                                            <ChevronDown className="h-5 w-5" />
-                                                        </Button>
-                                                      </CollapsibleTrigger>
-                                                  </TableCell>
-                                                  <TableCell>
-                                                      <div className="flex items-center gap-3">
-                                                          <Image src={sub.courseImage} alt={sub.courseName} width={64} height={42} className="rounded-md object-cover" />
-                                                          <span className="font-medium">{sub.courseName}</span>
-                                                      </div>
-                                                  </TableCell>
-                                                  <TableCell>
-                                                      <Badge variant={sub.status === 'active' ? 'default' : 'secondary'}>{sub.status}</Badge>
-                                                  </TableCell>
-                                                  <TableCell>{format(new Date(sub.endDate), 'PPP')}</TableCell>
-                                                  <TableCell className="text-right">{sub.amount}</TableCell>
-                                              </TableRow>
-                                              <CollapsibleContent asChild>
-                                                  <TableRow>
-                                                      <TableCell colSpan={5} className="p-0">
-                                                          <div className="bg-muted/50 p-4">
-                                                            <h4 className="font-semibold mb-2">Subscription Details</h4>
-                                                            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
-                                                                  <div><p className="text-muted-foreground">Start Date</p><p>{format(new Date(sub.startDate), 'PPP')}</p></div>
-                                                                  <div><p className="text-muted-foreground">End Date</p><p>{format(new Date(sub.endDate), 'PPP')}</p></div>
-                                                                  <div><p className="text-muted-foreground">Payment ID</p><p>{sub.paymentId}</p></div>
-                                                                  <div><p className="text-muted-foreground">Payment Method</p><p>{sub.paymentMethod}</p></div>
-                                                            </div>
-                                                          </div>
-                                                      </TableCell>
-                                                  </TableRow>
-                                              </CollapsibleContent>
-                                            </>
-                                          </Collapsible>
-                                        </React.Fragment>
-                                      ))
-                                  )}
+                                {isLoading ? renderSubscriptionSkeletons() : (
+                                  subscriptions.map((sub) => (
+                                    <React.Fragment key={sub.id}>
+                                      <Collapsible asChild>
+                                        <>
+                                          <TableRow className="group">
+                                            <TableCell>
+                                              <CollapsibleTrigger asChild>
+                                                <Button
+                                                  variant="ghost"
+                                                  size="icon"
+                                                  className="group-data-[state=open]:rotate-180"
+                                                >
+                                                  <ChevronDown className="h-5 w-5" />
+                                                </Button>
+                                              </CollapsibleTrigger>
+                                            </TableCell>
+                                            <TableCell>
+                                              <div className="flex items-center gap-3">
+                                                <Image
+                                                  src={sub.courseImage}
+                                                  alt={sub.courseName}
+                                                  width={64}
+                                                  height={42}
+                                                  className="rounded-md object-cover"
+                                                />
+                                                <span className="font-medium">{sub.courseName}</span>
+                                              </div>
+                                            </TableCell>
+                                            <TableCell>
+                                              <Badge variant={sub.status === 'active' ? 'default' : 'secondary'}>
+                                                {sub.status}
+                                              </Badge>
+                                            </TableCell>
+                                            <TableCell>{format(new Date(sub.endDate), 'PPP')}</TableCell>
+                                            <TableCell className="text-right">{sub.amount}</TableCell>
+                                          </TableRow>
+                                          <CollapsibleContent asChild>
+                                            <TableRow>
+                                              <TableCell colSpan={5} className="p-0">
+                                                <div className="bg-muted/50 p-4">
+                                                  <h4 className="font-semibold mb-2">Subscription Details</h4>
+                                                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
+                                                    <div><p className="text-muted-foreground">Start Date</p><p>{format(new Date(sub.startDate), 'PPP')}</p></div>
+                                                    <div><p className="text-muted-foreground">End Date</p><p>{format(new Date(sub.endDate), 'PPP')}</p></div>
+                                                    <div><p className="text-muted-foreground">Payment ID</p><p>{sub.paymentId}</p></div>
+                                                    <div><p className="text-muted-foreground">Payment Method</p><p>{sub.paymentMethod}</p></div>
+                                                  </div>
+                                                </div>
+                                              </TableCell>
+                                            </TableRow>
+                                          </CollapsibleContent>
+                                        </>
+                                      </Collapsible>
+                                    </React.Fragment>
+                                  ))
+                                )}
                               </TableBody>
                           </Table>
                         </div>

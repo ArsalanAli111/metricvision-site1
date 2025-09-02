@@ -11,6 +11,7 @@ import {
   Calendar,
   MessageSquare,
   LifeBuoy,
+  Bell,
 } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { SearchDialog } from './search-dialog';
@@ -20,10 +21,10 @@ import { useAuth } from '@/context/auth-context';
 import { usePathname } from 'next/navigation';
 
 const studentMenuItems = [
-  { name: 'Dashboard', href: '/', icon: LayoutDashboard },
-  { name: 'Courses', href: '/courses', icon: BookOpen },
-  { name: 'Schedule', href: '/schedule', icon: Calendar },
-  { name: 'Messages', href: '/message', icon: MessageSquare },
+  { name: 'Dashboard', href: '/student/dashboard', icon: LayoutDashboard },
+  { name: 'Courses', href: '/student/courses', icon: BookOpen },
+  { name: 'Schedule', href: '/student/schedule', icon: Calendar },
+  { name: 'Messages', href: '/student/message', icon: MessageSquare },
 ];
 
 
@@ -31,18 +32,10 @@ export function Header() {
   const { user } = useAuth();
   const pathname = usePathname();
 
-  // Do not render this header on non-student pages or auth pages
-  const isAuthPage = pathname === '/login' || pathname === '/signup' || pathname === '/access-denied';
-  const isStudentPage = user?.role === 'Student' && !pathname.startsWith('/admin') && !pathname.startsWith('/instructor');
-
-  if (isAuthPage || !isStudentPage) {
-    return null;
-  }
-
   return (
     <div className="w-full px-4 pt-4 sm:px-6 md:px-8">
       <header className="sticky top-4 z-30 mx-auto flex h-16 w-full max-w-screen-xl items-center gap-4 rounded-2xl border bg-card px-4 shadow-sm md:px-6">
-        <Link href="/" className="mr-4 flex items-center gap-2 font-semibold">
+        <Link href="/student/dashboard" className="mr-4 flex items-center gap-2 font-semibold">
           <Logo className="h-8 w-8 text-primary" />
           <span className="hidden text-lg font-bold md:inline-block">
             MetricVision
@@ -78,7 +71,7 @@ export function Header() {
           <SheetContent side="left">
             <nav className="grid gap-6 text-lg font-medium">
               <Link
-                href="/"
+                href="/student/dashboard"
                 className="flex items-center gap-2 text-lg font-semibold"
               >
                 <Logo className="h-6 w-6" />

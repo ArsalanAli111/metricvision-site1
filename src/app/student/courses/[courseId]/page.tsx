@@ -140,7 +140,7 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
         <div className="mx-auto w-full max-w-screen-xl">
           <div className="mb-4">
             <Button variant="ghost" asChild>
-                <Link href="/courses"><ChevronLeft className="mr-2 h-4 w-4" /> Back to Courses</Link>
+                <Link href="/student/courses"><ChevronLeft className="mr-2 h-4 w-4" /> Back to Courses</Link>
             </Button>
           </div>
           <div className="grid gap-8 md:grid-cols-3">
