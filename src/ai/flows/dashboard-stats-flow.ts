@@ -48,17 +48,7 @@ export type AdminDashboardData = z.infer<typeof AdminDashboardOutputSchema>;
 
 export async function getDashboardStats(): Promise<AdminDashboardData> {
     // In a real application, this would make a secure call to your backend API.
-    // For now, it calls a Genkit flow that returns mock data.
-    return getAdminDashboardDataFlow();
-}
-
-const getAdminDashboardDataFlow = ai.defineFlow(
-  {
-    name: 'getAdminDashboardDataFlow',
-    outputSchema: AdminDashboardOutputSchema,
-  },
-  async (): Promise<AdminDashboardData> => {
-    // Simulate a network delay
+    // For now, it returns mock data directly.
     await new Promise(resolve => setTimeout(resolve, 1000));
     
     // Simulate fetching data from various database tables and calculating changes.
@@ -136,7 +126,4 @@ const getAdminDashboardDataFlow = ai.defineFlow(
         }
       ]
     };
-  }
-);
-
-    
+}
