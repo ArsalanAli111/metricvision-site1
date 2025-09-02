@@ -3,52 +3,77 @@
 
 import * as React from "react"
 import { Card } from "@/components/ui/card"
-import { ConversationList, Conversation } from "./conversation-list"
+import { ConversationList } from "./conversation-list"
 import { ChatHeader } from "./chat-header"
 import { ChatMessages } from "./chat-messages"
 import { MessageInput } from "./message-input"
 import { useToast } from "@/hooks/use-toast";
+import { getConversationsForUser, getMessagesForConversation, sendMessage } from "@/lib/firebase/services/conversations";
+import type { Conversation, Message } from "@/types/messages";
+import { useAuth } from "@/context/auth-context";
 
 export function ChatWindow() {
   const [conversations, setConversations] = React.useState<Conversation[]>([]);
   const [activeConversation, setActiveConversation] = React.useState<Conversation | null>(null);
+  const [messages, setMessages] = React.useState<Message[]>([]);
   const [isLoadingConversations, setIsLoadingConversations] = React.useState(true);
   const [isLoadingMessages, setIsLoadingMessages] = React.useState(false);
   const { toast } = useToast();
+  const { user } = useAuth();
 
+  // Fetch initial conversations
   React.useEffect(() => {
-    // Simulate fetching conversations
-    setTimeout(() => {
-      const mockConversations = [
-          { name: 'Maria Garcia', avatar: 'https://picsum.photos/id/1027/100/100', lastMessage: 'Perfect. Just send me a message anytime.', time: '10:04 AM', unread: 0 },
-          { name: 'Jean Dupont', avatar: 'https://picsum.photos/id/1005/100/100', lastMessage: 'Let\'s reschedule for Friday.', time: 'Yesterday', unread: 2 },
-          { name: 'Klaus Mueller', avatar: 'https://picsum.photos/id/1011/100/100', lastMessage: 'Did you finish the assignment?', time: '2 days ago', unread: 0 },
-      ];
-      setConversations(mockConversations);
-      if (mockConversations.length > 0) {
-        // Automatically select the first conversation
-        handleSelectConversation(mockConversations[0]);
-      }
-      setIsLoadingConversations(false);
-    }, 1000);
-  }, []);
+    if (!user) return;
+
+    const unsubscribe = getConversationsForUser(user.email, (newConversations) => {
+        setConversations(newConversations);
+        if (isLoadingConversations) {
+            // If it's the initial load and there's no active conversation, select the first one.
+            if (!activeConversation && newConversations.length > 0) {
+                 handleSelectConversation(newConversations[0]);
+            }
+            setIsLoadingConversations(false);
+        }
+    });
+
+    return () => unsubscribe(); // Cleanup subscription on unmount
+  }, [user, isLoadingConversations, activeConversation]);
+
+
+  // Listen for messages in the active conversation
+  React.useEffect(() => {
+    if (!activeConversation) return;
+
+    const unsubscribe = getMessagesForConversation(activeConversation.id, (newMessages) => {
+        setMessages(newMessages);
+        setIsLoadingMessages(false);
+    });
+
+    return () => unsubscribe(); // Cleanup subscription on unmount
+
+  }, [activeConversation]);
+
 
   const handleSelectConversation = (conversation: Conversation) => {
     setIsLoadingMessages(true);
+    setMessages([]); // Clear old messages immediately
     setActiveConversation(conversation);
-    // Simulate fetching messages for the selected conversation
-    setTimeout(() => {
-        setIsLoadingMessages(false);
-    }, 500);
   }
 
-  const handleSendMessage = (message: string) => {
-    if (!activeConversation) return;
+  const handleSendMessage = async (messageText: string) => {
+    if (!activeConversation || !user) return;
     
-    console.log(`Sending message to ${activeConversation.name}: ${message}`);
-    // Here you would call your API to send the message
-    // e.g., sendMessage(activeConversation.id, message);
-    toast({ title: "Message Sent!", description: "Your message has been sent successfully." });
+    try {
+        await sendMessage(activeConversation.id, user.email, messageText);
+        // The message will appear automatically due to the real-time listener.
+    } catch (error) {
+        console.error("Error sending message:", error);
+        toast({ 
+            title: "Error Sending Message",
+            description: "Could not send your message. Please try again.",
+            variant: "destructive"
+        });
+    }
   };
 
   return (
@@ -63,7 +88,11 @@ export function ChatWindow() {
       </div>
       <div className="flex flex-1 flex-col">
         <ChatHeader conversation={activeConversation} />
-        <ChatMessages isLoading={isLoadingMessages} activeConversation={activeConversation} />
+        <ChatMessages 
+            isLoading={isLoadingMessages} 
+            activeConversation={activeConversation}
+            messages={messages} 
+        />
         <MessageInput 
           disabled={!activeConversation || isLoadingMessages} 
           onSendMessage={handleSendMessage}
