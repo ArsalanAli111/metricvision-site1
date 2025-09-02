@@ -47,7 +47,7 @@ export function ConversationList({ conversations, isLoading, onSelectConversatio
                 <CardHeader className="p-4">
                     <CardTitle className="text-2xl">Messages</CardTitle>
                     <div className="relative mt-2">
-                        <Input placeholder="Search conversations..." className="pl-10" disabled />
+                        <Input placeholder="Search conversations..." className="pl-10" value="" disabled />
                         <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
                     </div>
                 </CardHeader>
