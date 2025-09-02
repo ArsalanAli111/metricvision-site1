@@ -1,5 +1,4 @@
 
-
 import { db } from '@/lib/firebase/config';
 import { collection, addDoc, serverTimestamp, doc, updateDoc, setDoc } from 'firebase/firestore';
 import { format, addDays } from 'date-fns';
@@ -84,5 +83,3 @@ export async function renewSubscription(subscriptionId: string) {
         // In a real app, you'd also create a new transaction record here.
     });
 }
-
-    

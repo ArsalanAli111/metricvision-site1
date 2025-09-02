@@ -1,5 +1,4 @@
 
-
 import type { User, Course, Event, Transaction, Subscription } from "@/types";
 import { format, addDays } from "date-fns";
 
@@ -31,5 +30,3 @@ export const TRANSACTIONS: Transaction[] = [
     { id: 'txn_123', studentId: 'student1@example.com', instructorId: 'instructor1@example.com', courseId: 'course_1', amount: 50, commission: 10, instructorAmount: 40, paymentMethod: 'Stripe', status: 'succeeded', timestamp: new Date().toISOString() },
     { id: 'txn_456', studentId: 'student2@example.com', instructorId: 'instructor2@example.com', courseId: 'course_2', amount: 40, commission: 8, instructorAmount: 32, paymentMethod: 'Stripe', status: 'succeeded', timestamp: new Date().toISOString() },
 ];
-
-    

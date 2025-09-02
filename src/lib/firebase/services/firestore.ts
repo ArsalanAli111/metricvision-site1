@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { db } from '@/lib/firebase/config';
@@ -64,7 +63,7 @@ export async function getInstructorDashboardData(instructorId: string): Promise<
 
     // To get total students, we'd query the 'enrollments' collection for each course.
     // For simplicity in this dashboard view, we'll estimate this.
-    const enrollmentsSnapshot = await getDocs(query(collection(db, 'enrollments'), where('instructorId', '==', instructorId)));
+    const enrollmentsSnapshot = await getDocs(query(collection(db, 'subscriptions'), where('instructorId', '==', instructorId)));
     const totalStudents = enrollmentsSnapshot.size;
 
     const totalEarnings = transactionsSnapshot.docs.reduce((acc, doc) => acc + doc.data().instructorAmount, 0);
@@ -124,7 +123,7 @@ export async function seedDatabase() {
         { name: 'users', data: USERS, idField: 'id' },
         { name: 'courses', data: COURSES, idField: 'id' },
         { name: 'schedules', data: EVENTS, idField: 'id'},
-        { name: 'enrollments', data: SUBSCRIPTIONS, idField: 'id'},
+        { name: 'subscriptions', data: SUBSCRIPTIONS, idField: 'id'},
         { name: 'transactions', data: TRANSACTIONS, idField: 'id' }
     ];
 
@@ -145,5 +144,3 @@ export async function seedDatabase() {
     await batch.commit();
     console.log("Database seeding process completed.");
 }
-
-    

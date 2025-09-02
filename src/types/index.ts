@@ -1,5 +1,4 @@
 
-
 import type { LucideIcon } from 'lucide-react';
 
 export interface User {
@@ -133,5 +132,3 @@ export interface InstructorDashboardData {
         engagement: 'High' | 'Medium' | 'Low';
     };
 }
-
-    
