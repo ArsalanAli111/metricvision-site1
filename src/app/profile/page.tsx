@@ -227,9 +227,9 @@ export default function ProfilePage() {
                                     </TableHeader>
                                     <TableBody>
                                         {paymentHistory.map((item) => (
-                                            <Collapsible asChild key={item.id} className="group">
+                                            <Collapsible asChild key={item.id}>
                                                 <tbody>
-                                                    <TableRow>
+                                                    <TableRow className="group">
                                                         <TableCell>
                                                             <CollapsibleTrigger asChild>
                                                                 <Button variant="ghost" size="icon" className="h-8 w-8">
@@ -289,3 +289,4 @@ export default function ProfilePage() {
     </div>
   );
 }
+
