@@ -68,8 +68,8 @@ export default function MessagePage() {
   }
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background">
-      <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
+    <div className="flex flex-1 flex-col bg-muted/40">
+      <main className="flex flex-1 flex-col p-4 sm:px-6 md:p-8">
         <div className="mx-auto grid w-full max-w-screen-xl flex-1 grid-cols-1">
           <Tabs defaultValue="inbox" className="flex h-full flex-col">
             <div className="mb-6 flex items-center justify-between">
@@ -90,8 +90,7 @@ export default function MessagePage() {
                     </DialogContent>
                 </Dialog>
             </div>
-            <TabsContent value="inbox" className="flex-1">
-                {/* ChatWindow is already a dynamic client component */}
+            <TabsContent value="inbox" className="flex-1 overflow-hidden">
                 <ChatWindow />
             </TabsContent>
             <TabsContent value="announcements">

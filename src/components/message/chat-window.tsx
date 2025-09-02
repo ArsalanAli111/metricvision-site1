@@ -14,7 +14,6 @@ export function ChatWindow() {
   const [activeConversation, setActiveConversation] = React.useState<Conversation | null>(null);
   const [isLoadingConversations, setIsLoadingConversations] = React.useState(true);
   const [isLoadingMessages, setIsLoadingMessages] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
   const { toast } = useToast();
 
   React.useEffect(() => {

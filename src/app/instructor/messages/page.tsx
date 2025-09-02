@@ -1,4 +1,6 @@
 
+'use client';
+
 import { ChatWindow } from '@/components/message/chat-window';
 
 export default function InstructorMessagesPage() {
