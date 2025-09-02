@@ -91,23 +91,20 @@ export async function getInstructorDashboardData(instructorId: string): Promise<
     const coursesQuery = query(collection(db, 'courses'), where('instructorId', '==', instructorId));
     const transactionsQuery = query(collection(db, 'transactions'), where('instructorId', '==', instructorId));
     const enrollmentsQuery = query(collection(db, 'subscriptions'), where('instructorId', '==', instructorId));
-    const messagesQuery = query(collection(db, 'conversations'), where('participantEmails', 'array-contains', instructorId), where('unreadCount', '>', 0));
-
+    
     const [
         coursesCountSnapshot, 
         transactionsSnapshot, 
         enrollmentsCountSnapshot,
-        messagesSnapshot
     ] = await Promise.all([
         getCountFromServer(coursesQuery),
         getDocs(transactionsQuery),
         getCountFromServer(enrollmentsQuery),
-        getDocs(messagesQuery)
     ]);
     
     const totalCourses = coursesCountSnapshot.data().count;
     const totalStudents = enrollmentsCountSnapshot.data().count;
-    const unreadMessages = messagesSnapshot.size;
+    const unreadMessages = 0; // Temporarily disabling this feature to fix a bug
 
     const totalEarnings = transactionsSnapshot.docs.reduce((acc, doc) => acc + doc.data().instructorAmount, 0);
 
