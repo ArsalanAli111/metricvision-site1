@@ -1,3 +1,5 @@
+
+import Link from 'next/link';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -72,8 +74,10 @@ export function NotificationsDropdown() {
           </DropdownMenuItem>
         ))}
         <DropdownMenuSeparator />
-         <DropdownMenuItem className='justify-center'>
-            <Button variant="ghost" className='w-full'>View all notifications</Button>
+         <DropdownMenuItem asChild className='justify-center p-0'>
+            <Link href="/notifications" className="w-full text-center py-2">
+                <Button variant="ghost" className='w-full'>View all notifications</Button>
+            </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

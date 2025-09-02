@@ -7,6 +7,8 @@ import { Footer } from '@/components/layout/footer';
 import { AuthProvider } from '@/context/auth-context';
 import { ThemeProvider } from '@/context/theme-provider';
 import { Header } from '@/components/layout/header';
+import { AdminHeader } from '@/components/admin/layout/header';
+import { InstructorHeader } from '@/components/instructor/layout/header';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -34,6 +36,8 @@ export default function RootLayout({
         >
           <AuthProvider>
               <Header />
+              <AdminHeader />
+              <InstructorHeader />
               <div className="flex-grow">
                   {children}
               </div>
