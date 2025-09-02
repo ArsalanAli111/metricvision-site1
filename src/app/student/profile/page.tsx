@@ -16,48 +16,89 @@ import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
-import type { Subscription } from '@/types';
+import type { Subscription, User } from '@/types';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, ChevronsUpDown } from 'lucide-react';
 import Image from 'next/image';
 import { format } from 'date-fns';
+import { useAuth } from '@/context/auth-context';
+import { getStudentProfileData } from '@/lib/firebase/services/firestore';
+import { cancelSubscription, renewSubscription } from '@/lib/firebase/services/subscriptions';
 
 interface ProfileData {
-  firstName: string;
-  lastName: string;
-  email: string;
-  avatar: string;
+  user: User;
+  subscriptions: Subscription[];
 }
-
-const generateDummySubscriptions = (): Subscription[] => ([
-    { id: 'sub_1', courseId: 'course_1', courseName: 'Advanced Spanish', courseImage: 'https://picsum.photos/seed/course1/150/100', status: 'active', startDate: '2024-10-21', endDate: '2025-01-21', paymentId: 'txn_123abc', amount: '5000 PKR', paymentMethod: 'Stripe' },
-    { id: 'sub_2', courseId: 'course_7', courseName: 'Beginner French', courseImage: 'https://picsum.photos/seed/course7/150/100', status: 'active', startDate: '2024-09-15', endDate: '2024-12-15', paymentId: 'txn_456def', amount: '4500 PKR', paymentMethod: 'JazzCash' },
-    { id: 'sub_3', courseId: 'course_12', courseName: 'Intermediate German', courseImage: 'https://picsum.photos/seed/course12/150/100', status: 'expired', startDate: '2024-06-12', endDate: '2024-09-12', paymentId: 'txn_789ghi', amount: '4800 PKR', paymentMethod: 'EasyPaisa' },
-]);
-
 
 export default function ProfilePage() {
   const { toast } = useToast();
+  const { user: authUser } = useAuth();
   const [isLoading, setIsLoading] = React.useState(true);
-  const [profile, setProfile] = React.useState<ProfileData | null>(null);
-  const [subscriptions, setSubscriptions] = React.useState<Subscription[]>([]);
+  const [profileData, setProfileData] = React.useState<ProfileData | null>(null);
 
   React.useEffect(() => {
-    // Simulate fetching profile data
-    const timer = setTimeout(() => {
-      setProfile({
-        firstName: 'Olivia',
-        lastName: 'Martin',
-        email: 'olivia.martin@example.com',
-        avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704d',
+    if (!authUser) return;
+
+    const fetchProfileData = async () => {
+        setIsLoading(true);
+        try {
+            const data = await getStudentProfileData(authUser.email);
+            setProfileData(data);
+        } catch (error) {
+            console.error("Failed to fetch profile data:", error);
+            toast({
+                title: "Error",
+                description: "Could not load your profile data.",
+                variant: "destructive"
+            });
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    fetchProfileData();
+  }, [authUser, toast]);
+
+  const handleSubscriptionAction = async (subId: string, currentStatus: 'active' | 'expired' | 'cancelled') => {
+      const action = currentStatus === 'active' ? 'cancel' : 'renew';
+      
+      const originalSubscriptions = profileData?.subscriptions || [];
+
+      // Optimistically update UI
+      setProfileData(prev => {
+          if (!prev) return null;
+          return {
+              ...prev,
+              subscriptions: prev.subscriptions.map(s => 
+                  s.id === subId ? { ...s, status: action === 'cancel' ? 'cancelled' : 'active' } : s
+              )
+          };
       });
-      setSubscriptions(generateDummySubscriptions());
-      setIsLoading(false);
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, []);
+
+      try {
+          if (action === 'cancel') {
+              await cancelSubscription(subId);
+          } else {
+              await renewSubscription(subId);
+          }
+          toast({
+              title: `Subscription ${action === 'cancel' ? 'Cancelled' : 'Renewed'}`,
+              description: `Your subscription has been successfully updated.`,
+          });
+      } catch (error) {
+          console.error(`Failed to ${action} subscription:`, error);
+          toast({
+              title: "Update Failed",
+              description: "There was an error updating your subscription. Please try again.",
+              variant: 'destructive'
+          });
+          // Revert optimistic update on error
+          setProfileData(prev => prev && { ...prev, subscriptions: originalSubscriptions });
+      }
+  };
+
   
   const handleSaveChanges = () => {
     toast({
@@ -125,7 +166,7 @@ export default function ProfilePage() {
               <TabsTrigger value="subscriptions">My Subscriptions</TabsTrigger>
             </TabsList>
             <TabsContent value="account">
-              {isLoading || !profile ? renderAccountSkeleton() : (
+              {isLoading || !profileData ? renderAccountSkeleton() : (
                 <Card className="rounded-2xl shadow-sm">
                   <CardHeader>
                     <CardTitle>Account Information</CardTitle>
@@ -133,14 +174,11 @@ export default function ProfilePage() {
                   </CardHeader>
                   <CardContent className="space-y-6">
                     <div className="flex items-center gap-4">
-                      <Avatar className="h-20 w-20"><AvatarImage src={profile.avatar} /><AvatarFallback>{profile.firstName.charAt(0)}{profile.lastName.charAt(0)}</AvatarFallback></Avatar>
+                      <Avatar className="h-20 w-20"><AvatarImage src={profileData.user.avatar} /><AvatarFallback>{profileData.user.name.charAt(0)}</AvatarFallback></Avatar>
                       <div className="space-y-2"><Button>Change Photo</Button><p className="text-sm text-muted-foreground">JPG, GIF or PNG. 1MB max.</p></div>
                     </div>
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div className="space-y-2"><Label htmlFor="firstName">First Name</Label><Input id="firstName" defaultValue={profile.firstName} /></div>
-                      <div className="space-y-2"><Label htmlFor="lastName">Last Name</Label><Input id="lastName" defaultValue={profile.lastName} /></div>
-                    </div>
-                    <div className="space-y-2"><Label htmlFor="email">Email</Label><Input id="email" type="email" defaultValue={profile.email} /></div>
+                    <div className="space-y-2"><Label htmlFor="name">Full Name</Label><Input id="name" defaultValue={profileData.user.name} /></div>
+                    <div className="space-y-2"><Label htmlFor="email">Email Address</Label><Input id="email" type="email" defaultValue={profileData.user.email} /></div>
                     <Button onClick={handleSaveChanges}>Save Changes</Button>
                   </CardContent>
                 </Card>
@@ -171,16 +209,16 @@ export default function ProfilePage() {
                           <Table>
                               <TableHeader>
                                   <TableRow>
-                                      <TableHead className="w-[50px]"></TableHead>
+                                      <TableHead className="w-[50px]"><ChevronsUpDown className="h-4 w-4" /></TableHead>
                                       <TableHead>Course</TableHead>
                                       <TableHead>Status</TableHead>
                                       <TableHead>Expires On</TableHead>
-                                      <TableHead className="text-right">Amount</TableHead>
+                                      <TableHead className="text-right">Action</TableHead>
                                   </TableRow>
                               </TableHeader>
                               <TableBody>
-                                {isLoading ? renderSubscriptionSkeletons() : (
-                                  subscriptions.map((sub) => (
+                                {isLoading || !profileData ? renderSubscriptionSkeletons() : (
+                                  profileData.subscriptions.map((sub) => (
                                     <Collapsible asChild key={sub.id}>
                                       <>
                                         <TableRow className="group">
@@ -213,7 +251,15 @@ export default function ProfilePage() {
                                             </Badge>
                                           </TableCell>
                                           <TableCell>{format(new Date(sub.endDate), 'PPP')}</TableCell>
-                                          <TableCell className="text-right">{sub.amount}</TableCell>
+                                          <TableCell className="text-right">
+                                                <Button
+                                                    variant={sub.status === 'active' ? 'destructive' : 'default'}
+                                                    size="sm"
+                                                    onClick={() => handleSubscriptionAction(sub.id, sub.status)}
+                                                >
+                                                    {sub.status === 'active' ? 'Cancel' : 'Renew'}
+                                                </Button>
+                                          </TableCell>
                                         </TableRow>
                                         <CollapsibleContent asChild>
                                           <TableRow>

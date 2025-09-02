@@ -21,36 +21,16 @@ import {
   CheckCircle2,
   type LucideIcon,
   DollarSign,
+  Database,
 } from 'lucide-react';
 import { UserActivityChart } from '@/components/admin/dashboard/user-activity-chart';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
-import { getDashboardStats } from '@/ai/flows/dashboard-stats-flow';
 import { useToast } from '@/hooks/use-toast';
-
-// --- Type Definitions ---
-interface DashboardStat {
-  title: string;
-  value: string;
-  icon: string;
-  change: string;
-}
-
-interface RecentActivity {
-  user: { name: string; avatar: string; };
-  action: string;
-  time: string;
-  icon: LucideIcon;
-}
-
-interface TrendingCourse {
-    title: string;
-    instructor: string;
-    image: string;
-    imageHint: string;
-    change: string;
-}
+import { getAdminDashboardData, seedDatabase } from '@/lib/firebase/services/firestore';
+import type { AdminDashboardData } from '@/types';
+import { Button } from '@/components/ui/button';
 
 // --- Icon Mapping ---
 const iconMap: { [key: string]: LucideIcon } = {
@@ -71,50 +51,21 @@ const activityIconMap: { [key: string]: LucideIcon } = {
 
 export default function AdminDashboardPage() {
   const [isLoading, setIsLoading] = React.useState(true);
-  const [stats, setStats] = React.useState<DashboardStat[]>([]);
-  const [recentActivities, setRecentActivities] = React.useState<RecentActivity[]>([]);
-  const [trendingCourses, setTrendingCourses] = React.useState<TrendingCourse[]>([]);
+  const [isSeeding, setIsSeeding] = React.useState(false);
+  const [data, setData] = React.useState<AdminDashboardData | null>(null);
   const { toast } = useToast();
 
   React.useEffect(() => {
     const fetchDashboardData = async () => {
       setIsLoading(true);
       try {
-        const allData = await getDashboardStats();
-
-        const mappedActivities = allData.recentActivities.map(act => ({
-            ...act,
-            icon: activityIconMap[act.type] || HelpCircle
-        }));
-        
-        // Add new financial stats for admin
-        const financialStats: DashboardStat[] = [
-            {
-              title: 'Total Revenue',
-              value: '$48,950',
-              icon: 'DollarSign',
-              change: '+20.1% from last month',
-            },
-            {
-              title: 'Admin Commission',
-              value: '$9,790',
-              icon: 'DollarSign',
-              change: '+18.3% from last month',
-            }
-        ];
-        
-        // Combine original stats with new financial stats, ensuring financial stats appear first
-        const reorderedStats = [...financialStats, ...allData.stats.filter(s => s.title !== 'Total Revenue' && s.title !== 'Admin Commission')];
-        
-        setStats(reorderedStats);
-        setRecentActivities(mappedActivities);
-        setTrendingCourses(allData.trendingCourses);
-
+        const dashboardData = await getAdminDashboardData();
+        setData(dashboardData);
       } catch (error) {
         console.error("Failed to fetch dashboard data:", error);
         toast({
-            title: "Error",
-            description: "Failed to load dashboard data. Please try again later.",
+            title: "Error Loading Data",
+            description: "Could not load dashboard data from Firestore. Please ensure your Firebase config is correct and the database is seeded.",
             variant: "destructive"
         })
       } finally {
@@ -124,19 +75,39 @@ export default function AdminDashboardPage() {
     
     fetchDashboardData();
   }, [toast]);
+  
+  const handleSeedDatabase = async () => {
+    setIsSeeding(true);
+    toast({ title: "Seeding Database...", description: "Please wait, this may take a moment."});
+    try {
+        await seedDatabase();
+        toast({ title: "Database Seeded!", description: "The database has been populated with initial data. Please refresh."});
+    } catch(e) {
+         console.error("Failed to seed database", e);
+         toast({ title: "Seeding Failed", description: "Could not seed the database. Check console for errors.", variant: 'destructive'});
+    } finally {
+        setIsSeeding(false);
+    }
+  }
 
   return (
     <div className="flex-1 bg-muted/40">
       <main className="p-4 sm:px-6 md:p-8">
       <div className="mx-auto w-full max-w-screen-xl">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
-            <p className="text-lg text-muted-foreground">Welcome back, Admin!</p>
+          <div className="mb-8 flex items-center justify-between">
+            <div>
+                <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
+                <p className="text-lg text-muted-foreground">Welcome back, Admin!</p>
+            </div>
+            <Button onClick={handleSeedDatabase} disabled={isSeeding}>
+                <Database className="mr-2 h-4 w-4" />
+                {isSeeding ? "Seeding..." : "Seed Database"}
+            </Button>
           </div>
           <div className="grid gap-6">
             {/* Quick Stats */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {isLoading ? (
+              {isLoading || !data ? (
                   Array.from({ length: 4 }).map((_, i) => (
                     <Card key={i}>
                         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -150,7 +121,7 @@ export default function AdminDashboardPage() {
                     </Card>
                   ))
               ) : (
-                stats.map((stat) => {
+                data.stats.map((stat) => {
                     const Icon = iconMap[stat.icon] || Users;
                     return (
                         <Card key={stat.title}>
@@ -182,7 +153,7 @@ export default function AdminDashboardPage() {
                   <CardTitle>Recent Activity</CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-4">
-                  {isLoading ? (
+                  {isLoading || !data ? (
                     Array.from({length: 4}).map((_, i) => (
                         <div key={i} className="flex items-center gap-4">
                             <Skeleton className="h-10 w-10 rounded-full" />
@@ -193,25 +164,28 @@ export default function AdminDashboardPage() {
                         </div>
                     ))
                   ) : (
-                    recentActivities.map((activity, index) => (
-                        <div key={index} className="flex items-center gap-4">
-                        <Avatar className="h-10 w-10">
-                                <AvatarImage src={activity.user.avatar} alt={activity.user.name} />
-                                <AvatarFallback>{activity.user.name.charAt(0)}</AvatarFallback>
-                            </Avatar>
-                        <div className="flex-1">
-                            <p className="text-sm">
-                            <span className="font-semibold">
-                                {activity.user.name}
-                            </span>{' '}
-                            {activity.action}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                            {activity.time}
-                            </p>
-                        </div>
-                        </div>
-                    ))
+                    data.recentActivities.map((activity, index) => {
+                        const Icon = activityIconMap[activity.type] || HelpCircle;
+                        return (
+                            <div key={index} className="flex items-center gap-4">
+                                <Avatar className="h-10 w-10">
+                                    <AvatarImage src={activity.user.avatar} alt={activity.user.name} />
+                                    <AvatarFallback>{activity.user.name.charAt(0)}</AvatarFallback>
+                                </Avatar>
+                                <div className="flex-1">
+                                    <p className="text-sm">
+                                    <span className="font-semibold">
+                                        {activity.user.name}
+                                    </span>{' '}
+                                    {activity.action}
+                                    </p>
+                                    <p className="text-xs text-muted-foreground">
+                                    {activity.time}
+                                    </p>
+                                </div>
+                            </div>
+                        )
+                    })
                   )}
                 </CardContent>
               </Card>
@@ -225,7 +199,7 @@ export default function AdminDashboardPage() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="grid gap-4">
-                        {isLoading ? (
+                        {isLoading || !data ? (
                             Array.from({length: 2}).map((_, i) => (
                                 <div key={i} className="flex items-center gap-4">
                                     <Skeleton className="h-[60px] w-[100px] rounded-md" />
@@ -236,7 +210,7 @@ export default function AdminDashboardPage() {
                                 </div>
                             ))
                         ) : (
-                            trendingCourses.map(course => (
+                            data.trendingCourses.map(course => (
                                 <div key={course.title} className="flex items-center gap-4">
                                     <Image src={course.image} alt={course.title} width={100} height={60} className="rounded-md object-cover" data-ai-hint={course.imageHint} />
                                     <div className="flex-1">
