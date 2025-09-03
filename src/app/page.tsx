@@ -2,7 +2,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { ArrowRight, Video, Users, GraduationCap, Star, BookUser, BarChart3 } from 'lucide-react';
 import Image from 'next/image';
@@ -55,6 +55,7 @@ export default function LandingPage() {
     { id: 'jean-dupont', name: 'Jean Dupont', specialty: 'Conversational French Pro', avatar: 'https://picsum.photos/id/1005/200/200' },
     { id: 'klaus-mueller', name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://picsum.photos/id/1011/200/200' },
     { id: 'yuki-tanaka', name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://picsum.photos/id/1035/200/200' },
+    { id: 'giulia-rossi', name: 'Giulia Rossi', specialty: 'Italian Culture', avatar: 'https://picsum.photos/id/1025/100/100' },
   ];
 
   const courses = [
@@ -130,7 +131,7 @@ export default function LandingPage() {
                   {feature.icon}
                 </div>
                 <CardTitle className="mb-2 text-xl">{feature.title}</CardTitle>
-                <CardDescription>{feature.description}</CardDescription>
+                <p className="text-muted-foreground">{feature.description}</p>
               </Card>
             ))}
           </div>
@@ -210,7 +211,7 @@ export default function LandingPage() {
                                         </CardHeader>
                                         <CardContent className="flex flex-1 flex-col p-6">
                                             <CardTitle className="mb-2 text-xl">{course.title}</CardTitle>
-                                            <CardDescription>{course.description}</CardDescription>
+                                            <p className="text-muted-foreground">{course.description}</p>
                                             <p className="mt-4 text-2xl font-bold">{course.price}</p>
                                         </CardContent>
                                         <CardFooter className="p-6 pt-0">
@@ -241,30 +242,40 @@ export default function LandingPage() {
                 <h2 className="text-3xl font-bold md:text-4xl">Meet Our Instructors</h2>
                 <p className="mt-4 text-lg text-muted-foreground">Learn from experienced and passionate language professionals.</p>
             </div>
-            <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                {instructors.map((instructor) => (
-                    <Card key={instructor.name} className="flex flex-col overflow-hidden text-center transition-all hover:scale-105 hover:shadow-xl">
-                        <CardContent className="flex flex-1 flex-col p-0">
-                            <Image
-                                src={instructor.avatar}
-                                alt={instructor.name}
-                                width={200}
-                                height={200}
-                                className="mx-auto aspect-square w-full object-cover"
-                                data-ai-hint="person portrait"
-                            />
-                            <div className="p-4 flex-1 flex flex-col">
-                                <h3 className="text-lg font-semibold">{instructor.name}</h3>
-                                <p className="text-sm text-primary flex-1">{instructor.specialty}</p>
-                            </div>
-                        </CardContent>
-                         <CardFooter className="p-4">
-                            <Button asChild variant="secondary" className="w-full">
-                                <Link href={`/instructors/${instructor.id}`}>View Profile</Link>
-                            </Button>
-                        </CardFooter>
-                    </Card>
-                ))}
+             <div className="mt-12">
+                <Carousel
+                    opts={{ align: "start" }}
+                    className="w-full"
+                >
+                    <CarouselContent>
+                        {instructors.map((instructor) => (
+                            <CarouselItem key={instructor.id} className="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                                <div className="p-1">
+                                    <Link href={`/instructors/${instructor.id}`} className="group block">
+                                        <Card className="flex flex-col overflow-hidden text-center transition-all group-hover:scale-105 group-hover:shadow-xl">
+                                            <CardContent className="flex flex-1 flex-col p-0">
+                                                <Image
+                                                    src={instructor.avatar}
+                                                    alt={instructor.name}
+                                                    width={300}
+                                                    height={300}
+                                                    className="mx-auto aspect-square w-full object-cover"
+                                                    data-ai-hint="person portrait"
+                                                />
+                                                <div className="p-4 flex-1 flex flex-col">
+                                                    <h3 className="text-lg font-semibold">{instructor.name}</h3>
+                                                    <p className="text-sm text-primary flex-1">{instructor.specialty}</p>
+                                                </div>
+                                            </CardContent>
+                                        </Card>
+                                    </Link>
+                                </div>
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                    <CarouselPrevious className="ml-12" />
+                    <CarouselNext className="mr-12" />
+                </Carousel>
             </div>
         </section>
         
