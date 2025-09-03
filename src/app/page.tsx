@@ -40,11 +40,11 @@ export default function LandingPage() {
   ];
 
   const instructors = [
-      { name: 'Maria Garcia', specialty: 'Spanish Grammar Expert', avatar: 'https://picsum.photos/id/1027/200/200' },
-      { name: 'Jean Dupont', specialty: 'Conversational French Pro', avatar: 'https://picsum.photos/id/1005/200/200' },
-      { name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://picsum.photos/id/1011/200/200' },
-      { name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://picsum.photos/id/1035/200/200' },
-      { name: 'Giulia Rossi', specialty: 'Italian Culture Expert', avatar: 'https://picsum.photos/id/1025/200/200' },
+      { id: 'maria-garcia', name: 'Maria Garcia', specialty: 'Spanish Grammar Expert', avatar: 'https://picsum.photos/id/1027/200/200' },
+      { id: 'jean-dupont', name: 'Jean Dupont', specialty: 'Conversational French Pro', avatar: 'https://picsum.photos/id/1005/200/200' },
+      { id: 'klaus-mueller', name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://picsum.photos/id/1011/200/200' },
+      { id: 'yuki-tanaka', name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://picsum.photos/id/1035/200/200' },
+      { id: 'giulia-rossi', name: 'Giulia Rossi', specialty: 'Italian Culture Expert', avatar: 'https://picsum.photos/id/1025/200/200' },
   ]
 
   const testimonials = [
@@ -210,13 +210,15 @@ export default function LandingPage() {
                     <CarouselContent>
                         {instructors.map((instructor) => (
                             <CarouselItem key={instructor.name} className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
-                                <Card className="text-center p-4">
+                               <Link href={`/instructors/${instructor.id}`} className="block group">
+                                <Card className="text-center p-4 transition-all group-hover:shadow-xl group-hover:scale-105">
                                     <CardContent className="p-0 flex flex-col items-center">
                                         <Avatar className="h-24 w-24 mb-4"><AvatarImage src={instructor.avatar} /><AvatarFallback>{instructor.name.charAt(0)}</AvatarFallback></Avatar>
                                         <p className="font-bold">{instructor.name}</p>
                                         <p className="text-sm text-muted-foreground">{instructor.specialty}</p>
                                     </CardContent>
                                 </Card>
+                               </Link>
                             </CarouselItem>
                         ))}
                     </CarouselContent>
