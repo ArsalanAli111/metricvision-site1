@@ -18,6 +18,7 @@ import React from "react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/context/auth-context";
+import { AuthFooter } from "@/components/layout/auth-footer";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -42,21 +43,6 @@ export default function LoginPage() {
     }
 
     try {
-        // --- REAL AUTHENTICATION LOGIC ---
-        // In a real app, you would make an API call to your backend here.
-        // const response = await fetch('/api/public/login', {
-        //   method: 'POST',
-        //   headers: { 'Content-Type': 'application/json' },
-        //   body: JSON.stringify({ email, password }),
-        // });
-        // const data = await response.json();
-        // if (!response.ok) {
-        //   throw new Error(data.message || 'Login failed');
-        // }
-        // The backend would return a JWT and user data (including role).
-        // login(data.user, data.token);
-
-        // --- MOCK AUTHENTICATION LOGIC ---
         let userRole: 'Student' | 'Admin' | 'Instructor' = 'Student'; // Default role
         if (email.toLowerCase().startsWith('admin')) {
             userRole = 'Admin';
@@ -170,6 +156,7 @@ export default function LoginPage() {
             </div>
         </CardContent>
       </Card>
+      <AuthFooter />
     </div>
   )
 }

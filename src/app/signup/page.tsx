@@ -16,6 +16,7 @@ import { Label } from "@/components/ui/label"
 import { Logo } from "@/components/icons"
 import { ChromeIcon, GithubIcon } from "lucide-react"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { AuthFooter } from "@/components/layout/auth-footer";
 
 export default function SignupPage() {
   const [role, setRole] = React.useState('student');
@@ -119,6 +120,7 @@ export default function SignupPage() {
             </div>
         </CardContent>
       </Card>
+       <AuthFooter />
     </div>
   )
 }

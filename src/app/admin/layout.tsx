@@ -1,6 +1,7 @@
 
 import ProtectedRoute from '@/components/layout/protected-route';
 import { MainHeader } from '@/components/layout/main-header';
+import { AdminFooter } from '@/components/layout/admin-footer';
 
 export default function AdminLayout({
   children,
@@ -9,8 +10,11 @@ export default function AdminLayout({
 }) {
   return (
     <ProtectedRoute allowedRoles={['Admin']}>
-        <MainHeader />
-        <main className="flex-1">{children}</main>
+        <div className="flex flex-col min-h-screen">
+            <MainHeader />
+            <main className="flex-1">{children}</main>
+            <AdminFooter />
+        </div>
     </ProtectedRoute>
   );
 }
