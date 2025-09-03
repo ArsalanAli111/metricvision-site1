@@ -51,10 +51,10 @@ export default function LandingPage() {
   };
   
   const instructors = [
-    { name: 'Maria Garcia', specialty: 'Spanish Grammar', avatar: 'https://picsum.photos/id/1027/200/200' },
-    { name: 'Jean Dupont', specialty: 'Conversational French', avatar: 'https://picsum.photos/id/1005/200/200' },
-    { name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://picsum.photos/id/1011/200/200' },
-    { name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://picsum.photos/id/1035/200/200' },
+    { id: 'maria-garcia', name: 'Maria Garcia', specialty: 'Spanish Grammar Expert', avatar: 'https://picsum.photos/id/1027/200/200' },
+    { id: 'jean-dupont', name: 'Jean Dupont', specialty: 'Conversational French Pro', avatar: 'https://picsum.photos/id/1005/200/200' },
+    { id: 'klaus-mueller', name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://picsum.photos/id/1011/200/200' },
+    { id: 'yuki-tanaka', name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://picsum.photos/id/1035/200/200' },
   ];
 
   const courses = [
@@ -243,8 +243,8 @@ export default function LandingPage() {
             </div>
             <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
                 {instructors.map((instructor) => (
-                    <Card key={instructor.name} className="overflow-hidden text-center transition-all hover:scale-105 hover:shadow-xl">
-                        <CardContent className="p-0">
+                    <Card key={instructor.name} className="flex flex-col overflow-hidden text-center transition-all hover:scale-105 hover:shadow-xl">
+                        <CardContent className="flex flex-1 flex-col p-0">
                             <Image
                                 src={instructor.avatar}
                                 alt={instructor.name}
@@ -253,11 +253,16 @@ export default function LandingPage() {
                                 className="mx-auto aspect-square w-full object-cover"
                                 data-ai-hint="person portrait"
                             />
-                            <div className="p-4">
+                            <div className="p-4 flex-1 flex flex-col">
                                 <h3 className="text-lg font-semibold">{instructor.name}</h3>
-                                <p className="text-sm text-primary">{instructor.specialty}</p>
+                                <p className="text-sm text-primary flex-1">{instructor.specialty}</p>
                             </div>
                         </CardContent>
+                         <CardFooter className="p-4">
+                            <Button asChild variant="secondary" className="w-full">
+                                <Link href={`/instructors/${instructor.id}`}>View Profile</Link>
+                            </Button>
+                        </CardFooter>
                     </Card>
                 ))}
             </div>
