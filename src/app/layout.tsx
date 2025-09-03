@@ -14,8 +14,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'MetricVision',
-  description: 'A modern dashboard to track your key metrics.',
+  title: 'LangLearn',
+  description: 'A modern platform for learning new languages.',
 };
 
 export default function RootLayout({

@@ -23,7 +23,7 @@ export function LandingHeader() {
         <Link href="/" className="flex items-center gap-2 font-semibold">
           <Logo className="h-8 w-8 text-primary" />
           <span className="text-lg font-bold">
-            MetricVision
+            LangLearn
           </span>
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
@@ -63,7 +63,7 @@ export function LandingHeader() {
                             className="flex items-center gap-2 text-lg font-semibold mb-4"
                         >
                             <Logo className="h-6 w-6 text-primary" />
-                            <span>MetricVision</span>
+                            <span>LangLearn</span>
                         </Link>
                         {menuItems.map((item) => (
                             <Link

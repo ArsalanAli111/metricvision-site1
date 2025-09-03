@@ -17,7 +17,7 @@ export function Footer() {
   const isAuthPage = ['/login', '/signup', '/access-denied'].includes(pathname);
   const isAppPage = pathname.startsWith('/admin') || pathname.startsWith('/instructor') || pathname.startsWith('/student');
 
-  if (isAuthPage || (user && isAppPage && pathname !== '/')) {
+  if (isAuthPage || (user && isAppPage)) {
       return null;
   }
   
@@ -36,11 +36,11 @@ export function Footer() {
                 <Link href="/" className="flex items-center gap-2 font-semibold">
                 <Logo className="h-8 w-8 text-primary" />
                 <span className="text-lg font-bold">
-                    MetricVision
+                    LangLearn
                 </span>
                 </Link>
                 <p className="text-sm text-muted-foreground">
-                Empowering businesses with data-driven insights and interactive visualizations.
+                Your gateway to mastering new languages through interactive lessons and a global community.
                 </p>
                 <div className="flex space-x-4">
                     <Link href="#" className="text-muted-foreground hover:text-primary"><Twitter className="h-5 w-5" /></Link>
@@ -74,7 +74,7 @@ export function Footer() {
             </div>
             </div>
             <div className="mt-8 border-t pt-4 text-center text-sm text-muted-foreground">
-            <p>&copy; {new Date().getFullYear()} MetricVision. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} LangLearn. All rights reserved.</p>
             </div>
         </footer>
     </div>

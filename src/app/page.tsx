@@ -3,7 +3,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, CheckCircle, BarChart, Users, BrainCircuit } from 'lucide-react';
+import { ArrowRight, CheckCircle, Video, Users, BrainCircuit, GraduationCap } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -11,33 +11,33 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 export default function LandingPage() {
   const features = [
     {
-      icon: <BarChart className="h-10 w-10 text-primary" />,
-      title: 'Data Visualization',
-      description: 'Interactive line and bar charts for visualizing data trends over time, helping you make informed decisions.',
+      icon: <Video className="h-10 w-10 text-primary" />,
+      title: 'Interactive Lessons',
+      description: 'Engage with high-quality video lessons, interactive quizzes, and real-world conversation scenarios.',
     },
     {
       icon: <Users className="h-10 w-10 text-primary" />,
-      title: 'KPI Tracking',
-      description: 'Set and track key performance indicators relevant to your business, keeping your goals in sight.',
+      title: 'Expert Instructors',
+      description: 'Learn from a diverse group of certified language instructors with real-world teaching experience.',
     },
     {
-      icon: <BrainCircuit className="h-10 w-10 text-primary" />,
-      title: 'AI-Powered Insights',
-      description: 'Receive AI-driven insights based on data trends, such as forecasting future performance and highlighting anomalies.',
+      icon: <GraduationCap className="h-10 w-10 text-primary" />,
+      title: 'Personalized Paths',
+      description: 'Our AI adapts to your learning style, creating a custom curriculum to help you achieve fluency faster.',
     },
   ];
 
   const testimonials = [
     {
       name: 'Johnathan Doe',
-      title: 'CEO, Tech Innovators',
-      quote: 'MetricVision has revolutionized how we track our KPIs. The AI insights are a game-changer, giving us a competitive edge we didn\'t know we were missing.',
+      title: 'Spanish Student',
+      quote: 'LangLearn has completely transformed how I learn languages. The interactive lessons make it fun, and I can practice with native speakers anytime. Highly recommended!',
       avatar: 'https://i.pravatar.cc/150?u=johnathan'
     },
     {
       name: 'Mark Smith',
-      title: 'Head of Analytics, Data Corp',
-      quote: 'The dashboard customization is fantastic. Each team can build a view that\'s perfectly tailored to their needs. Our productivity has skyrocketed.',
+      title: 'French Student',
+      quote: 'As someone who travels for work, being able to take lessons on the go is a game-changer. The platform is intuitive and the quality of instruction is top-notch.',
       avatar: 'https://i.pravatar.cc/150?u=mark'
     }
   ];
@@ -46,13 +46,13 @@ export default function LandingPage() {
     <main className="flex-1 bg-background">
       <div className="container mx-auto px-4">
         {/* Hero Section */}
-        <section id="home" className="grid items-center gap-8 py-12 md:py-20 lg:grid-cols-2 lg:gap-16">
+        <section id="home" className="grid items-center gap-8 py-12 md:py-28 lg:grid-cols-2 lg:gap-16">
           <div className="space-y-6 text-center lg:text-left">
             <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl">
-              Visualize Your Success with <span className="text-primary">MetricVision</span>
+              Unlock a World of Languages with <span className="text-primary">LangLearn</span>
             </h1>
             <p className="text-lg text-muted-foreground md:text-xl">
-              Turn your data into actionable insights. Our intelligent dashboard helps you track KPIs, visualize trends, and make smarter decisions, faster.
+              Interactive courses, expert instructors, and a vibrant community to guide you to fluency. Start your language journey today.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
               <Button asChild size="lg" className="rounded-full">
@@ -65,12 +65,12 @@ export default function LandingPage() {
           </div>
           <div className="flex justify-center">
             <Image
-              src="https://picsum.photos/seed/dashboard/800/600"
-              alt="MetricVision Dashboard Screenshot"
+              src="https://picsum.photos/seed/language/800/600"
+              alt="Person learning a new language online"
               width={800}
               height={600}
               className="rounded-2xl shadow-2xl"
-              data-ai-hint="dashboard data"
+              data-ai-hint="language learning"
             />
           </div>
         </section>
@@ -78,8 +78,8 @@ export default function LandingPage() {
         {/* Features Section */}
         <section id="features" className="py-12 md:py-28">
           <div className="text-center">
-            <h2 className="text-3xl font-bold md:text-4xl">Everything You Need to Succeed</h2>
-            <p className="mt-4 text-lg text-muted-foreground">Powerful features to help you monitor and grow your business.</p>
+            <h2 className="text-3xl font-bold md:text-4xl">Everything You Need to Become Fluent</h2>
+            <p className="mt-4 text-lg text-muted-foreground">Powerful features to help you master any language.</p>
           </div>
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {features.map((feature, index) => (
@@ -96,9 +96,9 @@ export default function LandingPage() {
 
         {/* Screenshot Section */}
         <section id="screenshots" className="py-12 text-center md:py-28">
-          <h2 className="text-3xl font-bold md:text-4xl">See MetricVision in Action</h2>
+          <h2 className="text-3xl font-bold md:text-4xl">See LangLearn in Action</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            A glimpse into our clean, intuitive, and powerful interface.
+            A glimpse into our clean, intuitive, and powerful learning interface.
           </p>
           <div className="relative mt-12">
             <div className="rounded-2xl border-8 border-muted bg-muted shadow-2xl">
@@ -123,16 +123,16 @@ export default function LandingPage() {
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             <Card className="flex flex-col rounded-2xl shadow-lg">
                 <CardHeader className="text-center">
-                    <CardTitle className="text-2xl">Starter</CardTitle>
-                    <CardDescription>For individuals and small teams just getting started.</CardDescription>
+                    <CardTitle className="text-2xl">Basic</CardTitle>
+                    <CardDescription>For casual learners just getting started.</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-1 flex-col space-y-6">
-                    <p className="text-center"><span className="text-4xl font-bold">$29</span> / month</p>
+                    <p className="text-center"><span className="text-4xl font-bold">$15</span> / month</p>
                     <ul className="space-y-3 text-muted-foreground">
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> 1 Dashboard</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Up to 5 users</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Basic AI Insights</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Email Support</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Access to 1 language</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Standard lessons</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Basic progress tracking</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Community Support</li>
                     </ul>
                 </CardContent>
                 <CardFooter>
@@ -141,16 +141,16 @@ export default function LandingPage() {
             </Card>
              <Card className="flex flex-col rounded-2xl border-2 border-primary shadow-2xl">
                 <CardHeader className="text-center">
-                    <CardTitle className="text-2xl">Pro</CardTitle>
-                    <CardDescription>For growing businesses that need more power and customization.</CardDescription>
+                    <CardTitle className="text-2xl">Premium</CardTitle>
+                    <CardDescription>For serious learners who want to achieve fluency.</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-1 flex-col space-y-6">
-                    <p className="text-center"><span className="text-4xl font-bold">$99</span> / month</p>
+                    <p className="text-center"><span className="text-4xl font-bold">$29</span> / month</p>
                     <ul className="space-y-3 text-muted-foreground">
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Unlimited Dashboards</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Up to 50 users</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Advanced AI Insights & Forecasting</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Priority Email & Chat Support</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Access to all languages</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Personalized AI learning paths</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Live practice sessions</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Priority Support</li>
                     </ul>
                 </CardContent>
                 <CardFooter>
@@ -159,16 +159,16 @@ export default function LandingPage() {
             </Card>
              <Card className="flex flex-col rounded-2xl shadow-lg">
                 <CardHeader className="text-center">
-                    <CardTitle className="text-2xl">Enterprise</CardTitle>
-                    <CardDescription>For large organizations with specific needs.</CardDescription>
+                    <CardTitle className="text-2xl">Family</CardTitle>
+                    <CardDescription>For the whole family to learn together.</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-1 flex-col space-y-6">
-                    <p className="text-center"><span className="text-4xl font-bold">Custom</span></p>
+                    <p className="text-center"><span className="text-4xl font-bold">$49</span> / month</p>
                      <ul className="space-y-3 text-muted-foreground">
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> All Pro features</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Unlimited Users</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> On-premise or Private Cloud</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Dedicated Account Manager</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> All Premium features</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Up to 5 family members</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Shared progress dashboard</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Dedicated family support</li>
                     </ul>
                 </CardContent>
                 <CardFooter>
@@ -181,8 +181,8 @@ export default function LandingPage() {
         {/* Testimonials Section */}
         <section id="contact" className="py-12 md:py-28">
             <div className="text-center">
-                <h2 className="text-3xl font-bold md:text-4xl">Loved by Teams Everywhere</h2>
-                <p className="mt-4 text-lg text-muted-foreground">Don't just take our word for it. Here's what our customers are saying.</p>
+                <h2 className="text-3xl font-bold md:text-4xl">Loved by Learners Everywhere</h2>
+                <p className="mt-4 text-lg text-muted-foreground">Don't just take our word for it. Here's what our students are saying.</p>
             </div>
             <div className="mt-12 grid gap-8 md:grid-cols-2">
                 {testimonials.map((testimonial) => (

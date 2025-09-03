@@ -38,7 +38,7 @@ export function Header() {
         <Link href="/student/dashboard" className="mr-4 flex items-center gap-2 font-semibold">
           <Logo className="h-8 w-8 text-primary" />
           <span className="hidden text-lg font-bold md:inline-block">
-            MetricVision
+            LangLearn
           </span>
         </Link>
         <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
@@ -75,7 +75,7 @@ export function Header() {
                 className="flex items-center gap-2 text-lg font-semibold"
               >
                 <Logo className="h-6 w-6" />
-                <span className="sr-only">MetricVision</span>
+                <span className="sr-only">LangLearn</span>
               </Link>
               {studentMenuItems.map((item) => (
                 <Link
