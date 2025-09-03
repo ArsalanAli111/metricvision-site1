@@ -30,7 +30,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import type { AdminDashboardData } from '@/types';
 import { Button } from '@/components/ui/button';
-import { getDashboardStats } from '@/ai/flows/dashboard-stats-flow';
+import { getDashboardStats, seedDatabase } from '@/ai/dev';
 
 // --- Icon Mapping ---
 const iconMap: { [key: string]: LucideIcon } = {
@@ -78,10 +78,19 @@ export default function AdminDashboardPage() {
   
   const handleSeedDatabase = async () => {
     setIsSeeding(true);
-    toast({ title: "Seeding Database...", description: "This is a mock action. No database is being seeded."});
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    toast({ title: "Mock Data Loaded!", description: "The application is running on mock data."});
-    setIsSeeding(false);
+    toast({ title: "Seeding Database...", description: "Please wait while we populate the database." });
+    try {
+        const result = await seedDatabase();
+        toast({ title: "Database Seeded!", description: result.message });
+    } catch (error: any) {
+        toast({
+            title: "Seeding Failed",
+            description: error.message || "An unexpected error occurred.",
+            variant: "destructive"
+        });
+    } finally {
+        setIsSeeding(false);
+    }
   }
 
   return (
@@ -95,7 +104,7 @@ export default function AdminDashboardPage() {
             </div>
             <Button onClick={handleSeedDatabase} disabled={isSeeding}>
                 <Database className="mr-2 h-4 w-4" />
-                {isSeeding ? "Loading..." : "Load Mock Data"}
+                {isSeeding ? "Seeding..." : "Seed Database"}
             </Button>
           </div>
           <div className="grid gap-6">
