@@ -105,7 +105,7 @@ export default function LoginPage() {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="admin@example.com"
+                  placeholder="admin@metricvision.com"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -163,6 +163,11 @@ export default function LoginPage() {
               Sign up
             </Link>
           </div>
+           <div className="mt-4 text-center text-sm text-muted-foreground">
+              <Link href="/" className="underline underline-offset-4 hover:text-primary">
+                &larr; Back to homepage
+              </Link>
+            </div>
         </CardContent>
       </Card>
     </div>
