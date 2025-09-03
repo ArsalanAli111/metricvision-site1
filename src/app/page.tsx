@@ -95,23 +95,32 @@ export default function LandingPage() {
         </section>
 
         {/* Screenshot Section */}
-        <section id="screenshots" className="py-12 text-center md:py-28">
-          <h2 className="text-3xl font-bold md:text-4xl">See LangLearn in Action</h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            A glimpse into our clean, intuitive, and powerful learning interface.
-          </p>
-          <div className="relative mt-12">
-            <div className="rounded-2xl border-8 border-muted bg-muted shadow-2xl">
-              <Image
-                src="https://picsum.photos/seed/interface/1200/675"
-                alt="App Interface"
-                width={1200}
-                height={675}
-                className="rounded-lg"
-                data-ai-hint="app interface"
-              />
+        <section id="screenshots" className="py-12 md:py-28">
+            <div className="grid items-center gap-12 lg:grid-cols-2">
+                <div className="space-y-6 text-center lg:text-left">
+                    <h2 className="text-3xl font-bold md:text-4xl">See LangLearn in Action</h2>
+                    <p className="mt-4 text-lg text-muted-foreground">
+                        A glimpse into our clean, intuitive, and powerful learning interface, designed to keep you focused and engaged.
+                    </p>
+                </div>
+                <div className="relative mx-auto w-full max-w-4xl">
+                    <div className="rounded-xl border bg-muted/30 p-2 shadow-2xl">
+                        <div className="flex items-center gap-1.5 rounded-t-lg bg-muted p-2">
+                            <div className="h-3 w-3 rounded-full bg-red-500"></div>
+                            <div className="h-3 w-3 rounded-full bg-yellow-500"></div>
+                            <div className="h-3 w-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <Image
+                            src="https://picsum.photos/seed/interface/1200/675"
+                            alt="App Interface"
+                            width={1200}
+                            height={675}
+                            className="rounded-b-lg"
+                            data-ai-hint="app interface"
+                        />
+                    </div>
+                </div>
             </div>
-          </div>
         </section>
         
         {/* Pricing Section */}
