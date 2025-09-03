@@ -1,5 +1,6 @@
 
 import ProtectedRoute from '@/components/layout/protected-route';
+import { MainHeader } from '@/components/layout/main-header';
 
 export default function InstructorLayout({
   children,
@@ -8,9 +9,8 @@ export default function InstructorLayout({
 }) {
   return (
     <ProtectedRoute allowedRoles={['Instructor']}>
-        <div className="flex min-h-screen flex-col">
-          <main className="flex-1">{children}</main>
-        </div>
+        <MainHeader />
+        <main className="flex-1">{children}</main>
     </ProtectedRoute>
   );
 }

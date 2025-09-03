@@ -3,7 +3,6 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import { Inter } from 'next/font/google';
-import { Footer } from '@/components/layout/footer';
 import { AuthProvider } from '@/context/auth-context';
 import { ThemeProvider } from '@/context/theme-provider';
 import { MainHeader } from '@/components/layout/main-header';
@@ -21,7 +20,7 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.Node;
+  children: React.ReactNode;
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -34,9 +33,7 @@ export default function RootLayout({
         >
           <AuthProvider>
               <div className="flex-grow flex flex-col">
-                  <MainHeader />
-                  <div className="flex-1">{children}</div>
-                  <Footer />
+                  {children}
               </div>
               <Toaster />
           </AuthProvider>

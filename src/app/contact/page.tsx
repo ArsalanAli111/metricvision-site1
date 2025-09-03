@@ -20,9 +20,10 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import PageLayout from '@/components/layout/page-layout';
 
 
-export default function ContactPage() {
+function ContactPageContent() {
   const { toast } = useToast();
 
   const handleSupportSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -144,4 +145,13 @@ export default function ContactPage() {
       </main>
     </div>
   );
+}
+
+
+export default function ContactPage() {
+    return (
+        <PageLayout>
+            <ContactPageContent />
+        </PageLayout>
+    )
 }

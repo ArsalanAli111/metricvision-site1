@@ -10,9 +10,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import Autoplay from "embla-carousel-autoplay"
+import PageLayout from '@/components/layout/page-layout';
 
 
-export default function LandingPage() {
+function LandingPageContent() {
   const features = [
     {
       icon: <Video className="h-10 w-10 text-primary" />,
@@ -309,4 +310,12 @@ export default function LandingPage() {
       </div>
     </main>
   );
+}
+
+export default function LandingPage() {
+    return (
+        <PageLayout>
+            <LandingPageContent />
+        </PageLayout>
+    )
 }

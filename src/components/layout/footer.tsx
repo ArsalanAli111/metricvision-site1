@@ -6,39 +6,9 @@ import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Twitter, Facebook, Instagram, Linkedin } from 'lucide-react';
-import { useAuth } from '@/context/auth-context';
-import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
 import { footerMenu } from '@/lib/menu-data';
 
 export function Footer() {
-  const { user } = useAuth();
-  const pathname = usePathname();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  if (!isClient) {
-    return null;
-  }
-  
-  const hideFooterPaths = [
-    '/login',
-    '/signup',
-    '/access-denied',
-    '/admin',
-    '/instructor',
-    '/student'
-  ];
-
-  const shouldHideFooter = hideFooterPaths.some(path => pathname.startsWith(path));
-
-  if (shouldHideFooter) {
-    return null;
-  }
-  
   const companyLinks = [
     { name: 'About Us', href: '/about' },
     { name: 'What We Do', href: '/about/what-we-do' },
