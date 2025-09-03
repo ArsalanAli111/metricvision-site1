@@ -27,6 +27,13 @@ export default function LandingPage() {
     },
   ];
 
+  const instructors = [
+    { name: 'Maria Garcia', specialty: 'Spanish Grammar', avatar: 'https://picsum.photos/id/1027/200/200' },
+    { name: 'Jean Dupont', specialty: 'Conversational French', avatar: 'https://picsum.photos/id/1005/200/200' },
+    { name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://picsum.photos/id/1011/200/200' },
+    { name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://picsum.photos/id/1035/200/200' },
+  ];
+
   const testimonials = [
     {
       name: 'Johnathan Doe',
@@ -189,6 +196,34 @@ export default function LandingPage() {
                 </div>
             </div>
         </section>
+
+        {/* Instructors Section */}
+        <section id="instructors" className="py-12 md:py-28">
+            <div className="text-center">
+                <h2 className="text-3xl font-bold md:text-4xl">Meet Our Instructors</h2>
+                <p className="mt-4 text-lg text-muted-foreground">Learn from experienced and passionate language professionals.</p>
+            </div>
+            <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                {instructors.map((instructor) => (
+                    <Card key={instructor.name} className="overflow-hidden text-center transition-all hover:scale-105 hover:shadow-xl">
+                        <CardContent className="p-0">
+                            <Image
+                                src={instructor.avatar}
+                                alt={instructor.name}
+                                width={200}
+                                height={200}
+                                className="mx-auto aspect-square w-full object-cover"
+                                data-ai-hint="person portrait"
+                            />
+                            <div className="p-4">
+                                <h3 className="text-lg font-semibold">{instructor.name}</h3>
+                                <p className="text-sm text-primary">{instructor.specialty}</p>
+                            </div>
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+        </section>
         
         {/* Pricing Section */}
         <section id="pricing" className="py-12 md:py-28">
@@ -286,5 +321,3 @@ export default function LandingPage() {
     </main>
   );
 }
-
-    
