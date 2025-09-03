@@ -1,5 +1,6 @@
 
 import type { LucideIcon } from 'lucide-react';
+import { z } from 'zod';
 
 export interface User {
   id: string; // email also used as id
@@ -132,3 +133,15 @@ export interface InstructorDashboardData {
         engagement: 'High' | 'Medium' | 'Low';
     };
 }
+
+// ---- GENKIT FLOW SCHEMAS ----
+
+export const SeedDatabaseOutputSchema = z.object({
+  message: z.string(),
+  userCount: z.number(),
+  courseCount: z.number(),
+  eventCount: z.number(),
+  subscriptionCount: z.number(),
+  transactionCount: z.number(),
+});
+export type SeedDatabaseOutput = z.infer<typeof SeedDatabaseOutputSchema>;

@@ -6,7 +6,6 @@
  * related documents to provide a realistic development environment.
  */
 import {ai} from '@/ai/genkit';
-import {z} from 'zod';
 import {db} from '@/lib/firebase/config';
 import {collection, writeBatch, doc} from 'firebase/firestore';
 import {
@@ -16,16 +15,8 @@ import {
   SUBSCRIPTIONS,
   TRANSACTIONS,
 } from '@/lib/firebase/seed';
-
-export const SeedDatabaseOutputSchema = z.object({
-  message: z.string(),
-  userCount: z.number(),
-  courseCount: z.number(),
-  eventCount: z.number(),
-  subscriptionCount: z.number(),
-  transactionCount: z.number(),
-});
-export type SeedDatabaseOutput = z.infer<typeof SeedDatabaseOutputSchema>;
+import type { SeedDatabaseOutput } from '@/types';
+import { SeedDatabaseOutputSchema } from '@/types';
 
 export async function seedDatabase(): Promise<SeedDatabaseOutput> {
   return seedDatabaseFlow();
