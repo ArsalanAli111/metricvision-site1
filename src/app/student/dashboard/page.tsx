@@ -8,10 +8,8 @@ import { RecentCourses } from '@/components/dashboard/recent-courses';
 import { UpcomingSchedule } from '@/components/dashboard/upcoming-schedule';
 import { Leaderboard } from '@/components/dashboard/leaderboard';
 import { Achievements } from '@/components/dashboard/achievements';
-import StudentLayout from '../layout';
 
-
-function DashboardPageContent() {
+export default function DashboardPage() {
   return (
     <div className="p-4 sm:px-6 md:p-8">
         <div className="mx-auto w-full max-w-screen-xl">
@@ -39,13 +37,4 @@ function DashboardPageContent() {
         </div>
     </div>
   );
-}
-
-
-export default function DashboardPage() {
-    return (
-        <StudentLayout>
-            <DashboardPageContent />
-        </StudentLayout>
-    )
 }
