@@ -41,7 +41,7 @@ export function MainHeader() {
   }
 
   // Fallback to LandingHeader for all other public pages
-   const isPublicPage = ['/', '/support', '/about', '/legal/privacy-policy', '/legal/terms-of-service', '/legal/refund-policy', '/legal/cookie-policy'].includes(pathname);
+   const isPublicPage = ['/', '/contact', '/about', '/legal/privacy-policy', '/legal/terms-of-service', '/legal/refund-policy', '/legal/cookie-policy'].includes(pathname);
    if(isPublicPage) {
       return <LandingHeader />;
    }
