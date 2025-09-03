@@ -214,7 +214,9 @@ export default function LandingPage() {
                                             <p className="mt-4 text-2xl font-bold">{course.price}</p>
                                         </CardContent>
                                         <CardFooter className="p-6 pt-0">
-                                            <Button className="w-full">Enroll Now</Button>
+                                            <Button asChild className="w-full">
+                                                <Link href={`/student/courses/${course.id}`}>Enroll Now</Link>
+                                            </Button>
                                         </CardFooter>
                                     </Card>
                                 </div>
@@ -224,6 +226,11 @@ export default function LandingPage() {
                     <CarouselPrevious className="ml-12" />
                     <CarouselNext className="mr-12" />
                 </Carousel>
+            </div>
+             <div className="mt-12 text-center">
+                <Button asChild variant="outline" size="lg">
+                    <Link href="/student/courses">View all courses</Link>
+                </Button>
             </div>
         </section>
 
