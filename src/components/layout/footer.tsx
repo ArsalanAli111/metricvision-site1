@@ -43,7 +43,7 @@ export function Footer() {
     <div className="w-full bg-muted/40 px-4 pb-4 sm:px-6 md:px-8">
         <footer className="mx-auto w-full max-w-screen-xl rounded-2xl border bg-card p-8 text-card-foreground shadow-sm">
             <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-6">
-                <div className="col-span-2 lg:col-span-2 space-y-4">
+                <div className="col-span-2 space-y-4">
                     <Link href="/" className="flex items-center gap-2 font-semibold">
                         <Logo className="h-8 w-8 text-primary" />
                         <span className="text-lg font-bold">MetricVision</span>
@@ -66,18 +66,12 @@ export function Footer() {
                             <li key={item.name}><Link href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">{item.name}</Link></li>
                         ))}
                     </ul>
-                     <h3 className="text-sm font-semibold pt-4">Partners</h3>
+                </div>
+                
+                <div className="space-y-4">
+                    <h3 className="text-sm font-semibold">Partners</h3>
                     <ul className="space-y-2">
                         {footerMenu.partners.map(item => (
-                            <li key={item.name}><Link href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">{item.name}</Link></li>
-                        ))}
-                    </ul>
-                </div>
-
-                <div className="space-y-4">
-                    <h3 className="text-sm font-semibold">Community</h3>
-                    <ul className="space-y-2">
-                        {footerMenu.community.map(item => (
                             <li key={item.name}><Link href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">{item.name}</Link></li>
                         ))}
                     </ul>
