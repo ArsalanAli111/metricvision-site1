@@ -18,9 +18,7 @@ import { SeedDatabaseOutputSchema } from '@/types';
 
 // Initialize Firebase Admin SDK if not already initialized
 if (admin.apps.length === 0) {
-  admin.initializeApp({
-    credential: admin.credential.applicationDefault(),
-  });
+  admin.initializeApp();
 }
 const adminDb = admin.firestore();
 
