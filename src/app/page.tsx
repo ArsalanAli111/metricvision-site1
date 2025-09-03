@@ -40,11 +40,11 @@ export default function LandingPage() {
   ];
 
   const instructors = [
-      { id: 'maria-garcia', name: 'Maria Garcia', specialty: 'Spanish Grammar Expert', avatar: 'https://picsum.photos/id/1027/200/200' },
-      { id: 'jean-dupont', name: 'Jean Dupont', specialty: 'Conversational French Pro', avatar: 'https://picsum.photos/id/1005/200/200' },
-      { id: 'klaus-mueller', name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://picsum.photos/id/1011/200/200' },
-      { id: 'yuki-tanaka', name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://picsum.photos/id/1035/200/200' },
-      { id: 'giulia-rossi', name: 'Giulia Rossi', specialty: 'Italian Culture Expert', avatar: 'https://picsum.photos/id/1025/200/200' },
+      { id: 'maria-garcia', name: 'Maria Garcia', specialty: 'Spanish Grammar Expert', avatar: 'https://picsum.photos/id/1027/200/200', bgImage: 'https://picsum.photos/seed/bg_spain/400/500', imageHint: 'spain architecture' },
+      { id: 'jean-dupont', name: 'Jean Dupont', specialty: 'Conversational French Pro', avatar: 'https://picsum.photos/id/1005/200/200', bgImage: 'https://picsum.photos/seed/bg_france/400/500', imageHint: 'paris street' },
+      { id: 'klaus-mueller', name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://picsum.photos/id/1011/200/200', bgImage: 'https://picsum.photos/seed/bg_germany/400/500', imageHint: 'germany city' },
+      { id: 'yuki-tanaka', name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://picsum.photos/id/1035/200/200', bgImage: 'https://picsum.photos/seed/bg_japan/400/500', imageHint: 'japan temple' },
+      { id: 'giulia-rossi', name: 'Giulia Rossi', specialty: 'Italian Culture Expert', avatar: 'https://picsum.photos/id/1025/200/200', bgImage: 'https://picsum.photos/seed/bg_italy/400/500', imageHint: 'italy coast' },
   ]
 
   const testimonials = [
@@ -210,12 +210,13 @@ export default function LandingPage() {
                     <CarouselContent>
                         {instructors.map((instructor) => (
                             <CarouselItem key={instructor.name} className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
-                               <Link href={`/instructors/${instructor.id}`} className="block group">
-                                <Card className="text-center p-4 transition-all group-hover:shadow-xl group-hover:scale-105">
-                                    <CardContent className="p-0 flex flex-col items-center">
-                                        <Avatar className="h-24 w-24 mb-4"><AvatarImage src={instructor.avatar} /><AvatarFallback>{instructor.name.charAt(0)}</AvatarFallback></Avatar>
-                                        <p className="font-bold">{instructor.name}</p>
-                                        <p className="text-sm text-muted-foreground">{instructor.specialty}</p>
+                               <Link href={`/instructors/${instructor.id}`} className="block group p-1">
+                                <Card className="relative h-[400px] overflow-hidden rounded-2xl shadow-lg transition-all group-hover:scale-105 group-hover:shadow-xl">
+                                    <Image src={instructor.bgImage} alt={instructor.name} fill className="object-cover transition-transform group-hover:scale-110" data-ai-hint={instructor.imageHint}/>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/0"></div>
+                                    <CardContent className="absolute bottom-0 left-0 right-0 p-4 text-white">
+                                        <p className="font-bold text-lg">{instructor.name}</p>
+                                        <p className="text-sm text-white/80">{instructor.specialty}</p>
                                     </CardContent>
                                 </Card>
                                </Link>
