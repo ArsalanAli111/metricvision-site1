@@ -59,6 +59,18 @@ export default function LandingPage() {
       title: 'French Student',
       quote: 'As someone who travels for work, being able to take lessons on the go is a game-changer. The platform is intuitive and the quality of instruction is top-notch.',
       avatar: 'https://i.pravatar.cc/150?u=mark'
+    },
+    {
+      name: 'Sarah Lee',
+      title: 'German Student',
+      quote: "The personalized learning path helped me focus on my weak areas. I've progressed faster with MetricVision than any other app I've tried.",
+      avatar: 'https://i.pravatar.cc/150?u=sarah'
+    },
+    {
+      name: 'Chen Wei',
+      title: 'English Student',
+      quote: "I love the community aspect. Connecting with other learners and instructors for practice sessions has been invaluable for building my confidence.",
+      avatar: 'https://i.pravatar.cc/150?u=chen'
     }
   ];
 
