@@ -1,7 +1,7 @@
 
 import ProtectedRoute from '@/components/layout/protected-route';
 import { MainHeader } from '@/components/layout/main-header';
-import { StudentFooter } from '@/components/layout/student-footer';
+import { AdminFooter } from '@/components/layout/admin-footer';
 
 export default function StudentLayout({
   children,
@@ -13,7 +13,7 @@ export default function StudentLayout({
        <div className="flex flex-col min-h-screen">
         <MainHeader />
         <main className="flex-1">{children}</main>
-        <StudentFooter />
+        <AdminFooter />
        </div>
     </ProtectedRoute>
   );
