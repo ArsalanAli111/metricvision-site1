@@ -39,7 +39,17 @@ export function Footer() {
     return null;
   }
 
-  const legalAndAboutLinks = [...footerMenu.aboutUs, ...footerMenu.community];
+  const policyLinks = [
+    { name: 'Terms Of Sale', href: '/legal/terms-of-sale' },
+    { name: 'Return & Refund', href: '/legal/refund-policy' },
+    { name: 'Privacy Policy', href: '/legal/privacy-policy' },
+    { name: 'Disclaimer', href: '/legal/disclaimer' },
+    { name: 'Legal', href: '/legal/terms-of-service' },
+    { name: 'Open Source Licensing', href: '/community/licensing' },
+  ];
+
+  const aboutLinks = footerMenu.aboutUs.filter(link => !policyLinks.some(p => p.name.includes(link.name.replace(' Demystified', ''))));
+
 
   return (
     <div className="w-full bg-muted/40 px-4 pb-4 sm:px-6 md:px-8">
@@ -80,9 +90,9 @@ export function Footer() {
                 </div>
 
                 <div className="space-y-4">
-                    <h3 className="text-sm font-semibold">Resources</h3>
+                    <h3 className="text-sm font-semibold">About</h3>
                     <ul className="space-y-2">
-                        {footerMenu.resources.map(item => (
+                        {aboutLinks.map(item => (
                             <li key={item.name}><Link href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">{item.name}</Link></li>
                         ))}
                     </ul>
@@ -91,7 +101,7 @@ export function Footer() {
             
             <div className="mt-12 border-t pt-8">
                 <div className="flex flex-wrap gap-x-6 gap-y-2">
-                    {legalAndAboutLinks.map(item => (
+                    {policyLinks.map(item => (
                         <Link key={item.name} href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">{item.name}</Link>
                     ))}
                 </div>
