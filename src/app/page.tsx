@@ -1,6 +1,7 @@
 
 'use client';
 
+import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
@@ -8,6 +9,8 @@ import { ArrowRight, Video, Users, GraduationCap, Star, BookUser, BarChart3, Lin
 import Image from 'next/image';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import Autoplay from "embla-carousel-autoplay"
+
 
 export default function LandingPage() {
   const features = [
@@ -71,6 +74,18 @@ export default function LandingPage() {
       title: 'English Student',
       quote: "I love the community aspect. Connecting with other learners and instructors for practice sessions has been invaluable for building my confidence.",
       avatar: 'https://i.pravatar.cc/150?u=chen'
+    },
+    {
+      name: 'Elena Petrova',
+      title: 'Russian Student',
+      quote: "The instructor feedback is incredibly detailed and helpful. It feels like I have a personal tutor guiding me every step of the way.",
+      avatar: 'https://i.pravatar.cc/150?u=elena'
+    },
+    {
+      name: 'David Kim',
+      title: 'Korean Student',
+      quote: "The flexibility of the schedule and the variety of courses available are fantastic. I can learn at my own pace, whenever I have free time.",
+      avatar: 'https://i.pravatar.cc/150?u=david'
     }
   ];
 
@@ -253,28 +268,42 @@ export default function LandingPage() {
         <section id="testimonials" className="py-12 md:py-28">
             <div className="text-center">
                 <h2 className="text-3xl font-bold md:text-4xl">Loved by Learners Everywhere</h2>
-                <p className="mt-4 text-lg text-muted-foreground">Don't just take our word for it. Here's what our students are saying.</p>
+                <p className="mt-4 text-lg text-muted-foreground">Don&apos;t just take our word for it. Here&apos;s what our students are saying.</p>
             </div>
-            <div className="mt-12 grid gap-8 md:grid-cols-2">
-                {testimonials.map((testimonial) => (
-                    <Card key={testimonial.name} className="p-6">
-                         <CardContent className="p-0">
-                            <div className="mb-4 flex items-center gap-4">
-                                <Avatar className="h-14 w-14">
-                                    <AvatarImage src={testimonial.avatar} alt={testimonial.name} />
-                                    <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
-                                </Avatar>
-                                <div>
-                                    <p className="font-bold">{testimonial.name}</p>
-                                    <p className="text-sm text-muted-foreground">{testimonial.title}</p>
+            <div className="mt-12">
+                 <Carousel
+                    opts={{ align: "start", loop: true }}
+                    plugins={[ Autoplay({ delay: 5000, stopOnInteraction: true }) ]}
+                    className="w-full"
+                >
+                    <CarouselContent>
+                        {testimonials.map((testimonial) => (
+                            <CarouselItem key={testimonial.name} className="md:basis-1/2 lg:basis-1/3">
+                                <div className="p-1 h-full">
+                                    <Card className="p-6 h-full flex flex-col">
+                                        <CardContent className="p-0 flex-1 flex flex-col">
+                                            <div className="mb-4 flex items-center gap-4">
+                                                <Avatar className="h-14 w-14">
+                                                    <AvatarImage src={testimonial.avatar} alt={testimonial.name} />
+                                                    <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
+                                                </Avatar>
+                                                <div>
+                                                    <p className="font-bold">{testimonial.name}</p>
+                                                    <p className="text-sm text-muted-foreground">{testimonial.title}</p>
+                                                </div>
+                                            </div>
+                                            <blockquote className="border-l-4 border-primary pl-4 italic text-muted-foreground flex-1">
+                                                &quot;{testimonial.quote}&quot;
+                                            </blockquote>
+                                        </CardContent>
+                                    </Card>
                                 </div>
-                            </div>
-                            <blockquote className="border-l-4 border-primary pl-4 italic text-muted-foreground">
-                                &quot;{testimonial.quote}&quot;
-                            </blockquote>
-                         </CardContent>
-                    </Card>
-                ))}
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                    <CarouselPrevious className="hidden md:flex" />
+                    <CarouselNext className="hidden md:flex" />
+                </Carousel>
             </div>
         </section>
       </div>
