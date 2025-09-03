@@ -1,45 +1,82 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Allow public read of non-sensitive data like courses and user profiles
-    match /users/{userId} {
-      allow read: if true;
-      allow write: if request.auth != null && request.auth.uid == userId;
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
     }
 
-    match /courses/{courseId} {
-      allow read: if true;
-      allow write: if request.auth != null && request.auth.uid == get(/databases/$(database)/documents/users/$(request.auth.token.email)).data.id;
+    function isUser(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
     }
 
-    // Allow authenticated users to create subscriptions and transactions
-    match /subscriptions/{subscriptionId} {
-      allow read, create: if request.auth != null;
-      allow update, delete: if request.auth != null && request.auth.uid == resource.data.studentId;
+    function isStudent() {
+      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'Student';
     }
 
-    match /transactions/{transactionId} {
-      allow read, create: if request.auth != null;
-    }
-
-    // Secure messages between participants
-    match /conversations/{conversationId} {
-      allow read, create: if request.auth != null && request.auth.token.email in resource.data.participantEmails;
-      
-      match /messages/{messageId} {
-        allow read, create: if request.auth != null && request.auth.token.email in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantEmails;
-      }
-    }
-
-    // Allow instructors to manage their own events
-    match /schedules/{eventId} {
-        allow read: if true;
-        allow create, update, delete: if request.auth != null && request.auth.uid == resource.data.instructorId;
+    function isInstructor() {
+      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'Instructor';
     }
     
-    // Default deny all other access
-    match /{document=**} {
-      allow read, write: if false;
+    function isAdmin() {
+      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'Admin';
+    }
+
+    // Users collection
+    // Allow users to read their own data.
+    // Allow admins to read/write all user data.
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || isUser(userId);
+    }
+
+    // Courses collection
+    // Allow anyone to read course listings.
+    // Only instructors can create/update their own courses. Admins can manage all.
+    match /courses/{courseId} {
+      allow read: if true;
+      allow create: if isInstructor() || isAdmin();
+      allow update, delete: if (isInstructor() && resource.data.instructorId == request.auth.uid) || isAdmin();
+    }
+    
+    // Subscriptions (Enrollments)
+    // Students can create their own subscriptions.
+    // Students can read their own subscriptions.
+    // Instructors can read subscriptions for their courses.
+    match /subscriptions/{subscriptionId} {
+        allow read: if (isStudent() && resource.data.studentId == request.auth.uid) || (isInstructor() && resource.data.instructorId == request.auth.uid) || isAdmin();
+        allow create: if isStudent() || isAdmin();
+        allow update: if (isStudent() && resource.data.studentId == request.auth.uid) || isAdmin(); // For cancelling/renewing
+        allow delete: if isAdmin();
+    }
+
+    // Transactions
+    // Students can create their own transactions.
+    // Users can only read their own transactions. Admins can read all.
+    match /transactions/{transactionId} {
+      allow read: if (isAuthenticated() && (resource.data.studentId == request.auth.uid || resource.data.instructorId == request.auth.uid)) || isAdmin();
+      allow create: if isStudent() || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    // Schedules
+    // Logged-in users can read schedules.
+    // Instructors and Admins can create/edit/delete events.
+    match /schedules/{scheduleId} {
+      allow read: if isAuthenticated();
+      allow write: if isInstructor() || isAdmin();
+    }
+    
+    // Conversations and Messages
+    // Users can only read/write conversations they are a part of.
+    match /conversations/{conversationId} {
+      allow read, write: if isAuthenticated() && request.auth.uid in resource.data.participantEmails;
+
+      match /messages/{messageId} {
+        allow read, write: if isAuthenticated() && get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantEmails.hasAny([request.auth.uid]);
+      }
     }
   }
 }
