@@ -48,7 +48,7 @@ export default function AccessDeniedPage() {
                     <div className="flex justify-center gap-4">
                         <Button onClick={handleGoBack}>Go to My Dashboard</Button>
                         <Button variant="outline" asChild>
-                            <Link href="/support">Contact Us</Link>
+                            <Link href="/contact">Contact Us</Link>
                         </Button>
                     </div>
                 </CardContent>

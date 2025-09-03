@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -14,7 +13,7 @@ const menuItems = [
   { name: 'Courses', href: '/student/courses' },
   { name: 'Instructors', href: '/#instructors' },
   { name: 'About', href: '/about' },
-  { name: 'Contact', href: '/support' },
+  { name: 'Contact', href: '/contact' },
 ];
 
 export function LandingHeader() {

@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -31,18 +30,18 @@ export function UserDropdown() {
   const studentMenuItems = [
     { href: '/student/profile', icon: User, label: 'Profile' },
     { href: '/student/settings', icon: Settings, label: 'Settings' },
-    { href: '/support', icon: LifeBuoy, label: 'Contact' },
+    { href: '/contact', icon: LifeBuoy, label: 'Contact' },
   ];
   
   const instructorMenuItems = [
     { href: '/instructor/profile', icon: User, label: 'Profile' }, 
     { href: '/instructor/settings', icon: Settings, label: 'Settings' }, 
-    { href: '/support', icon: LifeBuoy, label: 'Contact' },
+    { href: '/contact', icon: LifeBuoy, label: 'Contact' },
   ];
 
   const adminMenuItems = [
     { href: '/admin/settings', icon: Settings, label: 'Settings' },
-    { href: '/support', icon: LifeBuoy, label: 'Contact' },
+    { href: '/contact', icon: LifeBuoy, label: 'Contact' },
   ];
 
   let menuItems;

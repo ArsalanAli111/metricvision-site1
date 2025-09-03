@@ -22,7 +22,7 @@ export function Footer() {
   }
   
   // Only show footer on public-facing pages
-  const isPublicPage = ['/', '/support', '/about', '/legal/privacy-policy', '/legal/terms-of-service', '/legal/refund-policy', '/legal/cookie-policy'].includes(pathname);
+  const isPublicPage = ['/', '/contact', '/about', '/legal/privacy-policy', '/legal/terms-of-service', '/legal/refund-policy', '/legal/cookie-policy'].includes(pathname);
   
   if (!isPublicPage && !pathname.startsWith('/student/courses') && pathname !== '/') {
       return null;
@@ -60,7 +60,7 @@ export function Footer() {
                     <li><Link href="/student/courses" className="text-sm text-muted-foreground hover:text-primary hover:underline">Courses</Link></li>
                     <li><Link href="/#instructors" className="text-sm text-muted-foreground hover:text-primary hover:underline">Instructors</Link></li>
                     <li><Link href="/about" className="text-sm text-muted-foreground hover:text-primary hover:underline">About Us</Link></li>
-                    <li><Link href="/support" className="text-sm text-muted-foreground hover:text-primary hover:underline">Contact</Link></li>
+                    <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-primary hover:underline">Contact</Link></li>
                 </ul>
             </div>
             
