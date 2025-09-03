@@ -1,0 +1,85 @@
+
+'use client';
+
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Menu } from 'lucide-react';
+import { Logo } from '@/components/icons';
+import { ThemeToggle } from './theme-toggle';
+
+const menuItems = [
+  { name: 'Home', href: '#home' },
+  { name: 'Features', href: '#features' },
+  { name: 'Screenshots', href: '#screenshots' },
+  { name: 'Pricing', href: '#pricing' },
+  { name: 'Contact', href: '#contact' },
+];
+
+export function LandingHeader() {
+  return (
+    <div className="w-full px-4 pt-4 sm:px-6 md:px-8">
+      <header className="sticky top-4 z-30 mx-auto flex h-16 w-full max-w-screen-xl items-center justify-between gap-4 rounded-2xl border bg-card px-4 shadow-sm md:px-6">
+        <Link href="/" className="flex items-center gap-2 font-semibold">
+          <Logo className="h-8 w-8 text-primary" />
+          <span className="text-lg font-bold">
+            MetricVision
+          </span>
+        </Link>
+        <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+          {menuItems.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              className="text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Button asChild variant="outline">
+            <Link href="/login">Login</Link>
+          </Button>
+          <Button asChild>
+            <Link href="/signup">Sign Up</Link>
+          </Button>
+           <div className="md:hidden">
+            <Sheet>
+                <SheetTrigger asChild>
+                    <Button
+                    variant="outline"
+                    size="icon"
+                    >
+                    <Menu className="h-5 w-5" />
+                    <span className="sr-only">Toggle navigation menu</span>
+                    </Button>
+                </SheetTrigger>
+                <SheetContent side="left">
+                    <nav className="grid gap-6 text-lg font-medium">
+                        <Link
+                            href="#"
+                            className="flex items-center gap-2 text-lg font-semibold mb-4"
+                        >
+                            <Logo className="h-6 w-6 text-primary" />
+                            <span>MetricVision</span>
+                        </Link>
+                        {menuItems.map((item) => (
+                            <Link
+                                key={item.name}
+                                href={item.href}
+                                className="text-muted-foreground hover:text-foreground"
+                            >
+                            {item.name}
+                            </Link>
+                        ))}
+                    </nav>
+                </SheetContent>
+            </Sheet>
+           </div>
+        </div>
+      </header>
+    </div>
+  );
+}
