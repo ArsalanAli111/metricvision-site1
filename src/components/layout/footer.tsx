@@ -39,19 +39,22 @@ export function Footer() {
     return null;
   }
   
-  // Explicitly define which links go into the vertical section
-  const verticalLinks = [
+  const companyLinks = [
     { name: 'About Us', href: '/about' },
     { name: 'What We Do', href: '/about/what-we-do' },
     { name: 'In The News', href: '/about/in-the-news' },
     { name: 'Events', href: '/about/events' },
     { name: 'Career', href: '/about/career' },
     { name: 'Corporate', href: '/about/corporate' },
+  ];
+  
+  const policyLinks = [
     { name: 'Terms Of Sale', href: '/legal/terms-of-sale' },
     { name: 'Return & Refund', href: '/legal/refund-policy' },
     { name: 'Privacy Policy', href: '/legal/privacy-policy' },
     { name: 'Disclaimer', href: '/legal/disclaimer' },
-    { name: 'Legal', href: '/legal/terms-of-service' },
+    { name: 'Terms of Service', href: '/legal/terms-of-service' },
+    { name: 'Cookie Policy', href: '/legal/cookie-policy' },
     { name: 'Open Source Licensing', href: '/community/licensing' },
   ];
 
@@ -60,7 +63,7 @@ export function Footer() {
     <div className="w-full bg-muted/40 px-4 pb-4 sm:px-6 md:px-8">
         <footer className="mx-auto w-full max-w-screen-xl rounded-2xl border bg-card p-8 text-card-foreground shadow-sm">
             <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
-                <div className="col-span-2 space-y-4 lg:col-span-2">
+                <div className="col-span-2 space-y-4 lg:col-span-1">
                     <Link href="/" className="flex items-center gap-2 font-semibold">
                         <Logo className="h-8 w-8 text-primary" />
                         <span className="text-lg font-bold">MetricVision</span>
@@ -74,6 +77,15 @@ export function Footer() {
                         <Link href="#" className="text-muted-foreground hover:text-primary"><Instagram className="h-5 w-5" /></Link>
                         <Link href="#" className="text-muted-foreground hover:text-primary"><Linkedin className="h-5 w-5" /></Link>
                     </div>
+                </div>
+                
+                 <div className="space-y-4">
+                    <h3 className="text-sm font-semibold">Company</h3>
+                    <ul className="space-y-2">
+                        {companyLinks.map(item => (
+                            <li key={item.name}><Link href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">{item.name}</Link></li>
+                        ))}
+                    </ul>
                 </div>
 
                 <div className="space-y-4">
@@ -106,7 +118,7 @@ export function Footer() {
             
             <div className="mt-12 border-t pt-8">
                 <div className="flex flex-col items-start gap-2">
-                    {verticalLinks.map(item => (
+                    {policyLinks.map(item => (
                         <Link key={item.name} href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">{item.name}</Link>
                     ))}
                 </div>
