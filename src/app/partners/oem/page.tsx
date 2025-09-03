@@ -2,14 +2,16 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function OemPage() {
+
+function OemPageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
         <Card className="rounded-2xl shadow-lg">
           <CardHeader className="p-8 text-center">
-            <h1 className="text-4xl font-bold tracking-tight md:text-5xl">MetricVision OEM</h1>
+            <h1 className="text-4xl font-bold tracking-tight md:text-5xl">MetricVision LMS OEM</h1>
             <p className="mt-4 text-lg text-muted-foreground">
               Embed powerful analytics directly into your own application.
             </p>
@@ -18,7 +20,7 @@ export default function OemPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                The MetricVision OEM (Original Equipment Manufacturer) program allows you to embed our powerful analytics and dashboarding capabilities directly into your own software products. Provide world-class data visualization to your customers under your own brand.
+                The MetricVision LMS OEM (Original Equipment Manufacturer) program allows you to embed our powerful analytics and dashboarding capabilities directly into your own software products. Provide world-class data visualization to your customers under your own brand.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Details</h2>
@@ -41,4 +43,13 @@ export default function OemPage() {
       </div>
     </div>
   );
+}
+
+
+export default function OemPage() {
+    return (
+        <PageLayout>
+            <OemPageContent />
+        </PageLayout>
+    )
 }

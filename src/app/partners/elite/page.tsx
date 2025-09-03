@@ -2,8 +2,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function ElitePartnerPage() {
+
+function ElitePartnerPageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
@@ -11,14 +13,14 @@ export default function ElitePartnerPage() {
           <CardHeader className="p-8 text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Elite Partner Program</h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              The highest level of partnership with MetricVision.
+              The highest level of partnership with MetricVision LMS.
             </p>
           </CardHeader>
           <CardContent className="p-8">
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                The MetricVision Elite Partner Program is reserved for our most dedicated and strategic partners. Elite partners work closely with our core team on product development, go-to-market strategies, and co-selling opportunities, representing the pinnacle of collaboration.
+                The MetricVision LMS Elite Partner Program is reserved for our most dedicated and strategic partners. Elite partners work closely with our core team on product development, go-to-market strategies, and co-selling opportunities, representing the pinnacle of collaboration.
               </p>
 
               <h2 className="text-2xl font-semibold mt-8">Details and Benefits</h2>
@@ -41,4 +43,13 @@ export default function ElitePartnerPage() {
       </div>
     </div>
   );
+}
+
+
+export default function ElitePartnerPage() {
+    return (
+        <PageLayout>
+            <ElitePartnerPageContent />
+        </PageLayout>
+    )
 }

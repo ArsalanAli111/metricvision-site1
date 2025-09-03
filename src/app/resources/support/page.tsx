@@ -7,8 +7,10 @@ import { Input } from '@/components/ui/input';
 import { LifeBuoy, BookOpen, MessageSquare, Search } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function SupportPage() {
+
+function SupportPageContent() {
     const supportOptions = [
         {
             icon: <BookOpen className="h-8 w-8 text-primary" />,
@@ -72,4 +74,13 @@ export default function SupportPage() {
       </div>
     </div>
   );
+}
+
+
+export default function SupportPage() {
+    return (
+        <PageLayout>
+            <SupportPageContent />
+        </PageLayout>
+    )
 }

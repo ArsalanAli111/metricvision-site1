@@ -3,8 +3,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Github } from 'lucide-react';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function CodePage() {
+
+function CodePageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
@@ -19,12 +21,12 @@ export default function CodePage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Our Commitment to Open Source</h2>
               <p>
-                At MetricVision, we believe in the power of collaboration and transparency. We actively contribute to the open-source community by releasing tools, libraries, and connectors that help developers work with data more effectively.
+                At MetricVision LMS, we believe in the power of collaboration and transparency. We actively contribute to the open-source community by releasing tools, libraries, and connectors that help developers work with data more effectively.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Featured Repositories</h2>
               <ul>
-                <li><strong>Python Data Connector SDK:</strong> A software development kit for building custom data connectors for the MetricVision platform.</li>
+                <li><strong>Python Data Connector SDK:</strong> A software development kit for building custom data connectors for the MetricVision LMS platform.</li>
                 <li><strong>Dashboard Component Library:</strong> A set of React components for embedding beautiful, interactive charts into your own applications.</li>
               </ul>
               
@@ -45,4 +47,13 @@ export default function CodePage() {
       </div>
     </div>
   );
+}
+
+
+export default function CodePage() {
+    return (
+        <PageLayout>
+            <CodePageContent />
+        </PageLayout>
+    )
 }

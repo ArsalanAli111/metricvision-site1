@@ -4,8 +4,10 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { CheckCircle } from 'lucide-react';
 import Image from 'next/image';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function UniversityManagementPage() {
+
+function UniversityManagementPageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
@@ -29,7 +31,7 @@ export default function UniversityManagementPage() {
                 <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Unified Student Information System (SIS):</strong> Manage the entire student lifecycle, from application to graduation and beyond.</span></li>
                 <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Advanced Course Scheduling & Registration:</strong> Simplify complex scheduling with tools for managing prerequisites, class conflicts, and waitlists.</span></li>
                 <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Faculty & Staff Management:</strong> Track workloads, publications, and performance with dedicated portals for academic staff.</span></li>
-                <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink--0" /><span><strong>Financial Aid & Billing:</strong> Automate tuition calculation, financial aid distribution, and student billing with integrated payment gateways.</span></li>
+                <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Financial Aid & Billing:</strong> Automate tuition calculation, financial aid distribution, and student billing with integrated payment gateways.</span></li>
               </ul>
               
               <h2 className="text-xl font-semibold mt-8">Call to Action</h2>
@@ -47,4 +49,13 @@ export default function UniversityManagementPage() {
       </div>
     </div>
   );
+}
+
+
+export default function UniversityManagementPage() {
+    return (
+        <PageLayout>
+            <UniversityManagementPageContent />
+        </PageLayout>
+    )
 }

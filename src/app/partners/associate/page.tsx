@@ -2,8 +2,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function AssociatePartnerPage() {
+
+function AssociatePartnerPageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
@@ -18,17 +20,17 @@ export default function AssociatePartnerPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                The Associate Partner Program is the perfect entry point for businesses looking to align with MetricVision. This program provides you with the essential tools, resources, and support to start offering our data solutions to your clients.
+                The Associate Partner Program is the perfect entry point for businesses looking to align with MetricVision LMS. This program provides you with the essential tools, resources, and support to start offering our data solutions to your clients.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Details</h2>
               <p>
-                As an Associate Partner, you'll get access to our partner portal, sales and marketing materials, and foundational training. It's a great way to begin building a practice around MetricVision and grow your business with the support of an industry leader.
+                As an Associate Partner, you'll get access to our partner portal, sales and marketing materials, and foundational training. It's a great way to begin building a practice around MetricVision LMS and grow your business with the support of an industry leader.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Ready to join our growing network of partners? Sign up today to become a MetricVision Associate Partner.
+                Ready to join our growing network of partners? Sign up today to become a MetricVision LMS Associate Partner.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">
@@ -41,4 +43,13 @@ export default function AssociatePartnerPage() {
       </div>
     </div>
   );
+}
+
+
+export default function AssociatePartnerPage() {
+    return (
+        <PageLayout>
+            <AssociatePartnerPageContent />
+        </PageLayout>
+    )
 }

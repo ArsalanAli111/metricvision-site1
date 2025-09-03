@@ -4,8 +4,10 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { CheckCircle } from 'lucide-react';
 import Image from 'next/image';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function CollegeManagementPage() {
+
+function CollegeManagementPageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
@@ -28,7 +30,7 @@ export default function CollegeManagementPage() {
               <ul className="not-prose space-y-3">
                   <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Admissions & Enrollment:</strong> Manage applications, acceptances, and registration with a streamlined, user-friendly workflow.</span></li>
                   <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Academic Advising Tools:</strong> Equip advisors with degree audit tools, progress tracking, and communication logs to guide students effectively.</span></li>
-                  <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span>_**Continuing Education Management:** Handle non-credit courses, certificate programs, and corporate training with ease.</span></li>
+                  <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Continuing Education Management:</strong> Handle non-credit courses, certificate programs, and corporate training with ease.</span></li>
                   <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Financial & Billing Integration:</strong> Simplify fee assessment, payment plans, and financial aid management for students.</span></li>
               </ul>
 
@@ -47,4 +49,13 @@ export default function CollegeManagementPage() {
       </div>
     </div>
   );
+}
+
+
+export default function CollegeManagementPage() {
+    return (
+        <PageLayout>
+            <CollegeManagementPageContent />
+        </PageLayout>
+    )
 }

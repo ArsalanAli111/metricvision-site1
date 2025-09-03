@@ -4,8 +4,10 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { CheckCircle } from 'lucide-react';
 import Image from 'next/image';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function BootCampsPage() {
+
+function BootCampsPageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
@@ -47,4 +49,13 @@ export default function BootCampsPage() {
       </div>
     </div>
   );
+}
+
+
+export default function BootCampsPage() {
+    return (
+        <PageLayout>
+            <BootCampsPageContent />
+        </PageLayout>
+    )
 }

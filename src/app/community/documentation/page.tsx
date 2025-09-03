@@ -2,8 +2,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function DocumentationPage() {
+
+function DocumentationPageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
@@ -46,4 +48,13 @@ export default function DocumentationPage() {
       </div>
     </div>
   );
+}
+
+
+export default function DocumentationPage() {
+    return (
+        <PageLayout>
+            <DocumentationPageContent />
+        </PageLayout>
+    )
 }

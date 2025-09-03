@@ -23,6 +23,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { CreditCard, MoreVertical } from 'lucide-react';
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
+import StudentLayout from '../layout';
 
 interface SettingsData {
   notifications: {
@@ -63,7 +64,7 @@ const generateDummyPayments = (): PaymentHistoryItem[] => {
 };
 
 
-export default function SettingsPage() {
+function SettingsPageContent() {
   const { toast } = useToast();
   const { theme, setTheme } = useTheme();
   const [isLoading, setIsLoading] = React.useState(true);
@@ -330,4 +331,13 @@ export default function SettingsPage() {
       </main>
     </div>
   );
+}
+
+
+export default function SettingsPage() {
+    return (
+        <StudentLayout>
+            <SettingsPageContent />
+        </StudentLayout>
+    )
 }

@@ -6,8 +6,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import Link from 'next/link';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function ComparePage() {
+
+function ComparePageContent() {
     const comparisonData = [
         { feature: 'Real-Time Student Analytics', us: true, them: true },
         { feature: 'AI-Powered At-Risk Student Identification', us: true, them: false },
@@ -73,4 +75,13 @@ export default function ComparePage() {
       </div>
     </div>
   );
+}
+
+
+export default function ComparePage() {
+    return (
+        <PageLayout>
+            <ComparePageContent />
+        </PageLayout>
+    )
 }

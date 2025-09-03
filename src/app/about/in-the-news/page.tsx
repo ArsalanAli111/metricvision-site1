@@ -3,12 +3,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function InTheNewsPage() {
+
+function InTheNewsPageContent() {
     const articles = [
-        { source: 'TechCrunch', title: 'MetricVision raises $20M to bring AI-powered analytics to the masses', date: 'October 15, 2024', image: 'https://picsum.photos/seed/news1/200' },
-        { source: 'Forbes', title: 'How MetricVision is changing the game for small business intelligence', date: 'September 30, 2024', image: 'https://picsum.photos/seed/news2/200' },
-        { source: 'Data Engineering Weekly', title: 'A deep dive into MetricVision\'s real-time data architecture', date: 'September 5, 2024', image: 'https://picsum.photos/seed/news3/200' }
+        { source: 'TechCrunch', title: 'MetricVision LMS raises $20M to bring AI-powered analytics to the masses', date: 'October 15, 2024', image: 'https://picsum.photos/seed/news1/200' },
+        { source: 'Forbes', title: 'How MetricVision LMS is changing the game for small business intelligence', date: 'September 30, 2024', image: 'https://picsum.photos/seed/news2/200' },
+        { source: 'Data Engineering Weekly', title: 'A deep dive into MetricVision LMS\'s real-time data architecture', date: 'September 5, 2024', image: 'https://picsum.photos/seed/news3/200' }
     ];
   return (
     <div className="bg-muted/40">
@@ -17,7 +19,7 @@ export default function InTheNewsPage() {
           <CardHeader className="p-8 text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">In The News</h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              See what the world is saying about MetricVision.
+              See what the world is saying about MetricVision LMS.
             </p>
           </CardHeader>
           <CardContent className="p-8">
@@ -39,4 +41,13 @@ export default function InTheNewsPage() {
       </div>
     </div>
   );
+}
+
+
+export default function InTheNewsPage() {
+    return (
+        <PageLayout>
+            <InTheNewsPageContent />
+        </PageLayout>
+    )
 }

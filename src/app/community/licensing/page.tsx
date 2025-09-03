@@ -2,8 +2,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function LicensingPage() {
+
+function LicensingPageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
@@ -18,12 +20,12 @@ export default function LicensingPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision is built upon a foundation of powerful open-source technologies. We believe in the power of community and are committed to contributing back. This page provides clarity on the licenses of the software we use and our own licensing policies.
+                MetricVision LMS is built upon a foundation of powerful open-source technologies. We believe in the power of community and are committed to contributing back. This page provides clarity on the licenses of the software we use and our own licensing policies.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Our Core Components</h2>
               <p>
-                While the MetricVision platform itself is a commercial product, certain components, libraries, and tools we develop may be released under permissive open-source licenses like MIT or Apache 2.0. We do this to foster innovation and allow the community to benefit from our work.
+                While the MetricVision LMS platform itself is a commercial product, certain components, libraries, and tools we develop may be released under permissive open-source licenses like MIT or Apache 2.0. We do this to foster innovation and allow the community to benefit from our work.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Third-Party Libraries</h2>
@@ -46,4 +48,13 @@ export default function LicensingPage() {
       </div>
     </div>
   );
+}
+
+
+export default function LicensingPage() {
+    return (
+        <PageLayout>
+            <LicensingPageContent />
+        </PageLayout>
+    )
 }

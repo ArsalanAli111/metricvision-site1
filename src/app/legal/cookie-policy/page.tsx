@@ -1,14 +1,16 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function CookiePolicyPage() {
+
+function CookiePolicyPageContent() {
   return (
     <div className="bg-muted/40">
         <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
             <Card className="rounded-2xl shadow-lg">
                 <CardHeader className="p-8">
                     <CardTitle className="text-3xl font-bold">Cookie Policy</CardTitle>
-                    <p className="text-sm text-muted-foreground">Last updated: {new Date().toLocaleDateString()}</p>
+                    <p className="text-sm text-muted-foreground">Last updated: October 26, 2024</p>
                 </CardHeader>
                 <CardContent className="p-8">
                     <div className="prose max-w-none dark:prose-invert">
@@ -46,4 +48,13 @@ export default function CookiePolicyPage() {
         </div>
     </div>
   );
+}
+
+
+export default function CookiePolicyPage() {
+    return (
+        <PageLayout>
+            <CookiePolicyPageContent />
+        </PageLayout>
+    )
 }

@@ -6,8 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { MessageSquare, Search } from 'lucide-react';
 import Link from 'next/link';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function ForumPage() {
+
+function ForumPageContent() {
     const forumCategories = [
         { title: 'General Discussion', description: 'Talk about anything related to education technology and data.' },
         { title: 'Technical Support', description: 'Get help with platform issues or bugs from the community.' },
@@ -59,4 +61,13 @@ export default function ForumPage() {
       </div>
     </div>
   );
+}
+
+
+export default function ForumPage() {
+    return (
+        <PageLayout>
+            <ForumPageContent />
+        </PageLayout>
+    )
 }

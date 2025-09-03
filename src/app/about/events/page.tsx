@@ -3,12 +3,14 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Calendar, MapPin } from 'lucide-react';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function EventsPage() {
+
+function EventsPageContent() {
     const events = [
         { title: 'Data & AI Summit 2024', date: 'November 5-7, 2024', location: 'San Francisco, CA', description: 'Join us at the largest data and AI conference in the world. Visit our booth #123!' },
         { title: 'Webinar: Building a Data-Driven Culture', date: 'November 20, 2024', location: 'Online', description: 'A free webinar on how to foster a data-driven culture within your organization.' },
-        { title: 'MetricVision User Conference', date: 'December 10-12, 2024', location: 'Virtual Event', description: 'Our annual user conference, featuring product updates, customer stories, and training sessions.' }
+        { title: 'MetricVision LMS User Conference', date: 'December 10-12, 2024', location: 'Virtual Event', description: 'Our annual user conference, featuring product updates, customer stories, and training sessions.' }
     ];
   return (
     <div className="bg-muted/40">
@@ -17,7 +19,7 @@ export default function EventsPage() {
           <CardHeader className="p-8 text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Events</h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              Connect with the MetricVision team at these upcoming events.
+              Connect with the MetricVision LMS team at these upcoming events.
             </p>
           </CardHeader>
           <CardContent className="p-8">
@@ -39,4 +41,13 @@ export default function EventsPage() {
       </div>
     </div>
   );
+}
+
+
+export default function EventsPage() {
+    return (
+        <PageLayout>
+            <EventsPageContent />
+        </PageLayout>
+    )
 }

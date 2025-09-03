@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -7,8 +8,10 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function BlogPage() {
+
+function BlogPageContent() {
     const blogPosts = [
         { id: 1, title: "5 KPIs Every Marketing Team Should Track", category: "Marketing", image: "https://picsum.photos/seed/blog1/600/400", imageHint: "marketing analytics", author: "Jane Doe", date: "Oct 26, 2024" },
         { id: 2, title: "How AI is Revolutionizing Data Analysis", category: "Technology", image: "https://picsum.photos/seed/blog2/600/400", imageHint: "artificial intelligence", author: "John Smith", date: "Oct 24, 2024" },
@@ -21,7 +24,7 @@ export default function BlogPage() {
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
         <div className="text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-                MetricVision Blog
+                MetricVision LMS Blog
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
                 Insights, tips, and articles on data analysis and business intelligence.
@@ -55,4 +58,13 @@ export default function BlogPage() {
       </div>
     </div>
   );
+}
+
+
+export default function BlogPage() {
+    return (
+        <PageLayout>
+            <BlogPageContent />
+        </PageLayout>
+    )
 }

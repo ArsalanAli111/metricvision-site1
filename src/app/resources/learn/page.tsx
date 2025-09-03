@@ -6,8 +6,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { GraduationCap, Lightbulb, Zap } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function LearnPage() {
+
+function LearnPageContent() {
     const features = [
         {
             icon: <GraduationCap className="h-8 w-8 text-primary" />,
@@ -75,4 +77,13 @@ export default function LearnPage() {
       </div>
     </div>
   );
+}
+
+
+export default function LearnPage() {
+    return (
+        <PageLayout>
+            <LearnPageContent />
+        </PageLayout>
+    )
 }

@@ -4,8 +4,10 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Logo } from '@/components/icons';
 import { Download } from 'lucide-react';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function BrandAssetsPage() {
+
+function BrandAssetsPageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
@@ -13,7 +15,7 @@ export default function BrandAssetsPage() {
           <CardHeader className="p-8 text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Brand Assets</h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              Guidelines and assets for using the MetricVision brand.
+              Guidelines and assets for using the MetricVision LMS brand.
             </p>
           </CardHeader>
           <CardContent className="p-8">
@@ -51,4 +53,13 @@ export default function BrandAssetsPage() {
       </div>
     </div>
   );
+}
+
+
+export default function BrandAssetsPage() {
+    return (
+        <PageLayout>
+            <BrandAssetsPageContent />
+        </PageLayout>
+    )
 }

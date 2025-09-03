@@ -2,8 +2,9 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function CareerPage() {
+function CareerPageContent() {
     const jobs = [
         { title: 'Senior Frontend Engineer', location: 'Remote', department: 'Engineering' },
         { title: 'Data Scientist', location: 'New York, NY', department: 'Product' },
@@ -40,4 +41,13 @@ export default function CareerPage() {
       </div>
     </div>
   );
+}
+
+
+export default function CareerPage() {
+    return (
+        <PageLayout>
+            <CareerPageContent />
+        </PageLayout>
+    )
 }

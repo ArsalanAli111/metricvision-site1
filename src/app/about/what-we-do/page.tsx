@@ -3,8 +3,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { LineChart, Cpu, Users } from 'lucide-react';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function WhatWeDoPage() {
+
+function WhatWeDoPageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
@@ -43,4 +45,13 @@ export default function WhatWeDoPage() {
       </div>
     </div>
   );
+}
+
+
+export default function WhatWeDoPage() {
+    return (
+        <PageLayout>
+            <WhatWeDoPageContent />
+        </PageLayout>
+    )
 }

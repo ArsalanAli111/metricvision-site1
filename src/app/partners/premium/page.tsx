@@ -2,8 +2,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function PremiumPartnerPage() {
+
+function PremiumPartnerPageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
@@ -18,7 +20,7 @@ export default function PremiumPartnerPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                Our Premium Partner Program is designed for businesses that are committed to delivering exceptional data solutions using MetricVision. This tier offers enhanced benefits, training, and support to help you scale your services and customer base.
+                Our Premium Partner Program is designed for businesses that are committed to delivering exceptional data solutions using MetricVision LMS. This tier offers enhanced benefits, training, and support to help you scale your services and customer base.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Details</h2>
@@ -28,7 +30,7 @@ export default function PremiumPartnerPage() {
               
               <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Elevate your partnership with MetricVision. Learn more about the requirements and benefits of our Premium Partner Program.
+                Elevate your partnership with MetricVision LMS. Learn more about the requirements and benefits of our Premium Partner Program.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">
@@ -41,4 +43,13 @@ export default function PremiumPartnerPage() {
       </div>
     </div>
   );
+}
+
+
+export default function PremiumPartnerPage() {
+    return (
+        <PageLayout>
+            <PremiumPartnerPageContent />
+        </PageLayout>
+    )
 }

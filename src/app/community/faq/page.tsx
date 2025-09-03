@@ -6,9 +6,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import PageLayout from '@/components/layout/page-layout';
 
 
-export default function FaqPage() {
+function FaqPageContent() {
     const faqs = [
         {
             question: "What is MetricVision LMS?",
@@ -58,4 +59,13 @@ export default function FaqPage() {
       </div>
     </div>
   );
+}
+
+
+export default function FaqPage() {
+    return (
+        <PageLayout>
+            <FaqPageContent />
+        </PageLayout>
+    )
 }

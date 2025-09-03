@@ -1,8 +1,10 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function ClientsPage() {
+
+function ClientsPageContent() {
     const clients = [
         { name: 'Innovate Corp', industry: 'Technology', avatarSeed: 'innovate' },
         { name: 'HealthFirst', industry: 'Healthcare', avatarSeed: 'health' },
@@ -39,4 +41,13 @@ export default function ClientsPage() {
       </div>
     </div>
   );
+}
+
+
+export default function ClientsPage() {
+    return (
+        <PageLayout>
+            <ClientsPageContent />
+        </PageLayout>
+    )
 }

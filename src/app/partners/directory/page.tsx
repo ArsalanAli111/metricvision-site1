@@ -6,8 +6,10 @@ import { Input } from '@/components/ui/input';
 import { Search } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function PartnersDirectoryPage() {
+
+function PartnersDirectoryPageContent() {
     const partners = [
         { name: 'Data Solutions Inc.', tier: 'Elite', specialty: 'Enterprise BI', avatar: 'https://picsum.photos/seed/partner1/100' },
         { name: 'Analytics Co.', tier: 'Premium', specialty: 'Marketing Analytics', avatar: 'https://picsum.photos/seed/partner2/100' },
@@ -23,7 +25,7 @@ export default function PartnersDirectoryPage() {
           <CardHeader className="p-8 text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Partner Directory</h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              Find a certified MetricVision partner to help you with your data needs.
+              Find a certified MetricVision LMS partner to help you with your data needs.
             </p>
             <div className="relative mx-auto mt-6 max-w-md">
                 <Input placeholder="Search partners by name or specialty..." className="h-11 pl-10" />
@@ -56,4 +58,13 @@ export default function PartnersDirectoryPage() {
       </div>
     </div>
   );
+}
+
+
+export default function PartnersDirectoryPage() {
+    return (
+        <PageLayout>
+            <PartnersDirectoryPageContent />
+        </PageLayout>
+    )
 }

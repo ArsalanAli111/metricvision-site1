@@ -6,8 +6,10 @@ import { Card, CardContent } from '@/components/ui/card';
 import { DownloadCloud, LayoutTemplate } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function DownloadsPage() {
+
+function DownloadsPageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
@@ -51,4 +53,13 @@ export default function DownloadsPage() {
       </div>
     </div>
   );
+}
+
+
+export default function DownloadsPage() {
+    return (
+        <PageLayout>
+            <DownloadsPageContent />
+        </PageLayout>
+    )
 }

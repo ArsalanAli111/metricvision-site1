@@ -1,8 +1,10 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function ReleaseNotesPage() {
+
+function ReleaseNotesPageContent() {
     const releases = [
         {
             version: 'v2.1.0',
@@ -58,4 +60,13 @@ export default function ReleaseNotesPage() {
       </div>
     </div>
   );
+}
+
+
+export default function ReleaseNotesPage() {
+    return (
+        <PageLayout>
+            <ReleaseNotesPageContent />
+        </PageLayout>
+    )
 }
