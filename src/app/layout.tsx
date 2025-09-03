@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/toaster"
 import { Inter } from 'next/font/google';
 import { AuthProvider } from '@/context/auth-context';
 import { ThemeProvider } from '@/context/theme-provider';
-import { MainHeader } from '@/components/layout/main-header';
 
 const inter = Inter({
   subsets: ['latin'],
