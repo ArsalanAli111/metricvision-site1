@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -82,14 +81,16 @@ export function Footer() {
                 </ul>
             </div>
             
-            {/* Column 3: Legal */}
+            {/* Column 3: Resources */}
             <div className="space-y-4">
-                <h3 className="text-sm font-semibold">Legal</h3>
+                <h3 className="text-sm font-semibold">Resources</h3>
                 <ul className="space-y-2">
-                    <li><Link href="/legal/privacy-policy" className="text-sm text-muted-foreground hover:text-primary hover:underline">Privacy Policy</Link></li>
-                    <li><Link href="/legal/terms-of-service" className="text-sm text-muted-foreground hover:text-primary hover:underline">Terms of Service</Link></li>
-                    <li><Link href="/legal/refund-policy" className="text-sm text-muted-foreground hover:text-primary hover:underline">Refund Policy</Link></li>
-                    <li><Link href="/legal/cookie-policy" className="text-sm text-muted-foreground hover:text-primary hover:underline">Cookie Policy</Link></li>
+                    <li><Link href="/resources/learn" className="text-sm text-muted-foreground hover:text-primary hover:underline">Learn</Link></li>
+                    <li><Link href="/resources/forum" className="text-sm text-muted-foreground hover:text-primary hover:underline">Forum</Link></li>
+                    <li><Link href="/resources/blog" className="text-sm text-muted-foreground hover:text-primary hover:underline">Blog</Link></li>
+                    <li><Link href="/resources/downloads" className="text-sm text-muted-foreground hover:text-primary hover:underline">Downloads</Link></li>
+                    <li><Link href="/resources/support" className="text-sm text-muted-foreground hover:text-primary hover:underline">Support</Link></li>
+                    <li><Link href="/resources/compare" className="text-sm text-muted-foreground hover:text-primary hover:underline">Compare</Link></li>
                 </ul>
             </div>
 

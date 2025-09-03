@@ -3,18 +3,32 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu } from 'lucide-react';
+import { ChevronDown, Menu } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { ThemeToggle } from './theme-toggle';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 const menuItems = [
   { name: 'Home', href: '/' },
   { name: 'Features', href: '/#features' },
   { name: 'Courses', href: '/#courses' },
   { name: 'Instructors', href: '/#instructors' },
-  { name: 'About', href: '/about' },
-  { name: 'Contact', href: '/contact' },
 ];
+
+const resourceMenuItems = [
+    { name: 'Learn', href: '/resources/learn', description: 'Acquire module knowledge' },
+    { name: 'Forum', href: '/resources/forum', description: 'Join the community' },
+    { name: 'Blog', href: '/resources/blog', description: 'Read our articles' },
+    { name: 'Downloads', href: '/resources/downloads', description: 'Get our ERP system' },
+    { name: 'Support', href: '/resources/support', description: 'Find help and resources' },
+    { name: 'Compare', href: '/resources/compare', description: 'Why we are the best choice' },
+];
+
 
 export function LandingHeader() {
   return (
@@ -36,6 +50,20 @@ export function LandingHeader() {
               {item.name}
             </Link>
           ))}
+            <DropdownMenu>
+                <DropdownMenuTrigger className="flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground">
+                    Resources <ChevronDown className="h-4 w-4" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                    {resourceMenuItems.map(item => (
+                        <DropdownMenuItem key={item.name} asChild>
+                            <Link href={item.href}>{item.name}</Link>
+                        </DropdownMenuItem>
+                    ))}
+                </DropdownMenuContent>
+            </DropdownMenu>
+            <Link href="/about" className="text-muted-foreground transition-colors hover:text-foreground">About</Link>
+            <Link href="/contact" className="text-muted-foreground transition-colors hover:text-foreground">Contact</Link>
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
@@ -65,7 +93,7 @@ export function LandingHeader() {
                             <Logo className="h-6 w-6 text-primary" />
                             <span>LangLearn</span>
                         </Link>
-                        {menuItems.map((item) => (
+                        {[...menuItems, ...resourceMenuItems].map((item) => (
                             <Link
                                 key={item.name}
                                 href={item.href}
@@ -74,6 +102,8 @@ export function LandingHeader() {
                             {item.name}
                             </Link>
                         ))}
+                         <Link href="/about" className="text-muted-foreground hover:text-foreground">About</Link>
+                         <Link href="/contact" className="text-muted-foreground hover:text-foreground">Contact</Link>
                     </nav>
                 </SheetContent>
             </Sheet>
