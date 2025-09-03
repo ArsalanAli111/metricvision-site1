@@ -39,11 +39,13 @@ export function Footer() {
     return null;
   }
 
+  const legalAndAboutLinks = [...footerMenu.aboutUs, ...footerMenu.community];
+
   return (
     <div className="w-full bg-muted/40 px-4 pb-4 sm:px-6 md:px-8">
         <footer className="mx-auto w-full max-w-screen-xl rounded-2xl border bg-card p-8 text-card-foreground shadow-sm">
-            <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-6">
-                <div className="col-span-2 space-y-4">
+            <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
+                <div className="col-span-2 space-y-4 lg:col-span-2">
                     <Link href="/" className="flex items-center gap-2 font-semibold">
                         <Logo className="h-8 w-8 text-primary" />
                         <span className="text-lg font-bold">MetricVision</span>
@@ -85,18 +87,17 @@ export function Footer() {
                         ))}
                     </ul>
                 </div>
-
-                <div className="space-y-4">
-                    <h3 className="text-sm font-semibold">About Us</h3>
-                    <ul className="space-y-2">
-                        {footerMenu.aboutUs.map(item => (
-                            <li key={item.name}><Link href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">{item.name}</Link></li>
-                        ))}
-                    </ul>
-                </div>
             </div>
-            <div className="mt-8 border-t pt-6 text-center text-sm text-muted-foreground">
-                <p>&copy; {new Date().getFullYear()} MetricVision. All rights reserved.</p>
+            
+            <div className="mt-12 border-t pt-8">
+                <div className="flex flex-wrap gap-x-6 gap-y-2">
+                    {legalAndAboutLinks.map(item => (
+                        <Link key={item.name} href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">{item.name}</Link>
+                    ))}
+                </div>
+                <div className="mt-8 text-center text-sm text-muted-foreground md:text-left">
+                    <p>&copy; {new Date().getFullYear()} MetricVision. All rights reserved.</p>
+                </div>
             </div>
         </footer>
     </div>
