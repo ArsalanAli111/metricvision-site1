@@ -66,7 +66,8 @@ const instructorsData = [
     },
 ];
 
-export default function InstructorProfilePage({ params: { instructorId } }: { params: { instructorId: string } }) {
+export default function InstructorProfilePage({ params }: { params: { instructorId: string } }) {
+    const { instructorId } = React.use(params);
     const instructor = instructorsData.find(inst => inst.id === instructorId);
 
     if (!instructor) {
