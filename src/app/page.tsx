@@ -26,7 +26,29 @@ export default function LandingPage() {
       description: 'Our AI adapts to your learning style, creating a custom curriculum to help you achieve fluency faster.',
     },
   ];
+  
+  const studentFeatures = {
+      title: 'Your Personalized Language Journey',
+      description: 'We provide all the tools you need to succeed, from interactive lessons to progress tracking.',
+      image: { src: 'https://picsum.photos/seed/student-features/800/600', hint: 'student learning' },
+      items: [
+          { icon: GraduationCap, text: 'Engaging courses and interactive lessons' },
+          { icon: Star, text: 'Track your progress and earn achievements' },
+          { icon: BarChart3, text: 'Personalized learning paths' },
+      ]
+  };
 
+  const instructorFeatures = {
+      title: 'Empowering You to Teach',
+      description: 'Build and manage your courses with our powerful, easy-to-use tools for educators.',
+      image: { src: 'https://picsum.photos/seed/instructor-features/800/600', hint: 'teacher online' },
+      items: [
+          { icon: BookUser, text: 'Create and manage your own courses' },
+          { icon: Users, text: 'Engage with students and track their progress' },
+          { icon: BarChart3, text: 'Analyze course performance' },
+      ]
+  };
+  
   const instructors = [
     { name: 'Maria Garcia', specialty: 'Spanish Grammar', avatar: 'https://picsum.photos/id/1027/200/200' },
     { name: 'Jean Dupont', specialty: 'Conversational French', avatar: 'https://picsum.photos/id/1005/200/200' },
@@ -49,27 +71,6 @@ export default function LandingPage() {
     }
   ];
 
-  const studentFeatures = {
-      title: 'Your Personalized Language Journey',
-      description: 'We provide all the tools you need to succeed, from interactive lessons to progress tracking.',
-      image: { src: 'https://picsum.photos/seed/student-features/800/600', hint: 'student learning' },
-      items: [
-          { icon: GraduationCap, text: 'Engaging courses and interactive lessons' },
-          { icon: Star, text: 'Track your progress and earn achievements' },
-          { icon: BarChart3, text: 'Personalized learning paths' },
-      ]
-  };
-
-  const instructorFeatures = {
-      title: 'Empowering You to Teach',
-      description: 'Build and manage your courses with our powerful, easy-to-use tools for educators.',
-      image: { src: 'https://picsum.photos/seed/instructor-features/800/600', hint: 'teacher online' },
-      items: [
-          { icon: BookUser, text: 'Create and manage your own courses' },
-          { icon: Users, text: 'Engage with students and track their progress' },
-          { icon: BarChart3, text: 'Analyze course performance' },
-      ]
-  };
 
   return (
     <main className="flex-1 bg-background">
@@ -166,7 +167,6 @@ export default function LandingPage() {
                 </div>
             </div>
         </section>
-
 
         {/* Screenshot Section */}
         <section id="screenshots" className="py-12 md:py-28">
