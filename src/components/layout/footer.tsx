@@ -8,26 +8,38 @@ import { Input } from '@/components/ui/input';
 import { Twitter, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { useAuth } from '@/context/auth-context';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 export function Footer() {
   const { user } = useAuth();
   const pathname = usePathname();
-  
-  // Don't render the footer on login/signup pages or internal app pages
-  const isAuthPage = ['/login', '/signup', '/access-denied'].includes(pathname);
-  const isAppPage = pathname.startsWith('/admin') || pathname.startsWith('/instructor') || pathname.startsWith('/student');
+  const [isClient, setIsClient] = useState(false);
 
-  if (isAuthPage || (user && isAppPage)) {
-      return null;
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    // Render nothing on the server to avoid mismatch on initial load
+    return null;
   }
   
-  // Only show footer on public-facing pages
-  const isPublicPage = ['/', '/contact', '/about', '/legal/privacy-policy', '/legal/terms-of-service', '/legal/refund-policy', '/legal/cookie-policy'].includes(pathname);
-  
-  if (!isPublicPage && !pathname.startsWith('/student/courses') && pathname !== '/') {
-      return null;
-  }
+  // Define pages where the footer should NOT appear
+  const hideFooterPaths = [
+    '/login',
+    '/signup',
+    '/access-denied',
+    '/admin',
+    '/instructor',
+    '/student'
+  ];
 
+  // Check if the current path starts with any of the paths to hide
+  const shouldHideFooter = hideFooterPaths.some(path => pathname.startsWith(path));
+
+  if (shouldHideFooter) {
+    return null;
+  }
 
   return (
     <div className="w-full bg-muted/40 px-4 pb-4 sm:px-6 md:px-8">
