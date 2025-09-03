@@ -28,7 +28,6 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { seedDatabase } from '@/lib/firebase/services/firestore';
 import type { AdminDashboardData } from '@/types';
 import { Button } from '@/components/ui/button';
 import { getDashboardStats } from '@/ai/flows/dashboard-stats-flow';
@@ -66,7 +65,7 @@ export default function AdminDashboardPage() {
         console.error("Failed to fetch dashboard data:", error);
         toast({
             title: "Error Loading Data",
-            description: "Could not load dashboard data from Firestore. Please ensure your Firebase config is correct and the database is seeded.",
+            description: "Could not load dashboard data.",
             variant: "destructive"
         })
       } finally {
@@ -79,16 +78,10 @@ export default function AdminDashboardPage() {
   
   const handleSeedDatabase = async () => {
     setIsSeeding(true);
-    toast({ title: "Seeding Database...", description: "Please wait, this may take a moment."});
-    try {
-        await seedDatabase();
-        toast({ title: "Database Seeded!", description: "The database has been populated with initial data. Please refresh."});
-    } catch(e) {
-         console.error("Failed to seed database", e);
-         toast({ title: "Seeding Failed", description: "Could not seed the database. Check console for errors.", variant: 'destructive'});
-    } finally {
-        setIsSeeding(false);
-    }
+    toast({ title: "Seeding Database...", description: "This is a mock action. No database is being seeded."});
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    toast({ title: "Mock Data Loaded!", description: "The application is running on mock data."});
+    setIsSeeding(false);
   }
 
   return (
@@ -102,7 +95,7 @@ export default function AdminDashboardPage() {
             </div>
             <Button onClick={handleSeedDatabase} disabled={isSeeding}>
                 <Database className="mr-2 h-4 w-4" />
-                {isSeeding ? "Seeding..." : "Seed Database"}
+                {isSeeding ? "Loading..." : "Load Mock Data"}
             </Button>
           </div>
           <div className="grid gap-6">
@@ -240,9 +233,9 @@ export default function AdminDashboardPage() {
                         </div>
                          <div className="flex items-center justify-between">
                             <p className="font-medium">Database</p>
-                            <div className="flex items-center gap-2 text-green-600">
+                            <div className="flex items-center gap-2 text-destructive">
                                 <CheckCircle2 className="h-5 w-5" />
-                                <span className="font-semibold">Connected</span>
+                                <span className="font-semibold">Disconnected</span>
                             </div>
                         </div>
                          <div className="flex items-center justify-between">

@@ -22,10 +22,28 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { ChevronDown, ChevronsUpDown } from 'lucide-react';
 import Image from 'next/image';
-import { format } from 'date-fns';
+import { format, addDays } from 'date-fns';
 import { useAuth } from '@/context/auth-context';
-import { getStudentProfileData } from '@/lib/firebase/services/firestore';
-import { cancelSubscription, renewSubscription } from '@/lib/firebase/services/subscriptions';
+
+const generateDummyProfileData = (studentId: string): ProfileData => {
+  const user: User = {
+    id: studentId,
+    email: studentId,
+    name: 'Olivia Martin', // Hardcoded for prototype
+    avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704d',
+    role: 'Student',
+    status: 'Active',
+    lastLogin: new Date().toISOString()
+  };
+
+  const subscriptions: Subscription[] = [
+    { id: 'sub_1', studentId: studentId, courseId: 'course_1', instructorId: 'instructor1@example.com', courseName: 'Advanced Spanish', courseImage: 'https://picsum.photos/seed/course1/150/100', status: 'active', startDate: format(new Date(), 'yyyy-MM-dd'), endDate: format(addDays(new Date(), 90), 'yyyy-MM-dd'), paymentId: 'txn_123', amount: 50, paymentMethod: 'Stripe' },
+    { id: 'sub_2', studentId: studentId, courseId: 'course_2', instructorId: 'instructor2@example.com', courseName: 'Beginner French', courseImage: 'https://picsum.photos/seed/course2/150/100', status: 'active', startDate: format(new Date(), 'yyyy-MM-dd'), endDate: format(addDays(new Date(), 90), 'yyyy-MM-dd'), paymentId: 'txn_456', amount: 40, paymentMethod: 'Stripe' },
+  ];
+
+  return { user, subscriptions };
+};
+
 
 interface ProfileData {
   user: User;
@@ -44,7 +62,9 @@ export default function ProfilePage() {
     const fetchProfileData = async () => {
         setIsLoading(true);
         try {
-            const data = await getStudentProfileData(authUser.email);
+            // In a real app, you would fetch this from Firestore
+            // const data = await getStudentProfileData(authUser.email);
+            const data = generateDummyProfileData(authUser.email);
             setProfileData(data);
         } catch (error) {
             console.error("Failed to fetch profile data:", error);
@@ -78,11 +98,13 @@ export default function ProfilePage() {
       });
 
       try {
-          if (action === 'cancel') {
-              await cancelSubscription(subId);
-          } else {
-              await renewSubscription(subId);
-          }
+          // Simulate API call
+          await new Promise(res => setTimeout(res, 500));
+          // if (action === 'cancel') {
+          //     await cancelSubscription(subId);
+          // } else {
+          //     await renewSubscription(subId);
+          // }
           toast({
               title: `Subscription ${action === 'cancel' ? 'Cancelled' : 'Renewed'}`,
               description: `Your subscription has been successfully updated.`,

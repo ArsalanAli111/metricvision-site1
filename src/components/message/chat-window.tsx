@@ -8,9 +8,44 @@ import { ChatHeader } from "./chat-header"
 import { ChatMessages } from "./chat-messages"
 import { MessageInput } from "./message-input"
 import { useToast } from "@/hooks/use-toast";
-import { getConversationsForUser, getMessagesForConversation, sendMessage, createConversation } from "@/lib/firebase/services/conversations";
 import type { Conversation, Message, Participant } from "@/types/messages";
 import { useAuth } from "@/context/auth-context";
+
+const dummyConversations: Conversation[] = [
+    {
+        id: 'convo_1',
+        participantEmails: ['student1@example.com', 'instructor1@example.com'],
+        participants: [
+            { email: 'student1@example.com', name: 'Olivia Martin', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704d' },
+            { email: 'instructor1@example.com', name: 'Maria Garcia', avatar: 'https://picsum.photos/id/1027/100/100' }
+        ],
+        lastMessage: 'Sure, I can help with that. What are you having trouble with?',
+        lastMessageTimestamp: new Date(Date.now() - 5 * 60 * 1000).toISOString(),
+        unreadCount: 0,
+    },
+    {
+        id: 'convo_2',
+        participantEmails: ['student1@example.com', 'instructor2@example.com'],
+        participants: [
+            { email: 'student1@example.com', name: 'Olivia Martin', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704d' },
+            { email: 'instructor2@example.com', name: 'Jean Dupont', avatar: 'https://picsum.photos/id/1005/100/100' }
+        ],
+        lastMessage: 'See you in the review session tomorrow!',
+        lastMessageTimestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+        unreadCount: 1,
+    }
+];
+
+const dummyMessages: { [key: string]: Message[] } = {
+    'convo_1': [
+        { id: 'msg1', senderId: 'student1@example.com', text: 'Hi Maria, I have a question about the subjunctive mood.', timestamp: new Date(Date.now() - 10 * 60 * 1000).toISOString() },
+        { id: 'msg2', senderId: 'instructor1@example.com', text: 'Sure, I can help with that. What are you having trouble with?', timestamp: new Date(Date.now() - 5 * 60 * 1000).toISOString() }
+    ],
+    'convo_2': [
+        { id: 'msg3', senderId: 'instructor2@example.com', text: 'See you in the review session tomorrow!', timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString() }
+    ]
+};
+
 
 export function ChatWindow() {
   const [conversations, setConversations] = React.useState<Conversation[]>([]);
@@ -27,85 +62,53 @@ export function ChatWindow() {
     if (!user) return;
     
     setIsLoadingConversations(true);
-
-    const unsubscribe = getConversationsForUser(user.email, user.role, (newConversations) => {
-        setConversations(newConversations);
-        if (isLoadingConversations) {
-            // If it's the initial load and there's no active conversation, select the first one.
-            if (!activeConversation && newConversations.length > 0) {
-                 handleSelectConversation(newConversations[0]);
-            }
+    // Simulate fetching conversations
+    setTimeout(() => {
+        // Filter conversations based on logged in user's role
+        let convos = dummyConversations;
+        if (user.role === 'Instructor') {
+            convos = dummyConversations.filter(c => c.participantEmails.includes(user.email));
+        } else if (user.role === 'Student') {
+             convos = dummyConversations.filter(c => c.participantEmails.includes(user.email));
+        }
+        
+        setConversations(convos);
+        if (convos.length > 0) {
+            handleSelectConversation(convos[0]);
         }
         setIsLoadingConversations(false);
-    }, searchQuery);
-
-    return () => unsubscribe(); // Cleanup subscription on unmount
+    }, 1000);
   }, [user, searchQuery]);
 
 
-  // Listen for messages in the active conversation
-  React.useEffect(() => {
-    if (!activeConversation) return;
-
-    // A conversation created from a search result might not have an ID yet.
-    if (!activeConversation.id) {
-        setMessages([]);
-        setIsLoadingMessages(false);
-        return;
-    }
-
-    const unsubscribe = getMessagesForConversation(activeConversation.id, (newMessages) => {
-        setMessages(newMessages);
-        setIsLoadingMessages(false);
-    });
-
-    return () => unsubscribe(); // Cleanup subscription on unmount
-
-  }, [activeConversation]);
-
-
   const handleSelectConversation = async (conversation: Conversation) => {
-    if (conversation.id) {
-        setIsLoadingMessages(true);
-        setMessages([]); // Clear old messages immediately
-        setActiveConversation(conversation);
-    } else {
-        // This is a "potential" conversation from search results.
-        // We don't have an ID yet. We set it as active, but won't fetch messages.
-        // A message will be created when the user sends the first message.
-        setActiveConversation(conversation);
-        setMessages([]);
+    setIsLoadingMessages(true);
+    setActiveConversation(conversation);
+    // Simulate fetching messages for the selected conversation
+    setTimeout(() => {
+        setMessages(dummyMessages[conversation.id] || []);
         setIsLoadingMessages(false);
-    }
+    }, 500);
   }
 
   const handleSendMessage = async (messageText: string) => {
     if (!activeConversation || !user) return;
     
-    let conversationId = activeConversation.id;
+    const newMessage: Message = {
+        id: `msg_${Date.now()}`,
+        senderId: user.email,
+        text: messageText,
+        timestamp: new Date().toISOString()
+    };
 
-    try {
-        // If the conversation has no ID, it's a new one that needs to be created.
-        if (!conversationId) {
-             const newConversationId = await createConversation(activeConversation.participants);
-             if (!newConversationId) {
-                throw new Error("Could not create new conversation.");
-             }
-             conversationId = newConversationId;
-             // Set the new ID on the active conversation to enable message listening
-             setActiveConversation(prev => prev ? { ...prev, id: newConversationId } : null);
-        }
-        
-        await sendMessage(conversationId, user.email, messageText, activeConversation.participants);
-        // The message will appear automatically due to the real-time listener.
-    } catch (error) {
-        console.error("Error sending message:", error);
-        toast({ 
-            title: "Error Sending Message",
-            description: "Could not send your message. Please try again.",
-            variant: "destructive"
-        });
-    }
+    setMessages(prev => [...prev, newMessage]);
+    setActiveConversation(prev => prev && { ...prev, lastMessage: messageText, lastMessageTimestamp: new Date().toISOString() });
+    setConversations(prev => prev.map(c => c.id === activeConversation.id ? {...c, lastMessage: messageText, lastMessageTimestamp: new Date().toISOString() } : c));
+
+    toast({ 
+        title: "Message Sent (Simulated)",
+        description: "Your message has been sent.",
+    });
   };
 
   return (

@@ -18,7 +18,6 @@ import { CreditCard, Lock, Loader2 } from 'lucide-react';
 import type { Subscription } from '@/types';
 import { addDays, format } from 'date-fns';
 import { useAuth } from '@/context/auth-context';
-import { createSubscription } from '@/lib/firebase/services/subscriptions';
 
 interface PaywallDialogProps {
   isOpen: boolean;
@@ -54,17 +53,21 @@ export function PaywallDialog({ isOpen, onOpenChange, onConfirm, courseTitle, co
     try {
         await new Promise(resolve => setTimeout(resolve, 2500));
 
-        const newSubscriptionData = {
+        const today = new Date();
+        const newSubscription: Subscription = {
+            id: `sub_${Date.now()}`,
             studentId: user.email,
             courseId: courseId,
             instructorId: instructorId,
             courseName: courseTitle,
-            courseImage: `https://picsum.photos/seed/${courseId}/150/100`, // Placeholder image
-            amount: 50, // Example amount
-            paymentMethod: 'Stripe' as const,
+            courseImage: `https://picsum.photos/seed/${courseId}/150/100`,
+            status: 'active',
+            startDate: format(today, 'yyyy-MM-dd'),
+            endDate: format(addDays(today, 90), 'yyyy-MM-dd'),
+            paymentId: `txn_${Date.now()}`,
+            amount: 50,
+            paymentMethod: 'Stripe',
         };
-
-        const newSubscription = await createSubscription(newSubscriptionData);
         
         console.log('Simulating successful payment and subscription creation for courseId:', courseId, newSubscription);
         toast({
@@ -72,7 +75,6 @@ export function PaywallDialog({ isOpen, onOpenChange, onConfirm, courseTitle, co
             description: `You now have full access to "${courseTitle}".`
         });
 
-        // Pass the new subscription data back to the course page to unlock content.
         onConfirm(newSubscription);
 
     } catch (error) {

@@ -56,7 +56,7 @@ export default function InstructorDashboardPage() {
             console.error("Failed to fetch instructor dashboard data:", error);
             toast({
                 title: "Error Loading Data",
-                description: "Could not load your dashboard data from Firestore.",
+                description: "Could not load your dashboard data.",
                 variant: "destructive"
             });
         } finally {
