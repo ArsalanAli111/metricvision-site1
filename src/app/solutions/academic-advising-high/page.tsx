@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -19,7 +20,7 @@ export default function AcademicAdvisingHighPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision is honored to be named a High Performer in Academic Advising. This distinction is based on genuine user reviews and reflects our commitment to providing a tool that advisors and students love to use. High performers are recognized for their ease of use, quality of support, and user-friendly features.
+                MetricVision LMS is honored to be named a High Performer in Academic Advising. This distinction is based on genuine user reviews and reflects our commitment to providing a tool that advisors and students love to use. High performers are recognized for their ease of use, quality of support, and user-friendly features.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Our Approach to Advising</h2>
@@ -29,7 +30,7 @@ export default function AcademicAdvisingHighPage() {
               
               <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Join the growing number of institutions that trust MetricVision for academic advising. See for yourself why our users rate us so highly.
+                Join the growing number of institutions that trust MetricVision LMS for academic advising. See for yourself why our users rate us so highly.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">

@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -20,7 +21,7 @@ export default function FaithBasedSchoolsPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision provides a tailored management solution for faith-based schools, combining powerful academic and administrative tools with features that support your community and mission. Our platform is designed to handle the specific needs of religious educational institutions.
+                MetricVision LMS provides a tailored management solution for faith-based schools, combining powerful academic and administrative tools with features that support your community and mission. Our platform is designed to handle the specific needs of religious educational institutions.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Key Features</h2>
@@ -31,9 +32,9 @@ export default function FaithBasedSchoolsPage() {
                 <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Tuition & Fee Management:</strong> Handle complex tuition agreements, scholarships, and financial aid with our flexible billing system.</span></li>
               </ul>
               
-              <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
+              <h2 className="text-xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Support your school's mission with a platform built to understand your needs. Contact us for a consultation to see how MetricVision can serve your faith-based community.
+                Support your school's mission with a platform built to understand your needs. Contact us for a consultation to see how MetricVision LMS can serve your faith-based community.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">

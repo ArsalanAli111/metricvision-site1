@@ -94,7 +94,7 @@ export default function LoginPage() {
             </div>
           <CardTitle className="text-2xl">Welcome Back</CardTitle>
           <CardDescription>
-            Enter your email below to login to your MetricVision account
+            Enter your email below to login to your MetricVision LMS account
           </CardDescription>
         </CardHeader>
         <CardContent>

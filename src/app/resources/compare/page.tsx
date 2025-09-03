@@ -1,21 +1,22 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { CheckCircle2, XCircle, Star } from 'lucide-react';
+import { CheckCircle2, XCircle } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ComparePage() {
     const comparisonData = [
-        { feature: 'Real-Time KPI Dashboards', us: true, them: true },
-        { feature: 'AI-Powered Predictive Insights', us: true, them: false },
-        { feature: 'Interactive Data Visualizations', us: true, them: true },
+        { feature: 'Real-Time Student Analytics', us: true, them: true },
+        { feature: 'AI-Powered At-Risk Student Identification', us: true, them: false },
+        { feature: 'Interactive Course & Enrollment Dashboards', us: true, them: true },
         { feature: 'Custom Report Generation', us: true, them: false },
         { feature: 'Automated Anomaly Detection', us: true, them: false },
-        { feature: 'Simple, Predictable Pricing', us: true, them: false },
-        { feature: 'Integration with 50+ Data Sources', us: true, them: true },
-        { feature: 'Dedicated Enterprise Support', us: true, them: true },
+        { feature: 'Simple, Predictable Pricing for Education', us: true, them: false },
+        { feature: 'Integration with 50+ SIS & LMS Platforms', us: true, them: true },
+        { feature: 'Dedicated Higher-Ed Support', us: true, them: true },
     ];
 
   return (
@@ -23,10 +24,10 @@ export default function ComparePage() {
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
         <div className="text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-                MetricVision vs. The Competition
+                MetricVision LMS vs. The Competition
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-                Explore the detailed comparison to discover why MetricVision is the preferred choice.
+                Explore the detailed comparison to discover why MetricVision LMS is the preferred choice for modern education.
             </p>
         </div>
 
@@ -40,8 +41,8 @@ export default function ComparePage() {
                         <TableHeader>
                             <TableRow>
                                 <TableHead className="w-[50%]">Feature</TableHead>
-                                <TableHead className="text-center">MetricVision</TableHead>
-                                <TableHead className="text-center">Other BI Tools</TableHead>
+                                <TableHead className="text-center">MetricVision LMS</TableHead>
+                                <TableHead className="text-center">Other Platforms</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -64,7 +65,7 @@ export default function ComparePage() {
 
         <div className="mt-16 text-center">
             <h2 className="text-3xl font-bold">Ready to Get Started?</h2>
-            <p className="mt-4 text-muted-foreground">Join thousands of businesses transforming their data into decisions.</p>
+            <p className="mt-4 text-muted-foreground">Join thousands of institutions transforming their data into decisions.</p>
             <Button size="lg" className="mt-6" asChild>
                 <Link href="/signup">Sign Up for Free</Link>
             </Button>

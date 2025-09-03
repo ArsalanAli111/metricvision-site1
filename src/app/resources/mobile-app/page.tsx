@@ -11,12 +11,12 @@ export default function MobileAppPage() {
         <Card className="rounded-2xl shadow-lg overflow-hidden">
             <div className="grid md:grid-cols-2 items-center">
                 <div className="p-8 md:p-12">
-                    <h1 className="text-4xl font-bold tracking-tight md:text-5xl">MetricVision on the Go</h1>
+                    <h1 className="text-4xl font-bold tracking-tight md:text-5xl">MetricVision LMS on the Go</h1>
                     <p className="mt-4 text-lg text-muted-foreground">
-                        Access your most important metrics anytime, anywhere with the MetricVision mobile app.
+                        Access your most important metrics anytime, anywhere with the MetricVision LMS mobile app.
                     </p>
                     <p className="mt-6">
-                        Stay on top of your business with our fully-featured mobile application for iOS and Android. Get real-time alerts, view dashboards, and share insights with your team, all from the palm of your hand.
+                        Stay on top of your institution's performance with our fully-featured mobile application for iOS and Android. Get real-time alerts, view dashboards, and share insights with your team, all from the palm of your hand.
                     </p>
                     <div className="mt-8 flex flex-wrap gap-4">
                         <Button size="lg" asChild><Link href="#">Download for iOS</Link></Button>

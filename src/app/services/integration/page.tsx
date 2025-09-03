@@ -18,12 +18,12 @@ export default function IntegrationPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision's Integration service simplifies the process of connecting disparate data sources. From databases and spreadsheets to third-party SaaS applications, we help you consolidate all your information into a single, cohesive dashboard for holistic analysis.
+                MetricVision LMS's Integration service simplifies the process of connecting disparate data sources. From student information systems and learning management systems to spreadsheets, we help you consolidate all your information into a single, cohesive dashboard for holistic analysis.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Details</h2>
               <p>
-                Our platform supports a wide range of native connectors, and our team can build custom integrations for your proprietary systems. We ensure data is synced reliably and securely, providing you with a real-time, accurate view of your business performance across all departments and platforms.
+                Our platform supports a wide range of native connectors, and our team can build custom integrations for your proprietary systems. We ensure data is synced reliably and securely, providing you with a real-time, accurate view of your institutional performance across all departments and platforms.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>

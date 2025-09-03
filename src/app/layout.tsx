@@ -14,8 +14,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'MetricVision',
-  description: 'AI-powered KPI dashboards and data visualization.',
+  title: 'MetricVision LMS',
+  description: 'AI-powered Learning Management System for modern education.',
 };
 
 export default function RootLayout({

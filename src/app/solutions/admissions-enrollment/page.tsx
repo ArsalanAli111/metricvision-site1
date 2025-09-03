@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -19,7 +20,7 @@ export default function AdmissionsEnrollmentPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision has been recognized as a High Performer in Admissions and Enrollment Management. This is awarded to products with high customer satisfaction scores, demonstrating that our users love the ease and efficiency our platform brings to the entire admissions lifecycle.
+                MetricVision LMS has been recognized as a High Performer in Admissions and Enrollment Management. This is awarded to products with high customer satisfaction scores, demonstrating that our users love the ease and efficiency our platform brings to the entire admissions lifecycle.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">How We Help</h2>
@@ -27,9 +28,9 @@ export default function AdmissionsEnrollmentPage() {
                 Our platform simplifies every step of the admissions process, from initial inquiry and application processing to final enrollment. With customizable application forms, automated communication workflows, and a centralized document management system, we empower admissions teams to work more efficiently and create a seamless experience for prospective students.
               </p>
               
-              <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
+              <h2 className="text-xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Transform your admissions workflow with an award-winning platform. Let us show you how MetricVision can help you reach your enrollment goals.
+                Transform your admissions workflow with an award-winning platform. Let us show you how MetricVision LMS can help you reach your enrollment goals.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">

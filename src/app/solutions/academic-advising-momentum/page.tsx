@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -19,7 +20,7 @@ export default function AcademicAdvisingMomentumPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision is proud to be named a Momentum Leader in the Academic Advising category. This award recognizes products that are on a high-growth trajectory based on user satisfaction scores, employee growth, and digital presence. It signifies that our product is innovating and making a significant impact in the market.
+                MetricVision LMS is proud to be named a Momentum Leader in the Academic Advising category. This award recognizes products that are on a high-growth trajectory based on user satisfaction scores, employee growth, and digital presence. It signifies that our product is innovating and making a significant impact in the market.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">What This Means for You</h2>
@@ -29,7 +30,7 @@ export default function AcademicAdvisingMomentumPage() {
               
               <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Experience the momentum. See why so many institutions are choosing MetricVision for their academic advising needs.
+                Experience the momentum. See why so many institutions are choosing MetricVision LMS for their academic advising needs.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">

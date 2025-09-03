@@ -1,8 +1,9 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { DownloadCloud, Github, LayoutTemplate } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { DownloadCloud, LayoutTemplate } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -25,10 +26,10 @@ export default function DownloadsPage() {
                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-6">
                         <LayoutTemplate className="h-8 w-8 text-primary" />
                     </div>
-                    <h2 className="text-3xl font-bold">Dashboard Template Pack</h2>
-                    <p className="text-muted-foreground mt-2">For Q4 2024</p>
+                    <h2 className="text-3xl font-bold">Admin Dashboard Template Pack</h2>
+                    <p className="text-muted-foreground mt-2">For Academic Year 2024-2025</p>
                     <p className="mt-4">
-                        Get a head start with our pre-built dashboard templates for Sales, Marketing, and Operations. Compatible with all major data sources. Customize them to fit your exact needs.
+                        Get a head start with our pre-built dashboard templates for Enrollment, Student Success, and Financial Aid. Compatible with all major data sources. Customize them to fit your exact needs.
                     </p>
                     <div className="mt-8 flex flex-wrap gap-4">
                         <Button size="lg"><DownloadCloud className="mr-2 h-5 w-5" /> Download Templates</Button>

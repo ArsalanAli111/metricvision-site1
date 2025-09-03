@@ -11,14 +11,14 @@ export default function ImplementationPage() {
           <CardHeader className="p-8 text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Implementation Services</h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              Seamlessly integrate MetricVision into your workflow with our expert support.
+              Seamlessly integrate MetricVision LMS into your workflow with our expert support.
             </p>
           </CardHeader>
           <CardContent className="p-8">
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                Our Implementation service ensures that MetricVision is set up, configured, and integrated perfectly within your existing technology stack. We understand that every business is unique, and our team is dedicated to providing a tailored setup experience that aligns with your specific goals and operational needs.
+                Our Implementation service ensures that MetricVision LMS is set up, configured, and integrated perfectly within your existing technology stack. We understand that every institution is unique, and our team is dedicated to providing a tailored setup experience that aligns with your specific goals and operational needs.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Details</h2>
@@ -28,7 +28,7 @@ export default function ImplementationPage() {
               
               <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Ready to get started? Contact our sales team to discuss your implementation needs and get a personalized quote. Let us handle the technical details so you can focus on what matters most: your data.
+                Ready to get started? Contact our sales team to discuss your implementation needs and get a personalized quote. Let us handle the technical details so you can focus on what matters most: your data and student success.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">

@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -20,7 +21,7 @@ export default function CollegeManagementPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision provides a flexible and powerful management system for colleges, designed to handle everything from admissions and enrollment to academic advising and workforce development tracking. Our platform helps colleges stay agile and responsive to the needs of their students and community.
+                MetricVision LMS provides a flexible and powerful management system for colleges, designed to handle everything from admissions and enrollment to academic advising and workforce development tracking. Our platform helps colleges stay agile and responsive to the needs of their students and community.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Key Features</h2>
@@ -31,9 +32,9 @@ export default function CollegeManagementPage() {
                   <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Financial & Billing Integration:</strong> Simplify fee assessment, payment plans, and financial aid management for students.</span></li>
               </ul>
 
-              <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
+              <h2 className="text-xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Discover how MetricVision can unify your college's operations. Get in touch with us to explore the features and see a live demo of our platform.
+                Discover how MetricVision LMS can unify your college's operations. Get in touch with us to explore the features and see a live demo of our platform.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">

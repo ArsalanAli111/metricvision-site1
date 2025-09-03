@@ -11,7 +11,6 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Logo } from "@/components/icons"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { ChromeIcon, GithubIcon } from "lucide-react"
 
 export default function SignupPage() {
@@ -24,7 +23,7 @@ export default function SignupPage() {
             </div>
           <CardTitle className="text-2xl">Create an account</CardTitle>
           <CardDescription>
-            Enter your information to get started with MetricVision
+            Enter your information to get started with MetricVision LMS
           </CardDescription>
         </CardHeader>
         <CardContent>

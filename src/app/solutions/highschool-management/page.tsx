@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -20,7 +21,7 @@ export default function HighschoolManagementPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision offers a dedicated solution for high schools to manage academic and administrative tasks efficiently. Our platform connects administrators, teachers, students, and parents in a single, secure environment, fostering communication and supporting student success.
+                MetricVision LMS offers a dedicated solution for high schools to manage academic and administrative tasks efficiently. Our platform connects administrators, teachers, students, and parents in a single, secure environment, fostering communication and supporting student success.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Key Features</h2>
@@ -31,9 +32,9 @@ export default function HighschoolManagementPage() {
                 <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Report Card Generation:</strong> Automatically generate and distribute custom report cards, saving hours of administrative work.</span></li>
               </ul>
               
-              <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
+              <h2 className="text-xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Modernize your high school's operations with MetricVision. Contact our team to learn more about our tailored solutions for secondary education.
+                Modernize your high school's operations with MetricVision LMS. Contact our team to learn more about our tailored solutions for secondary education.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">

@@ -1,18 +1,18 @@
+
 'use client';
 
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { MessageSquare, Rss, Search } from 'lucide-react';
-import Image from 'next/image';
+import { MessageSquare, Search } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ForumPage() {
     const forumCategories = [
-        { title: 'General Discussion', description: 'Talk about anything and everything related to data and analytics.' },
-        { title: 'Technical Support', description: 'Get help with platform issues or bugs.' },
-        { title: 'Dashboard Showcase', description: 'Share your dashboard creations and get feedback.' },
-        { title: 'Feature Requests', description: 'Suggest new features or improvements for the platform.' },
+        { title: 'General Discussion', description: 'Talk about anything related to education technology and data.' },
+        { title: 'Technical Support', description: 'Get help with platform issues or bugs from the community.' },
+        { title: 'Dashboard Showcase', description: 'Share your dashboard creations and get feedback from peers.' },
+        { title: 'Feature Requests', description: 'Suggest new features or improvements for MetricVision LMS.' },
     ];
 
   return (
@@ -23,7 +23,7 @@ export default function ForumPage() {
                 Community Forum
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-                Ask questions, share knowledge, and connect with other MetricVision users.
+                Ask questions, share knowledge, and connect with other MetricVision LMS users.
             </p>
         </div>
 

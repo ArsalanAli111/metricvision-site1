@@ -66,10 +66,10 @@ export function Footer() {
                 <div className="col-span-2 space-y-4 lg:col-span-1">
                     <Link href="/" className="flex items-center gap-2 font-semibold">
                         <Logo className="h-8 w-8 text-primary" />
-                        <span className="text-lg font-bold">MetricVision</span>
+                        <span className="text-lg font-bold">MetricVision LMS</span>
                     </Link>
                     <p className="text-sm text-muted-foreground">
-                        The AI-powered platform for KPI monitoring and data visualization.
+                        The AI-powered Learning Management System for modern education.
                     </p>
                      <div className="flex space-x-4 pt-2">
                         <Link href="#" className="text-muted-foreground hover:text-primary"><Twitter className="h-5 w-5" /></Link>
@@ -123,7 +123,7 @@ export function Footer() {
                     ))}
                 </div>
                 <div className="mt-8 text-center text-sm text-muted-foreground md:text-left">
-                    <p>&copy; {new Date().getFullYear()} MetricVision. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} MetricVision LMS. All rights reserved.</p>
                 </div>
             </div>
         </footer>

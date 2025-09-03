@@ -59,11 +59,11 @@ export default function AdminSettingsPage() {
   React.useEffect(() => {
     // Simulate fetching settings and logs from a database
     const timer = setTimeout(() => {
-      setAppName('LangLearn');
+      setAppName('MetricVision LMS');
       setMaintenanceMode(false);
-      setWelcomeSubject('Welcome to LangLearn!');
+      setWelcomeSubject('Welcome to MetricVision LMS!');
       setWelcomeBody("Hi {{name}},\n\nWelcome to the platform! We're excited to have you.");
-      setResetSubject('Reset Your LangLearn Password');
+      setResetSubject('Reset Your MetricVision LMS Password');
       setAuditLogs(generateDummyLogs());
       setIsLoading(false);
     }, 1000);

@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -20,7 +21,7 @@ export default function VocationalSchoolsPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision offers a specialized platform for vocational and trade schools that simplifies program management, student tracking, and certification. Our tools are designed to handle the unique demands of hands-on, skills-based education.
+                MetricVision LMS offers a specialized platform for vocational and trade schools that simplifies program management, student tracking, and certification. Our tools are designed to handle the unique demands of hands-on, skills-based education.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Key Features</h2>
@@ -31,9 +32,9 @@ export default function VocationalSchoolsPage() {
                   <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Compliance & Reporting:</strong> Generate reports required for accreditation and compliance with regulatory bodies.</span></li>
               </ul>
 
-              <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
+              <h2 className="text-xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Prepare your students for the workforce more effectively. Contact MetricVision to see how our platform can support your vocational training programs.
+                Prepare your students for the workforce more effectively. Contact MetricVision LMS to see how our platform can support your vocational training programs.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">

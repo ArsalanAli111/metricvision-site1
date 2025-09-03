@@ -11,12 +11,12 @@ import {
 export default function FaqPage() {
     const faqs = [
         {
-            question: "What is MetricVision?",
-            answer: "MetricVision is an AI-powered business intelligence platform that helps you track KPIs, visualize data, and gain actionable insights from your business operations."
+            question: "What is MetricVision LMS?",
+            answer: "MetricVision LMS is an AI-powered learning management and analytics platform that helps educational institutions track student progress, visualize data, and gain actionable insights to improve learning outcomes."
         },
         {
             question: "What data sources can I connect?",
-            answer: "MetricVision supports a wide range of data sources, including SQL databases (like PostgreSQL, MySQL), NoSQL databases, cloud storage (like Google Cloud Storage, AWS S3), and popular third-party applications (like Salesforce, Google Analytics, etc.)."
+            answer: "MetricVision LMS supports a wide range of data sources, including popular Student Information Systems (SIS), learning tools, SQL databases, and custom data uploads via CSV or our API."
         },
         {
             question: "Is there a free trial available?",
@@ -24,11 +24,11 @@ export default function FaqPage() {
         },
         {
             question: "How does the AI insights feature work?",
-            answer: "Our AI engine analyzes your data for trends, anomalies, and correlations that may not be immediately obvious. It can provide forecasts, identify key drivers of performance, and send smart alerts when important metrics change unexpectedly."
+            answer: "Our AI engine analyzes student and course data for trends, anomalies, and correlations that may not be immediately obvious. It can provide forecasts, identify at-risk students, and send smart alerts when important metrics change unexpectedly."
         },
          {
-            question: "Can I export my dashboards and reports?",
-            answer: "Absolutely. You can export your dashboards and reports to various formats, including PDF and CSV. You can also schedule regular email reports to be sent to stakeholders."
+            question: "Can I export dashboards and reports?",
+            answer: "Absolutely. You can export your dashboards and reports to various formats, including PDF and CSV. You can also schedule regular email reports to be sent to administrators and instructors."
         }
     ]
 
@@ -39,7 +39,7 @@ export default function FaqPage() {
           <CardHeader className="p-8 text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Frequently Asked Questions</h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              Find answers to common questions about MetricVision.
+              Find answers to common questions about MetricVision LMS.
             </p>
           </CardHeader>
           <CardContent className="p-8">

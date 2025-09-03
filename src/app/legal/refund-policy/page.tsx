@@ -13,37 +13,37 @@ export default function RefundPolicyPage() {
                 <CardContent className="p-8">
                     <div className="prose max-w-none dark:prose-invert">
                         <p>
-                            We want you to be satisfied with your purchases on LangLearn. This policy outlines the conditions under which refunds will be granted.
+                            We want you to be satisfied with your purchases on MetricVision LMS. This policy outlines the conditions under which refunds will be granted for our digital courses and subscriptions.
                         </p>
                         
                         <h2 className="text-xl font-semibold mt-6">1. Course Purchases</h2>
                         <p>
-                            [Placeholder] Detail your refund policy for one-time course purchases. A common policy is a 14-day or 30-day money-back guarantee, provided a certain percentage of the course has not been consumed.
+                            For individual course purchases, we offer a 14-day money-back guarantee. If you are not satisfied with the course, you can request a full refund within 14 days of your purchase date, provided you have not consumed more than 25% of the course content. Refund requests beyond this period or consumption level will be evaluated on a case-by-case basis.
                         </p>
 
                         <h2 className="text-xl font-semibold mt-6">2. Subscription Plans</h2>
                         <p>
-                            [Placeholder] Explain how refunds work for recurring subscription plans. Typically, subscriptions are non-refundable, but you can cancel future payments. Specify any exceptions.
+                            For recurring subscription plans (e.g., monthly or annual access), payments are non-refundable, and we do not provide refunds or credits for partially used periods. You can, however, cancel your subscription at any time from your account settings. Your access will continue until the end of your current billing cycle, and you will not be charged again.
                         </p>
 
                         <h2 className="text-xl font-semibold mt-6">3. How to Request a Refund</h2>
                         <p>
-                            [Placeholder] Provide clear, step-by-step instructions for users on how to request a refund. This should include contacting customer support through a specific email or support form and what information they need to provide.
+                            To request a refund for an eligible course purchase, please contact our support team at admin@metricvision.com within the 14-day window. Please include your order number and the reason for your request. Our team will review your request and process it accordingly.
                         </p>
 
                         <h2 className="text-xl font-semibold mt-6">4. Processing Time</h2>
                         <p>
-                            [Placeholder] Inform users how long it typically takes to process a refund request and for the funds to appear in their account.
+                            Once a refund is approved, it is processed within 5-7 business days. The funds will be returned to your original payment method. Please note that it may take additional time for your financial institution to reflect the transaction.
                         </p>
                         
                         <h2 className="text-xl font-semibold mt-6">5. Policy Exceptions</h2>
                         <p>
-                            [Placeholder] List any situations where a refund will not be granted, such as cases of fraud, abuse of the refund policy, or after a certain amount of course content has been accessed.
+                            We reserve the right to refuse a refund if we detect abuse of our refund policy, such as repeated refunds for different courses, or if there is evidence of fraud.
                         </p>
                         
                         <h2 className="text-xl font-semibold mt-6">Contact Us</h2>
                         <p>
-                            For any questions about our Refund Policy, please contact us at [support@langlearn.com].
+                            For any questions about our Refund Policy, please contact us at admin@metricvision.com.
                         </p>
                     </div>
                 </CardContent>

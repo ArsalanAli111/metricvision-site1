@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -20,7 +21,7 @@ export default function K12SchoolsPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision delivers a comprehensive, integrated solution for K-12 schools and districts. Our platform centralizes student information, classroom management, and parent communication, creating a cohesive digital ecosystem that supports the entire educational community.
+                MetricVision LMS delivers a comprehensive, integrated solution for K-12 schools and districts. Our platform centralizes student information, classroom management, and parent communication, creating a cohesive digital ecosystem that supports the entire educational community.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Key Features</h2>
@@ -31,9 +32,9 @@ export default function K12SchoolsPage() {
                 <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Flexible Scheduling Engine:</strong> Build and manage complex master schedules for elementary, middle, and high schools.</span></li>
               </ul>
               
-              <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
+              <h2 className="text-xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Bring your school or district together with a unified platform. Contact us to learn how MetricVision can enhance efficiency and student engagement.
+                Bring your school or district together with a unified platform. Contact us to learn how MetricVision LMS can enhance efficiency and student engagement.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">

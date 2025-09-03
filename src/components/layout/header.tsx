@@ -10,15 +10,11 @@ import {
   LayoutDashboard,
   Calendar,
   MessageSquare,
-  LifeBuoy,
-  Bell,
 } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { SearchDialog } from './search-dialog';
 import { NotificationsDropdown } from './notifications-dropdown';
 import { UserDropdown } from './user-dropdown';
-import { useAuth } from '@/context/auth-context';
-import { usePathname } from 'next/navigation';
 
 const studentMenuItems = [
   { name: 'Dashboard', href: '/student/dashboard', icon: LayoutDashboard },
@@ -29,16 +25,13 @@ const studentMenuItems = [
 
 
 export function Header() {
-  const { user } = useAuth();
-  const pathname = usePathname();
-
   return (
     <div className="w-full px-4 pt-4 sm:px-6 md:px-8">
       <header className="sticky top-4 z-30 mx-auto flex h-16 w-full max-w-screen-xl items-center gap-4 rounded-2xl border bg-card px-4 shadow-sm md:px-6">
         <Link href="/student/dashboard" className="mr-4 flex items-center gap-2 font-semibold">
           <Logo className="h-8 w-8 text-primary" />
           <span className="hidden text-lg font-bold md:inline-block">
-            LangLearn
+            MetricVision LMS
           </span>
         </Link>
         <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
@@ -74,8 +67,8 @@ export function Header() {
                 href="/student/dashboard"
                 className="flex items-center gap-2 text-lg font-semibold"
               >
-                <Logo className="h-6 w-6" />
-                <span className="sr-only">LangLearn</span>
+                <Logo className="h-6 w-6 text-primary" />
+                <span className="font-bold">MetricVision LMS</span>
               </Link>
               {studentMenuItems.map((item) => (
                 <Link

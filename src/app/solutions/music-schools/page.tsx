@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -20,7 +21,7 @@ export default function MusicSchoolsPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision provides music and performing arts schools with a dedicated platform to manage private lessons, group classes, scheduling, and billing. Our software simplifies the unique administrative challenges of music education so you can focus on teaching.
+                MetricVision LMS provides music and performing arts schools with a dedicated platform to manage private lessons, group classes, scheduling, and billing. Our software simplifies the unique administrative challenges of music education so you can focus on teaching.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Key Features</h2>
@@ -31,9 +32,9 @@ export default function MusicSchoolsPage() {
                   <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Teacher & Room Management:</strong> Assign teachers to students and classes, and manage room bookings to avoid conflicts.</span></li>
               </ul>
               
-              <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
+              <h2 className="text-xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Conduct your school's operations flawlessly. Contact us to learn how MetricVision can orchestrate your success.
+                Conduct your school's operations flawlessly. Contact us to learn how MetricVision LMS can orchestrate your success.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">

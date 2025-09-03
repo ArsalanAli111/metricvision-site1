@@ -1,7 +1,8 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { GraduationCap, Lightbulb, Zap } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -31,7 +32,7 @@ export default function LearnPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
                 <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-                    Learn MetricVision
+                    Learn MetricVision LMS
                 </h1>
                 <p className="mt-4 text-lg text-muted-foreground">
                     Acquire key knowledge of our platform features and modules to get the most out of your data.

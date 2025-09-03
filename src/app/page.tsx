@@ -5,7 +5,7 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { ArrowRight, Video, Users, GraduationCap, Star, BookUser, BarChart3, LineChart, Activity, Cpu } from 'lucide-react';
+import { ArrowRight, Video, Users, GraduationCap, Star, BookUser, BarChart3 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -43,18 +43,18 @@ export default function LandingPage() {
   ];
 
   const instructors = [
-      { id: 'maria-garcia', name: 'Maria Garcia', specialty: 'Spanish Grammar Expert', avatar: 'https://i.pravatar.cc/150?u=maria', bgImage: 'https://picsum.photos/seed/person1/400/500', imageHint: 'woman smiling' },
-      { id: 'jean-dupont', name: 'Jean Dupont', specialty: 'Conversational French Pro', avatar: 'https://i.pravatar.cc/150?u=jean', bgImage: 'https://picsum.photos/seed/person2/400/500', imageHint: 'man professional' },
-      { id: 'klaus-mueller', name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://i.pravatar.cc/150?u=klaus', bgImage: 'https://picsum.photos/seed/person3/400/500', imageHint: 'man portrait' },
-      { id: 'yuki-tanaka', name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://i.pravatar.cc/150?u=yuki', bgImage: 'https://picsum.photos/seed/person4/400/500', imageHint: 'woman teacher' },
-      { id: 'giulia-rossi', name: 'Giulia Rossi', specialty: 'Italian Culture Expert', avatar: 'https://i.pravatar.cc/150?u=giulia', bgImage: 'https://picsum.photos/seed/person5/400/500', imageHint: 'woman professional' },
-  ]
+      { id: 'maria-garcia', name: 'Maria Garcia', specialty: 'Spanish Grammar Expert', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704d', bgImage: 'https://picsum.photos/seed/portrait1/400/500', imageHint: 'woman smiling' },
+      { id: 'jean-dupont', name: 'Jean Dupont', specialty: 'Conversational French Pro', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704e', bgImage: 'https://picsum.photos/seed/portrait2/400/500', imageHint: 'man professional' },
+      { id: 'klaus-mueller', name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704f', bgImage: 'https://picsum.photos/seed/portrait3/400/500', imageHint: 'man portrait' },
+      { id: 'yuki-tanaka', name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704a', bgImage: 'https://picsum.photos/seed/portrait4/400/500', imageHint: 'woman teacher' },
+      { id: 'giulia-rossi', name: 'Giulia Rossi', specialty: 'Italian Culture Expert', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704b', bgImage: 'https://picsum.photos/seed/portrait5/400/500', imageHint: 'woman professional' },
+  ];
 
   const testimonials = [
     {
       name: 'Johnathan Doe',
       title: 'Spanish Student',
-      quote: 'MetricVision has completely transformed how I learn languages. The interactive lessons make it fun, and I can practice with native speakers anytime. Highly recommended!',
+      quote: 'MetricVision LMS has completely transformed how I learn languages. The interactive lessons make it fun, and I can practice with native speakers anytime. Highly recommended!',
       avatar: 'https://i.pravatar.cc/150?u=johnathan'
     },
     {
@@ -66,7 +66,7 @@ export default function LandingPage() {
     {
       name: 'Sarah Lee',
       title: 'German Student',
-      quote: "The personalized learning path helped me focus on my weak areas. I've progressed faster with MetricVision than any other app I've tried.",
+      quote: "The personalized learning path helped me focus on my weak areas. I've progressed faster with MetricVision LMS than any other app I've tried.",
       avatar: 'https://i.pravatar.cc/150?u=sarah'
     },
     {
@@ -97,7 +97,7 @@ export default function LandingPage() {
         <section id="home" className="grid items-center gap-8 py-12 md:py-28 lg:grid-cols-2 lg:gap-16">
           <div className="space-y-6 text-center lg:text-left">
             <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl">
-              Unlock a World of Languages with <span className="text-primary">MetricVision</span>
+              Unlock a World of Languages with <span className="text-primary">MetricVision LMS</span>
             </h1>
             <p className="text-lg text-muted-foreground md:text-xl">
               Interactive courses, expert instructors, and a vibrant community to guide you to fluency. Start your language journey today.
@@ -107,7 +107,7 @@ export default function LandingPage() {
                 <Link href="/signup">Get Started</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-full">
-                <Link href="#features">Learn More</Link>
+                <Link href="/#features">Learn More</Link>
               </Button>
             </div>
           </div>

@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -19,15 +20,15 @@ export default function G2HighPerformerPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision is proud to be recognized as a High Performer on G2, the world's leading business software review platform. This award is based directly on feedback from our customers, highlighting our high customer satisfaction scores and strong market presence.
+                MetricVision LMS is proud to be recognized as a High Performer on G2, the world's leading business software review platform. This award is based directly on feedback from our customers, highlighting our high customer satisfaction scores and strong market presence.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Why This Matters</h2>
               <p>
-                The G2 High Performer badge is not just an award; it's a testament to the value our customers find in our platform. It reflects our commitment to providing not only a powerful product but also exceptional customer support and a user-friendly experience. When you choose MetricVision, you're choosing a partner trusted by your peers.
+                The G2 High Performer badge is not just an award; it's a testament to the value our customers find in our platform. It reflects our commitment to providing not only a powerful product but also exceptional customer support and a user-friendly experience. When you choose MetricVision LMS, you're choosing a partner trusted by your peers.
               </p>
               
-              <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
+              <h2 className="text-xl font-semibold mt-8">Call to Action</h2>
               <p>
                 See what our users are saying about us on G2 and discover why we are a top-rated solution in educational technology.
               </p>

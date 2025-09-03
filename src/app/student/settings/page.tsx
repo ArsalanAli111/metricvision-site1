@@ -146,7 +146,7 @@ export default function SettingsPage() {
         <div className="mx-auto w-full max-w-screen-lg">
           <div className="mb-8">
             <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
-            <p className="text-lg text-muted-foreground">Customize your application experience.</p>
+            <p className="text-lg text-muted-foreground">Customize your MetricVision LMS experience.</p>
           </div>
           <Tabs defaultValue="notifications" className="w-full">
              <TabsList className="grid w-full grid-cols-3">

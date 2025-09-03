@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -20,7 +21,7 @@ export default function PreschoolPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision provides preschools, daycares, and early learning centers with an easy-to-use platform for managing daily operations and parent communication. Keep parents connected and simplify your administrative tasks with our intuitive tools.
+                MetricVision LMS provides preschools, daycares, and early learning centers with an easy-to-use platform for managing daily operations and parent communication. Keep parents connected and simplify your administrative tasks with our intuitive tools.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Key Features</h2>
@@ -31,9 +32,9 @@ export default function PreschoolPage() {
                   <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Enrollment & Waitlist Management:</strong> Manage inquiries, applications, and waitlists from a single, organized dashboard.</span></li>
               </ul>
               
-              <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
+              <h2 className="text-xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Spend more time with the children and less on paperwork. Find out how MetricVision can support your preschool by scheduling a friendly demo with our team.
+                Spend more time with the children and less on paperwork. Find out how MetricVision LMS can support your preschool by scheduling a friendly demo with our team.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">

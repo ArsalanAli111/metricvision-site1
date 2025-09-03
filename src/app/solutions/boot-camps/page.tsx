@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -20,7 +21,7 @@ export default function BootCampsPage() {
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                MetricVision is perfectly suited for the fast-paced environment of coding boot camps, summer schools, and other intensive training programs. Our platform simplifies lead management, admissions, billing, and student communication, allowing you to focus on delivering a high-impact learning experience.
+                MetricVision LMS is perfectly suited for the fast-paced environment of coding boot camps, summer schools, and other intensive training programs. Our platform simplifies lead management, admissions, billing, and student communication, allowing you to focus on delivering a high-impact learning experience.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Key Features</h2>
@@ -31,9 +32,9 @@ export default function BootCampsPage() {
                   <li className="flex items-start gap-3"><CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" /><span><strong>Student Progress Tracking:</strong> Monitor student performance on projects and assessments to provide timely feedback.</span></li>
               </ul>
               
-              <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>
+              <h2 className="text-xl font-semibold mt-8">Call to Action</h2>
               <p>
-                Streamline your boot camp's operations from end to end. Contact us to see how MetricVision can help you scale your programs efficiently.
+                Streamline your boot camp's operations from end to end. Contact us to see how MetricVision LMS can help you scale your programs efficiently.
               </p>
               <div className="mt-6 text-center">
                 <Button asChild size="lg">

@@ -11,24 +11,24 @@ export default function DocumentationPage() {
           <CardHeader className="p-8 text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Documentation</h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              Your comprehensive guide to using MetricVision.
+              Your comprehensive guide to using MetricVision LMS.
             </p>
           </CardHeader>
           <CardContent className="p-8">
             <div className="prose max-w-none dark:prose-invert">
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                Welcome to the official MetricVision documentation. Here you will find detailed information about every aspect of our platform, from initial setup and data integration to advanced features like AI-powered insights and custom report building.
+                Welcome to the official MetricVision LMS documentation. Here you will find detailed information about every aspect of our platform, from initial setup and data integration to advanced features like AI-powered insights and custom report building.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">Getting Started</h2>
               <p>
-                If you're new to MetricVision, we recommend starting with our "Getting Started" guide. It provides a step-by-step walkthrough of setting up your account, connecting your first data source, and creating your first dashboard.
+                If you're new to MetricVision LMS, we recommend starting with our "Getting Started" guide. It provides a step-by-step walkthrough of setting up your account, connecting your first data source, and creating your first dashboard.
               </p>
               
               <h2 className="text-2xl font-semibold mt-8">API Reference</h2>
               <p>
-                For developers, our API Reference provides comprehensive details on all available endpoints, allowing you to programmatically interact with MetricVision to manage users, dashboards, and data.
+                For developers, our API Reference provides comprehensive details on all available endpoints, allowing you to programmatically interact with MetricVision LMS to manage users, dashboards, and data.
               </p>
 
               <h2 className="text-2xl font-semibold mt-8">Call to Action</h2>

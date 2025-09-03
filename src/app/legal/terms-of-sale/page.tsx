@@ -13,27 +13,27 @@ export default function TermsOfSalePage() {
                 <CardContent className="p-8">
                     <div className="prose max-w-none dark:prose-invert">
                         <p>
-                           These General Terms of Sale govern the purchase of services and subscriptions from MetricVision. By making a purchase, you agree to be bound by these terms.
+                           These General Terms of Sale govern the purchase of services and subscriptions from MetricVision LMS. By making a purchase, you agree to be bound by these terms.
                         </p>
                         
                         <h2 className="text-xl font-semibold mt-6">1. Services and Subscriptions</h2>
                         <p>
-                            [Placeholder] Detail the different types of services and subscription plans available for purchase. Specify the scope, duration, and features included in each.
+                            MetricVision LMS offers various digital products, including individual course access and recurring subscription plans. The specific scope, duration, and features of each service are detailed on the respective course or subscription page at the time of purchase.
                         </p>
 
                         <h2 className="text-xl font-semibold mt-6">2. Pricing and Payment</h2>
                         <p>
-                            [Placeholder] All prices are listed in USD unless otherwise stated. We accept payment via credit card and other methods as listed on the checkout page. Subscriptions will be billed on a recurring basis (monthly or annually) until cancelled.
+                            All prices are listed in USD unless otherwise stated. We accept payment via credit card and other methods as listed on the checkout page. By providing a payment method, you represent and warrant that you are authorized to use the designated payment method. Subscriptions will be billed on a recurring basis (e.g., monthly or annually) until cancelled.
                         </p>
 
                         <h2 className="text-xl font-semibold mt-6">3. Cancellation and Refunds</h2>
                         <p>
-                            [Placeholder] You may cancel your subscription at any time through your account settings. For information on eligibility for refunds, please refer to our dedicated <a href="/legal/refund-policy">Refund Policy</a>.
+                            You may cancel your subscription at any time through your account settings to prevent future charges. For information on eligibility for refunds on past purchases, please refer to our dedicated <a href="/legal/refund-policy">Refund Policy</a>.
                         </p>
 
                         <h2 className="text-xl font-semibold mt-6">4. Taxes</h2>
                         <p>
-                            [Placeholder] All fees are exclusive of any applicable taxes, levies, or duties imposed by taxing authorities, and you shall be responsible for payment of all such taxes, levies, or duties.
+                            All fees are exclusive of any applicable taxes, levies, or duties imposed by taxing authorities. You are responsible for the payment of all such taxes, levies, or duties, excluding only United States (federal or state) taxes based solely on MetricVision LMS's income.
                         </p>
                     </div>
                 </CardContent>

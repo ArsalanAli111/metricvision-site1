@@ -12,19 +12,19 @@ export default function WhatWeDoPage() {
           <CardHeader className="p-8 text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">What We Do</h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              We empower organizations to make smarter decisions through data.
+              We empower educational institutions to make smarter decisions through data.
             </p>
           </CardHeader>
           <CardContent className="p-8">
             <div className="prose max-w-none dark:prose-invert">
               <p>
-                At MetricVision, our core mission is to democratize data analytics. We provide an intuitive, powerful, and accessible platform that enables businesses of all sizes to transform raw data into clear, actionable insights. We believe that everyone in an organization, from the C-suite to the front-line teams, can benefit from being more data-informed.
+                At MetricVision LMS, our core mission is to democratize education analytics. We provide an intuitive, powerful, and accessible platform that enables schools and universities of all sizes to transform raw data into clear, actionable insights. We believe that everyone in an organization, from the administration to the front-line faculty, can benefit from being more data-informed.
               </p>
               
               <div className="grid md:grid-cols-3 gap-8 my-12 text-center not-prose">
-                <div className="flex flex-col items-center"><div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4"><LineChart className="h-8 w-8 text-primary" /></div><h3 className="text-xl font-semibold">Data Visualization</h3><p className="text-muted-foreground">We turn complex datasets into beautiful, interactive charts and dashboards.</p></div>
-                <div className="flex flex-col items-center"><div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4"><Cpu className="h-8 w-8 text-primary" /></div><h3 className="text-xl font-semibold">AI-Powered Insights</h3><p className="text-muted-foreground">Our AI engine uncovers trends, anomalies, and forecasts that you might miss.</p></div>
-                <div className="flex flex-col items-center"><div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4"><Users className="h-8 w-8 text-primary" /></div><h3 className="text-xl font-semibold">Team Collaboration</h3><p className="text-muted-foreground">We facilitate data sharing and collaborative decision-making across your organization.</p></div>
+                <div className="flex flex-col items-center"><div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4"><LineChart className="h-8 w-8 text-primary" /></div><h3 className="text-xl font-semibold">Data Visualization</h3><p className="text-muted-foreground">We turn complex student and institutional datasets into beautiful, interactive charts and dashboards.</p></div>
+                <div className="flex flex-col items-center"><div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4"><Cpu className="h-8 w-8 text-primary" /></div><h3 className="text-xl font-semibold">AI-Powered Insights</h3><p className="text-muted-foreground">Our AI engine uncovers trends, student risk factors, and forecasts that you might miss.</p></div>
+                <div className="flex flex-col items-center"><div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4"><Users className="h-8 w-8 text-primary" /></div><h3 className="text-xl font-semibold">Team Collaboration</h3><p className="text-muted-foreground">We facilitate data sharing and collaborative decision-making across your institution.</p></div>
               </div>
 
               <h2 className="text-2xl font-semibold mt-8">Our Approach</h2>

@@ -8,7 +8,7 @@ export default function ReleaseNotesPage() {
             version: 'v2.1.0',
             date: 'October 25, 2024',
             notes: [
-                { type: 'New', text: 'Introduced AI-powered forecasting for all time-series charts.' },
+                { type: 'New', text: 'Introduced AI-powered forecasting for student enrollment and retention.' },
                 { type: 'Improved', text: 'Dashboard loading times have been improved by up to 30%.' },
                 { type: 'Fixed', text: 'Resolved a bug where scheduled email reports would sometimes fail to send.' }
             ]
@@ -17,7 +17,7 @@ export default function ReleaseNotesPage() {
             version: 'v2.0.5',
             date: 'October 10, 2024',
             notes: [
-                { type: 'New', text: 'Added a new Salesforce connector for seamless data integration.' },
+                { type: 'New', text: 'Added a new Canvas LMS connector for seamless data integration.' },
                 { type: 'Improved', text: 'Enhanced the UI for creating and customizing dashboard widgets.' },
                 { type: 'Fixed', text: 'Fixed an issue with date range filters not applying correctly on shared dashboards.' }
             ]
@@ -31,7 +31,7 @@ export default function ReleaseNotesPage() {
           <CardHeader className="p-8 text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Release Notes</h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              See what's new, improved, and fixed in MetricVision.
+              See what's new, improved, and fixed in MetricVision LMS.
             </p>
           </CardHeader>
           <CardContent className="p-8">

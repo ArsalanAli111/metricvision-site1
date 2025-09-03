@@ -15,7 +15,7 @@ export default function CareerPage() {
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
         <Card className="rounded-2xl shadow-lg">
           <CardHeader className="p-8 text-center">
-            <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Careers at MetricVision</h1>
+            <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Careers at MetricVision LMS</h1>
             <p className="mt-4 text-lg text-muted-foreground">
               Join our mission to help the world make better decisions with data.
             </p>

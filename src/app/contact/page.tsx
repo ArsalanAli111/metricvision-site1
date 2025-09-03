@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -44,7 +45,7 @@ export default function ContactPage() {
               Contact Us
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              We&apos;d love to hear from you. Get in touch with the MetricVision team.
+              We&apos;d love to hear from you. Get in touch with the MetricVision LMS team.
             </p>
           </div>
 
@@ -122,7 +123,7 @@ export default function ContactPage() {
                             </div>
                             <div>
                                 <p className="font-semibold">Email Us</p>
-                                <p className="text-muted-foreground">support@metricvision.com</p>
+                                <p className="text-muted-foreground">admin@metricvision.com</p>
                             </div>
                         </div>
                          <div className="flex items-center gap-4">
