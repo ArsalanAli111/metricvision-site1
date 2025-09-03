@@ -44,9 +44,9 @@ export default function LandingPage() {
 
   return (
     <main className="flex-1 bg-background">
-      <div className="container mx-auto px-4 py-12 md:py-20">
+      <div className="container mx-auto px-4">
         {/* Hero Section */}
-        <section id="home" className="grid items-center gap-8 md:grid-cols-2 lg:gap-16">
+        <section id="home" className="grid items-center gap-8 py-12 md:py-20 lg:grid-cols-2 lg:gap-16">
           <div className="space-y-6 text-center md:text-left">
             <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl">
               Visualize Your Success with <span className="text-primary">MetricVision</span>
@@ -76,7 +76,7 @@ export default function LandingPage() {
         </section>
 
         {/* Features Section */}
-        <section id="features" className="py-20 md:py-28">
+        <section id="features" className="py-12 md:py-28">
           <div className="text-center">
             <h2 className="text-3xl font-bold md:text-4xl">Everything You Need to Succeed</h2>
             <p className="mt-4 text-lg text-muted-foreground">Powerful features to help you monitor and grow your business.</p>
@@ -95,14 +95,13 @@ export default function LandingPage() {
         </section>
 
         {/* Screenshot Section */}
-        <section id="screenshots" className="py-20 text-center md:py-28">
+        <section id="screenshots" className="py-12 text-center md:py-28">
           <h2 className="text-3xl font-bold md:text-4xl">See MetricVision in Action</h2>
           <p className="mt-4 text-lg text-muted-foreground">
             A glimpse into our clean, intuitive, and powerful interface.
           </p>
           <div className="relative mt-12">
-            <div className="pointer-events-none absolute inset-0 rounded-2xl border-4 border-primary/20"></div>
-            <div className="rounded-2xl border-8 border-background shadow-2xl">
+            <div className="rounded-2xl border-8 border-muted bg-muted shadow-2xl">
               <Image
                 src="https://picsum.photos/seed/interface/1600/900"
                 alt="App Interface"
@@ -116,7 +115,7 @@ export default function LandingPage() {
         </section>
         
         {/* Pricing Section */}
-        <section id="pricing" className="py-20 md:py-28">
+        <section id="pricing" className="py-12 md:py-28">
           <div className="text-center">
             <h2 className="text-3xl font-bold md:text-4xl">Simple, Transparent Pricing</h2>
             <p className="mt-4 text-lg text-muted-foreground">Choose the plan that's right for you.</p>
@@ -140,7 +139,7 @@ export default function LandingPage() {
                     <Button className="w-full" variant="outline">Choose Plan</Button>
                 </CardFooter>
             </Card>
-             <Card className="flex flex-col rounded-2xl shadow-2xl border-2 border-primary">
+             <Card className="flex flex-col rounded-2xl border-2 border-primary shadow-2xl">
                 <CardHeader className="text-center">
                     <CardTitle className="text-2xl">Pro</CardTitle>
                     <CardDescription>For growing businesses that need more power and customization.</CardDescription>
@@ -180,7 +179,7 @@ export default function LandingPage() {
         </section>
 
         {/* Testimonials Section */}
-        <section id="contact" className="py-20 md:py-28">
+        <section id="contact" className="py-12 md:py-28">
             <div className="text-center">
                 <h2 className="text-3xl font-bold md:text-4xl">Loved by Teams Everywhere</h2>
                 <p className="mt-4 text-lg text-muted-foreground">Don't just take our word for it. Here's what our customers are saying.</p>
@@ -211,3 +210,5 @@ export default function LandingPage() {
     </main>
   );
 }
+
+    
