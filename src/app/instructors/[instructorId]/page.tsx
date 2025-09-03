@@ -106,7 +106,8 @@ const instructorsData = [
 const ITEMS_PER_PAGE = 6;
 
 export default function InstructorProfilePage({ params }: { params: { instructorId: string } }) {
-    const { instructorId } = React.use(params);
+    const p = React.use(params);
+    const { instructorId } = p;
     const [currentPage, setCurrentPage] = React.useState(1);
 
     const instructor = instructorsData.find(inst => inst.id === instructorId);
@@ -123,11 +124,11 @@ export default function InstructorProfilePage({ params }: { params: { instructor
 
     return (
         <main className="flex-1 bg-muted/40">
-            <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
+            <div className="container mx-auto max-w-screen-lg px-4 py-16 md:py-24">
                 {/* Instructor Profile Header */}
-                <Card className="mb-12 overflow-hidden rounded-2xl shadow-lg">
+                <Card className="mb-16 overflow-hidden rounded-2xl shadow-lg">
                     <CardContent className="p-8">
-                        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+                        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-3">
                             {/* Left Column: Photo and Contact */}
                             <div className="flex flex-col items-center text-center md:items-start md:text-left">
                                 <Avatar className="h-40 w-40 border-4 border-background shadow-lg">
@@ -136,10 +137,10 @@ export default function InstructorProfilePage({ params }: { params: { instructor
                                 </Avatar>
                                 <div className="mt-6 w-full space-y-3">
                                     <h3 className="text-lg font-semibold border-b pb-2">Contact Info</h3>
-                                    <a href={`mailto:${instructor.email}`} className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary">
+                                    <a href={`mailto:${instructor.email}`} className="flex items-center justify-center gap-3 text-sm text-muted-foreground hover:text-primary md:justify-start">
                                         <Mail className="h-4 w-4" /> <span>{instructor.email}</span>
                                     </a>
-                                     <a href={`tel:${instructor.phone}`} className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary">
+                                     <a href={`tel:${instructor.phone}`} className="flex items-center justify-center gap-3 text-sm text-muted-foreground hover:text-primary md:justify-start">
                                         <Phone className="h-4 w-4" /> <span>{instructor.phone}</span>
                                     </a>
                                     <div className="flex justify-center md:justify-start pt-2 gap-4">
@@ -150,7 +151,7 @@ export default function InstructorProfilePage({ params }: { params: { instructor
                             </div>
                             
                             {/* Right Column: Bio */}
-                            <div className="md:col-span-2">
+                            <div className="md:col-span-2 text-center md:text-left">
                                 <h1 className="text-4xl font-bold tracking-tight">{instructor.name}</h1>
                                 <p className="mt-2 text-xl font-medium text-primary">{instructor.specialty}</p>
                                 <p className="mt-6 text-muted-foreground">{instructor.bio}</p>
@@ -161,7 +162,7 @@ export default function InstructorProfilePage({ params }: { params: { instructor
 
                 {/* Courses by Instructor Section */}
                 <div>
-                    <h2 className="text-3xl font-bold mb-8">Courses by {instructor.name}</h2>
+                    <h2 className="text-center text-3xl font-bold mb-12">Courses by {instructor.name}</h2>
                     <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                         {paginatedCourses.map((course) => (
                             <Card key={course.id} className="flex flex-col overflow-hidden rounded-2xl shadow-lg transition-all hover:scale-105 hover:shadow-xl">
@@ -233,5 +234,4 @@ export default function InstructorProfilePage({ params }: { params: { instructor
             </div>
         </main>
     );
-
-    
+}
