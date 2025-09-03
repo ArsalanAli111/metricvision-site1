@@ -38,8 +38,15 @@ export function Footer() {
   if (shouldHideFooter) {
     return null;
   }
-
-  const policyLinks = [
+  
+  // Explicitly define which links go into the vertical section
+  const verticalLinks = [
+    { name: 'About Us', href: '/about' },
+    { name: 'What We Do', href: '/about/what-we-do' },
+    { name: 'In The News', href: '/about/in-the-news' },
+    { name: 'Events', href: '/about/events' },
+    { name: 'Career', href: '/about/career' },
+    { name: 'Corporate', href: '/about/corporate' },
     { name: 'Terms Of Sale', href: '/legal/terms-of-sale' },
     { name: 'Return & Refund', href: '/legal/refund-policy' },
     { name: 'Privacy Policy', href: '/legal/privacy-policy' },
@@ -47,8 +54,6 @@ export function Footer() {
     { name: 'Legal', href: '/legal/terms-of-service' },
     { name: 'Open Source Licensing', href: '/community/licensing' },
   ];
-
-  const aboutLinks = footerMenu.aboutUs.filter(link => !policyLinks.some(p => p.name.includes(link.name.replace(' Demystified', ''))));
 
 
   return (
@@ -90,9 +95,9 @@ export function Footer() {
                 </div>
 
                 <div className="space-y-4">
-                    <h3 className="text-sm font-semibold">About</h3>
+                    <h3 className="text-sm font-semibold">Resources</h3>
                     <ul className="space-y-2">
-                        {aboutLinks.map(item => (
+                         {footerMenu.resources.map(item => (
                             <li key={item.name}><Link href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">{item.name}</Link></li>
                         ))}
                     </ul>
@@ -100,8 +105,8 @@ export function Footer() {
             </div>
             
             <div className="mt-12 border-t pt-8">
-                <div className="flex flex-wrap gap-x-6 gap-y-2">
-                    {policyLinks.map(item => (
+                <div className="flex flex-col items-start gap-2">
+                    {verticalLinks.map(item => (
                         <Link key={item.name} href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">{item.name}</Link>
                     ))}
                 </div>
