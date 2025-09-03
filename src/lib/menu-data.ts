@@ -1,7 +1,6 @@
 
 export const menuItems = [
   { name: 'Home', href: '/' },
-  { name: 'Features', href: '/#features' },
 ];
 
 export const solutionMenuItems = {
