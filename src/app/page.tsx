@@ -3,7 +3,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, CheckCircle, BarChart, Users, Star, BrainCircuit } from 'lucide-react';
+import { ArrowRight, CheckCircle, BarChart, Users, BrainCircuit } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -211,5 +211,3 @@ export default function LandingPage() {
     </main>
   );
 }
-
-    
