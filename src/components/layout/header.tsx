@@ -27,14 +27,14 @@ const studentMenuItems = [
 export function Header() {
   return (
     <div className="w-full px-4 pt-4 sm:px-6 md:px-8">
-      <header className="sticky top-4 z-30 mx-auto flex h-16 w-full max-w-screen-xl items-center gap-4 rounded-2xl border bg-card px-4 shadow-sm md:px-6">
-        <Link href="/student/dashboard" className="mr-4 flex items-center gap-2 font-semibold">
+      <header className="sticky top-4 z-30 mx-auto flex h-16 w-full max-w-screen-xl items-center justify-between gap-4 rounded-2xl border bg-card px-4 shadow-sm md:px-6">
+        <Link href="/student/dashboard" className="flex items-center gap-2 font-semibold">
           <Logo className="h-8 w-8 text-primary" />
           <span className="hidden text-lg font-bold md:inline-block">
             MetricVision LMS
           </span>
         </Link>
-        <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
+        <nav className="hidden flex-1 justify-center gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
           {studentMenuItems.map((item) => (
             <Link
               key={item.name}
@@ -45,44 +45,44 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="flex w-full items-center justify-end gap-2 md:ml-auto md:gap-2 lg:gap-4">
+        <div className="flex items-center gap-2 md:gap-2 lg:gap-4">
           <SearchDialog />
           <NotificationsDropdown />
           <UserDropdown />
-        </div>
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button
-              variant="outline"
-              size="icon"
-              className="ml-2 shrink-0 md:hidden"
-            >
-              <Menu className="h-5 w-5" />
-              <span className="sr-only">Toggle navigation menu</span>
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="left">
-            <nav className="grid gap-6 text-lg font-medium">
-              <Link
-                href="/student/dashboard"
-                className="flex items-center gap-2 text-lg font-semibold"
-              >
-                <Logo className="h-6 w-6 text-primary" />
-                <span className="font-bold">MetricVision LMS</span>
-              </Link>
-              {studentMenuItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="flex items-center gap-4 text-muted-foreground hover:text-foreground"
+           <Sheet>
+              <SheetTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="ml-2 shrink-0 md:hidden"
                 >
-                  <item.icon className="h-5 w-5" />
-                  {item.name}
-                </Link>
-              ))}
-            </nav>
-          </SheetContent>
-        </Sheet>
+                  <Menu className="h-5 w-5" />
+                  <span className="sr-only">Toggle navigation menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left">
+                <nav className="grid gap-6 text-lg font-medium">
+                  <Link
+                    href="/student/dashboard"
+                    className="flex items-center gap-2 text-lg font-semibold"
+                  >
+                    <Logo className="h-6 w-6 text-primary" />
+                    <span className="font-bold">MetricVision LMS</span>
+                  </Link>
+                  {studentMenuItems.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      className="flex items-center gap-4 text-muted-foreground hover:text-foreground"
+                    >
+                      <item.icon className="h-5 w-5" />
+                      {item.name}
+                    </Link>
+                  ))}
+                </nav>
+              </SheetContent>
+            </Sheet>
+        </div>
       </header>
     </div>
   );

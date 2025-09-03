@@ -33,14 +33,14 @@ export function InstructorHeader() {
 
   return (
     <div className="w-full px-4 pt-4 sm:px-6 md:px-8">
-      <header className="sticky top-4 z-30 mx-auto flex h-16 w-full max-w-screen-xl items-center gap-4 rounded-2xl border bg-card px-4 shadow-sm md:px-6">
-        <Link href="/instructor/dashboard" className="mr-4 flex items-center gap-2 font-semibold">
+      <header className="sticky top-4 z-30 mx-auto flex h-16 w-full max-w-screen-xl items-center justify-between gap-4 rounded-2xl border bg-card px-4 shadow-sm md:px-6">
+        <Link href="/instructor/dashboard" className="flex items-center gap-2 font-semibold">
           <Logo className="h-8 w-8 text-primary" />
           <span className="hidden text-lg font-bold md:inline-block">
             Instructor
           </span>
         </Link>
-        <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
+        <nav className="hidden flex-1 justify-center gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
           {menuItems.map((item) => (
             <Link
               key={item.name}
@@ -51,7 +51,7 @@ export function InstructorHeader() {
             </Link>
           ))}
         </nav>
-        <div className="flex w-full items-center justify-end gap-2 md:ml-auto md:gap-2 lg:gap-4">
+        <div className="flex items-center gap-2 md:gap-2 lg:gap-4">
            <NotificationsDropdown />
           <UserDropdown />
            <Sheet>
