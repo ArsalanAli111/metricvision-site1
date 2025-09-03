@@ -133,15 +133,3 @@ export interface InstructorDashboardData {
         engagement: 'High' | 'Medium' | 'Low';
     };
 }
-
-// ---- GENKIT FLOW SCHEMAS ----
-
-export const SeedDatabaseOutputSchema = z.object({
-  message: z.string(),
-  userCount: z.number(),
-  courseCount: z.number(),
-  eventCount: z.number(),
-  subscriptionCount: z.number(),
-  transactionCount: z.number(),
-});
-export type SeedDatabaseOutput = z.infer<typeof SeedDatabaseOutputSchema>;

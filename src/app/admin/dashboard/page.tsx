@@ -30,7 +30,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import type { AdminDashboardData } from '@/types';
 import { Button } from '@/components/ui/button';
-import { getDashboardStats, seedDatabase } from '@/ai/dev';
+import { getDashboardStats } from '@/ai/dev';
 
 // --- Icon Mapping ---
 const iconMap: { [key: string]: LucideIcon } = {
@@ -51,7 +51,6 @@ const activityIconMap: { [key: string]: LucideIcon } = {
 
 export default function AdminDashboardPage() {
   const [isLoading, setIsLoading] = React.useState(true);
-  const [isSeeding, setIsSeeding] = React.useState(false);
   const [data, setData] = React.useState<AdminDashboardData | null>(null);
   const { toast } = useToast();
 
@@ -76,22 +75,6 @@ export default function AdminDashboardPage() {
     fetchDashboardData();
   }, [toast]);
   
-  const handleSeedDatabase = async () => {
-    setIsSeeding(true);
-    toast({ title: "Seeding Database...", description: "Please wait while we populate the database." });
-    try {
-        const result = await seedDatabase();
-        toast({ title: "Database Seeded!", description: result.message });
-    } catch (error: any) {
-        toast({
-            title: "Seeding Failed",
-            description: error.message || "An unexpected error occurred.",
-            variant: "destructive"
-        });
-    } finally {
-        setIsSeeding(false);
-    }
-  }
 
   return (
     <div className="flex-1 bg-muted/40">
@@ -102,10 +85,6 @@ export default function AdminDashboardPage() {
                 <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
                 <p className="text-lg text-muted-foreground">Welcome back, Admin!</p>
             </div>
-            <Button onClick={handleSeedDatabase} disabled={isSeeding}>
-                <Database className="mr-2 h-4 w-4" />
-                {isSeeding ? "Seeding..." : "Seed Database"}
-            </Button>
           </div>
           <div className="grid gap-6">
             {/* Quick Stats */}
