@@ -40,11 +40,11 @@ export default function LandingPage() {
   ];
 
   const instructors = [
-      { id: 'maria-garcia', name: 'Maria Garcia', specialty: 'Spanish Grammar Expert', avatar: 'https://i.pravatar.cc/150?u=maria', bgImage: 'https://picsum.photos/seed/bg_abstract1/400/500', imageHint: 'abstract texture' },
-      { id: 'jean-dupont', name: 'Jean Dupont', specialty: 'Conversational French Pro', avatar: 'https://i.pravatar.cc/150?u=jean', bgImage: 'https://picsum.photos/seed/bg_abstract2/400/500', imageHint: 'abstract texture' },
-      { id: 'klaus-mueller', name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://i.pravatar.cc/150?u=klaus', bgImage: 'https://picsum.photos/seed/bg_abstract3/400/500', imageHint: 'abstract texture' },
-      { id: 'yuki-tanaka', name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://i.pravatar.cc/150?u=yuki', bgImage: 'https://picsum.photos/seed/bg_abstract4/400/500', imageHint: 'abstract texture' },
-      { id: 'giulia-rossi', name: 'Giulia Rossi', specialty: 'Italian Culture Expert', avatar: 'https://i.pravatar.cc/150?u=giulia', bgImage: 'https://picsum.photos/seed/bg_abstract5/400/500', imageHint: 'abstract texture' },
+      { id: 'maria-garcia', name: 'Maria Garcia', specialty: 'Spanish Grammar Expert', avatar: 'https://i.pravatar.cc/150?u=maria', bgImage: 'https://picsum.photos/seed/person1/400/500', imageHint: 'woman smiling' },
+      { id: 'jean-dupont', name: 'Jean Dupont', specialty: 'Conversational French Pro', avatar: 'https://i.pravatar.cc/150?u=jean', bgImage: 'https://picsum.photos/seed/person2/400/500', imageHint: 'man professional' },
+      { id: 'klaus-mueller', name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://i.pravatar.cc/150?u=klaus', bgImage: 'https://picsum.photos/seed/person3/400/500', imageHint: 'man portrait' },
+      { id: 'yuki-tanaka', name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://i.pravatar.cc/150?u=yuki', bgImage: 'https://picsum.photos/seed/person4/400/500', imageHint: 'woman teacher' },
+      { id: 'giulia-rossi', name: 'Giulia Rossi', specialty: 'Italian Culture Expert', avatar: 'https://i.pravatar.cc/150?u=giulia', bgImage: 'https://picsum.photos/seed/person5/400/500', imageHint: 'woman professional' },
   ]
 
   const testimonials = [
