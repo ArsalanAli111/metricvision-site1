@@ -1,10 +1,12 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Trophy } from 'lucide-react';
 import Image from 'next/image';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function AchievementsPage() {
+function AchievementsPageContent() {
   const achievements = [
     { title: 'G2 High Performer', year: '2024', description: 'Recognized for high customer satisfaction and market presence in the Student Information Systems category.', link: '/solutions/g2-high-performer' },
     { title: 'Academic Advising Momentum Leader', year: '2024', description: 'Named a leader in the Academic Advising category based on user reviews and momentum.', link: '/solutions/academic-advising-momentum' },
@@ -46,4 +48,13 @@ export default function AchievementsPage() {
       </div>
     </div>
   );
+}
+
+
+export default function AchievementsPage() {
+    return (
+        <PageLayout>
+            <AchievementsPageContent />
+        </PageLayout>
+    )
 }

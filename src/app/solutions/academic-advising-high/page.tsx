@@ -3,8 +3,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
+import PageLayout from '@/components/layout/page-layout';
 
-export default function AcademicAdvisingHighPage() {
+function AcademicAdvisingHighPageContent() {
   return (
     <div className="bg-muted/40">
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
@@ -43,4 +44,13 @@ export default function AcademicAdvisingHighPage() {
       </div>
     </div>
   );
+}
+
+
+export default function AcademicAdvisingHighPage() {
+    return (
+        <PageLayout>
+            <AcademicAdvisingHighPageContent />
+        </PageLayout>
+    )
 }
