@@ -3,6 +3,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { ArrowRight, CheckCircle, Video, Users, GraduationCap, Star, BookUser, BarChart3 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -54,6 +55,17 @@ export default function LandingPage() {
     { name: 'Jean Dupont', specialty: 'Conversational French', avatar: 'https://picsum.photos/id/1005/200/200' },
     { name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://picsum.photos/id/1011/200/200' },
     { name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://picsum.photos/id/1035/200/200' },
+  ];
+
+  const courses = [
+      { id: 1, title: "Spanish B2: Fluency Practice", description: "Master advanced conversational skills.", price: "$49", image: "https://picsum.photos/seed/course1/600/400", imageHint: "spain architecture" },
+      { id: 2, title: "French A1: The Complete Beginner's Guide", description: "Start your journey with French basics.", price: "$29", image: "https://picsum.photos/seed/course2/600/400", imageHint: "paris street" },
+      { id: 3, title: "German for Business Professionals", description: "Learn professional German communication.", price: "$59", image: "https://picsum.photos/seed/course3/600/400", imageHint: "business meeting" },
+      { id: 4, title: "Japanese N5: Introduction to Kanji", description: "A beginner-friendly introduction to Kanji.", price: "$39", image: "https://picsum.photos/seed/course4/600/400", imageHint: "japan temple" },
+      { id: 5, title: "Italian for Travelers", description: "Learn essential phrases for your trip to Italy.", price: "$25", image: "https://picsum.photos/seed/course5/600/400", imageHint: "italy coast" },
+      { id: 6, title: "Conversational English: Advanced Topics", description: "Discuss complex topics with confidence.", price: "$49", image: "https://picsum.photos/seed/course6/600/400", imageHint: "london street" },
+      { id: 7, title: "Mandarin Chinese: HSK 1", description: "Begin your journey into Mandarin.", price: "$35", image: "https://picsum.photos/seed/course7/600/400", imageHint: "china great wall" },
+      { id: 8, title: "Portuguese for Beginners", description: "A comprehensive guide to European Portuguese.", price: "$29", image: "https://picsum.photos/seed/course8/600/400", imageHint: "lisbon portugal" },
   ];
 
   const testimonials = [
@@ -168,34 +180,53 @@ export default function LandingPage() {
             </div>
         </section>
 
-        {/* Screenshot Section */}
-        <section id="screenshots" className="py-12 md:py-28">
-            <div className="grid items-center gap-12 lg:grid-cols-2">
-                <div className="space-y-6 text-center lg:text-left">
-                    <h2 className="text-3xl font-bold md:text-4xl">See LangLearn in Action</h2>
-                    <p className="mt-4 text-lg text-muted-foreground">
-                        A glimpse into our clean, intuitive, and powerful learning interface, designed to keep you focused and engaged.
-                    </p>
-                </div>
-                <div className="relative mx-auto w-full max-w-4xl">
-                    <div className="rounded-xl border bg-muted/30 p-2 shadow-2xl">
-                        <div className="flex items-center gap-1.5 rounded-t-lg bg-muted p-2">
-                            <div className="h-3 w-3 rounded-full bg-red-500"></div>
-                            <div className="h-3 w-3 rounded-full bg-yellow-500"></div>
-                            <div className="h-3 w-3 rounded-full bg-green-500"></div>
-                        </div>
-                        <Image
-                            src="https://picsum.photos/seed/interface/1200/675"
-                            alt="App Interface"
-                            width={1200}
-                            height={675}
-                            className="rounded-b-lg"
-                            data-ai-hint="app interface"
-                        />
-                    </div>
-                </div>
+        {/* Courses Section with Slider */}
+        <section id="courses" className="py-12 md:py-28">
+            <div className="text-center">
+                <h2 className="text-3xl font-bold md:text-4xl">Explore Our Courses</h2>
+                <p className="mt-4 text-lg text-muted-foreground">Find the perfect course to start your language journey.</p>
+            </div>
+            <div className="mt-12">
+                 <Carousel
+                    opts={{
+                        align: "start",
+                        loop: true,
+                    }}
+                    className="w-full"
+                >
+                    <CarouselContent>
+                        {courses.map((course) => (
+                            <CarouselItem key={course.id} className="md:basis-1/2 lg:basis-1/3">
+                                <div className="p-1">
+                                    <Card className="flex h-full flex-col overflow-hidden rounded-2xl shadow-lg transition-all hover:scale-105 hover:shadow-xl">
+                                        <CardHeader className="relative h-48 w-full p-0">
+                                            <Image
+                                                src={course.image}
+                                                alt={course.title}
+                                                fill
+                                                className="object-cover"
+                                                data-ai-hint={course.imageHint}
+                                            />
+                                        </CardHeader>
+                                        <CardContent className="flex flex-1 flex-col p-6">
+                                            <CardTitle className="mb-2 text-xl">{course.title}</CardTitle>
+                                            <CardDescription>{course.description}</CardDescription>
+                                            <p className="mt-4 text-2xl font-bold">{course.price}</p>
+                                        </CardContent>
+                                        <CardFooter className="p-6 pt-0">
+                                            <Button className="w-full">Enroll Now</Button>
+                                        </CardFooter>
+                                    </Card>
+                                </div>
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                    <CarouselPrevious className="ml-12" />
+                    <CarouselNext className="mr-12" />
+                </Carousel>
             </div>
         </section>
+
 
         {/* Instructors Section */}
         <section id="instructors" className="py-12 md:py-28">
@@ -225,70 +256,6 @@ export default function LandingPage() {
             </div>
         </section>
         
-        {/* Pricing Section */}
-        <section id="pricing" className="py-12 md:py-28">
-          <div className="text-center">
-            <h2 className="text-3xl font-bold md:text-4xl">Simple, Transparent Pricing</h2>
-            <p className="mt-4 text-lg text-muted-foreground">Choose the plan that's right for you.</p>
-          </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            <Card className="flex flex-col rounded-2xl shadow-lg">
-                <CardHeader className="text-center">
-                    <CardTitle className="text-2xl">Basic</CardTitle>
-                    <CardDescription>For casual learners just getting started.</CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-1 flex-col space-y-6">
-                    <p className="text-center"><span className="text-4xl font-bold">$15</span> / month</p>
-                    <ul className="space-y-3 text-muted-foreground">
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Access to 1 language</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Standard lessons</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Basic progress tracking</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Community Support</li>
-                    </ul>
-                </CardContent>
-                <CardFooter>
-                    <Button className="w-full" variant="outline">Choose Plan</Button>
-                </CardFooter>
-            </Card>
-             <Card className="flex flex-col rounded-2xl border-2 border-primary shadow-2xl">
-                <CardHeader className="text-center">
-                    <CardTitle className="text-2xl">Premium</CardTitle>
-                    <CardDescription>For serious learners who want to achieve fluency.</CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-1 flex-col space-y-6">
-                    <p className="text-center"><span className="text-4xl font-bold">$29</span> / month</p>
-                    <ul className="space-y-3 text-muted-foreground">
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Access to all languages</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Personalized AI learning paths</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Live practice sessions</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Priority Support</li>
-                    </ul>
-                </CardContent>
-                <CardFooter>
-                    <Button className="w-full">Choose Plan</Button>
-                </CardFooter>
-            </Card>
-             <Card className="flex flex-col rounded-2xl shadow-lg">
-                <CardHeader className="text-center">
-                    <CardTitle className="text-2xl">Family</CardTitle>
-                    <CardDescription>For the whole family to learn together.</CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-1 flex-col space-y-6">
-                    <p className="text-center"><span className="text-4xl font-bold">$49</span> / month</p>
-                     <ul className="space-y-3 text-muted-foreground">
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> All Premium features</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Up to 5 family members</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Shared progress dashboard</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 h-5 w-5 text-green-500" /> Dedicated family support</li>
-                    </ul>
-                </CardContent>
-                <CardFooter>
-                    <Button className="w-full" variant="outline">Contact Us</Button>
-                </CardFooter>
-            </Card>
-          </div>
-        </section>
-
         {/* Testimonials Section */}
         <section id="contact" className="py-12 md:py-28">
             <div className="text-center">
