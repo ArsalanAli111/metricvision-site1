@@ -7,6 +7,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import * as React from 'react';
 
 // --- Mock Data ---
 // In a real application, this would be fetched from a database.
