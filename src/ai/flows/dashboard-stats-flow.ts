@@ -6,6 +6,8 @@
  */
 
 import type { AdminDashboardData, InstructorDashboardData } from '@/types';
+import { db } from '@/lib/firebase/config';
+import { collection, getDocs, limit, query, where } from 'firebase/firestore';
 
 // --- Functions to generate dummy data ---
 
@@ -48,9 +50,19 @@ const generateDummyInstructorData = (instructorId: string): InstructorDashboardD
 
 
 export async function getDashboardStats(): Promise<AdminDashboardData> {
-    // In a real app, this would fetch data from Firestore.
-    // We are now returning generated dummy data.
-    return generateDummyAdminData();
+    // We will attempt a real Firestore call first.
+    try {
+        console.log("Attempting to connect to Firestore...");
+        const q = query(collection(db, "users"), limit(1));
+        const querySnapshot = await getDocs(q);
+        console.log(`Firestore connection successful. Found ${querySnapshot.docs.length} user(s).`);
+        // If the call succeeds, we still return dummy data for now, but we've proven the connection works.
+        return generateDummyAdminData();
+    } catch (error) {
+        console.error("Firestore connection failed:", error);
+        // If it fails, we log the error and fall back to dummy data.
+        return generateDummyAdminData();
+    }
 }
 
 
