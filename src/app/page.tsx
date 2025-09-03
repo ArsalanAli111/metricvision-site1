@@ -44,7 +44,7 @@ export default function LandingPage() {
 
   return (
     <main className="flex-1 bg-background">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto max-w-screen-xl px-4">
         {/* Hero Section */}
         <section id="home" className="grid items-center gap-8 py-12 md:py-28 lg:grid-cols-2 lg:gap-16">
           <div className="space-y-6 text-center lg:text-left">
