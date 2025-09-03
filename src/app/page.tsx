@@ -3,7 +3,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, Check, CheckCircle, BarChart, Users, Star, BrainCircuit } from 'lucide-react';
+import { ArrowRight, CheckCircle, BarChart, Users, Star, BrainCircuit } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -43,8 +43,8 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="flex-1 bg-background">
-      <main className="container mx-auto px-4 py-12 md:py-20">
+    <main className="flex-1 bg-background">
+      <div className="container mx-auto px-4 py-12 md:py-20">
         {/* Hero Section */}
         <section id="home" className="grid items-center gap-8 md:grid-cols-2 lg:gap-16">
           <div className="space-y-6 text-center md:text-left">
@@ -207,8 +207,7 @@ export default function LandingPage() {
                 ))}
             </div>
         </section>
-
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

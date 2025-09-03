@@ -13,11 +13,19 @@ export function Footer() {
   const { user } = useAuth();
   const pathname = usePathname();
   
-  // Don't render the footer on login/signup pages
+  // Don't render the footer on login/signup pages or internal app pages
   const isAuthPage = ['/login', '/signup', '/access-denied'].includes(pathname);
-  if (isAuthPage) {
+  const isAppPage = pathname.startsWith('/admin') || pathname.startsWith('/instructor') || pathname.startsWith('/student');
+
+  if (isAuthPage || (user && isAppPage && pathname !== '/')) {
       return null;
   }
+  
+  // Only show footer on landing page for logged-out users, or on support page for anyone.
+  if (pathname !== '/' && pathname !== '/support') {
+      return null;
+  }
+
 
   return (
     <div className="w-full px-4 pb-4 sm:px-6 md:px-8">
@@ -46,10 +54,9 @@ export function Footer() {
             <div className="space-y-4">
                 <h3 className="text-lg font-semibold">Quick Links</h3>
                 <ul className="space-y-2">
-                    <li><Link href="/" className="text-sm text-muted-foreground hover:text-primary hover:underline">Dashboard</Link></li>
-                    <li><Link href="/courses" className="text-sm text-muted-foreground hover:text-primary hover:underline">Courses</Link></li>
-                    <li><Link href="/schedule" className="text-sm text-muted-foreground hover:text-primary hover:underline">Schedule</Link></li>
-                    <li><Link href="/message" className="text-sm text-muted-foreground hover:text-primary hover:underline">Messages</Link></li>
+                    <li><Link href="#features" className="text-sm text-muted-foreground hover:text-primary hover:underline">Features</Link></li>
+                    <li><Link href="#pricing" className="text-sm text-muted-foreground hover:text-primary hover:underline">Pricing</Link></li>
+                    <li><Link href="#contact" className="text-sm text-muted-foreground hover:text-primary hover:underline">Testimonials</Link></li>
                     <li><Link href="/support" className="text-sm text-muted-foreground hover:text-primary hover:underline">Support</Link></li>
                 </ul>
             </div>

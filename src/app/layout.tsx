@@ -6,10 +6,6 @@ import { Inter } from 'next/font/google';
 import { Footer } from '@/components/layout/footer';
 import { AuthProvider } from '@/context/auth-context';
 import { ThemeProvider } from '@/context/theme-provider';
-import { Header } from '@/components/layout/header';
-import { useAuth } from '@/context/auth-context';
-import { AdminHeader } from '@/components/layout/admin-header';
-import { InstructorHeader } from '@/components/layout/instructor-header';
 import { MainHeader } from '@/components/layout/main-header';
 
 const inter = Inter({
@@ -39,7 +35,8 @@ export default function RootLayout({
           <AuthProvider>
               <div className="flex-grow flex flex-col">
                   <MainHeader />
-                  {children}
+                  <div className="flex-1">{children}</div>
+                  <Footer />
               </div>
               <Toaster />
           </AuthProvider>
