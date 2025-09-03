@@ -117,7 +117,7 @@ export function Footer() {
             </div>
             
             <div className="mt-12 border-t pt-8">
-                <div className="flex flex-col items-start gap-2">
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 md:justify-start">
                     {policyLinks.map(item => (
                         <Link key={item.name} href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">{item.name}</Link>
                     ))}
