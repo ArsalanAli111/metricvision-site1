@@ -2,7 +2,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { ArrowRight, Video, Users, GraduationCap, Star, BookUser, BarChart3 } from 'lucide-react';
 import Image from 'next/image';
@@ -55,7 +55,7 @@ export default function LandingPage() {
     { id: 'jean-dupont', name: 'Jean Dupont', specialty: 'Conversational French Pro', avatar: 'https://picsum.photos/id/1005/200/200' },
     { id: 'klaus-mueller', name: 'Klaus Mueller', specialty: 'German for Business', avatar: 'https://picsum.photos/id/1011/200/200' },
     { id: 'yuki-tanaka', name: 'Yuki Tanaka', specialty: 'Japanese (JLPT N5)', avatar: 'https://picsum.photos/id/1035/200/200' },
-    { id: 'giulia-rossi', name: 'Giulia Rossi', specialty: 'Italian Culture', avatar: 'https://picsum.photos/id/1025/100/100' },
+    { id: 'giulia-rossi', name: 'Giulia Rossi', specialty: 'Italian Culture Expert', avatar: 'https://picsum.photos/id/1025/200/200' },
   ];
 
   const courses = [
@@ -131,7 +131,7 @@ export default function LandingPage() {
                   {feature.icon}
                 </div>
                 <CardTitle className="mb-2 text-xl">{feature.title}</CardTitle>
-                <p className="text-muted-foreground">{feature.description}</p>
+                <CardDescription className="text-muted-foreground">{feature.description}</CardDescription>
               </Card>
             ))}
           </div>

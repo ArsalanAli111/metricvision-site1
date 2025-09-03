@@ -53,6 +53,16 @@ const instructorsData = [
             { id: 4, title: "Japanese N5: Introduction to Kanji", description: "A beginner-friendly introduction to Kanji.", price: "$39", image: "https://picsum.photos/seed/course4/600/400", imageHint: "japan temple" },
         ]
     },
+    { 
+        id: 'giulia-rossi', 
+        name: 'Giulia Rossi', 
+        specialty: 'Italian Culture Expert', 
+        avatar: 'https://picsum.photos/id/1025/200/200',
+        bio: 'Giulia brings the beauty of Italian culture into her lessons. From art history to modern cinema, she provides a rich context that makes learning Italian an unforgettable experience.',
+        courses: [
+            { id: 5, title: "Italian for Travelers", description: "Learn essential phrases for your trip to Italy.", price: "$25", image: "https://picsum.photos/seed/course5/600/400", imageHint: "italy coast" },
+        ]
+    },
 ];
 
 export default function InstructorProfilePage({ params }: { params: { instructorId: string } }) {
@@ -69,11 +79,6 @@ export default function InstructorProfilePage({ params }: { params: { instructor
                 <Card className="mb-12 overflow-hidden rounded-2xl shadow-lg">
                     <CardContent className="p-0">
                         <div className="grid grid-cols-1 items-center md:grid-cols-3">
-                            <div className="p-6 md:col-span-2">
-                                <h1 className="text-4xl font-bold tracking-tight">{instructor.name}</h1>
-                                <p className="mt-2 text-xl font-medium text-primary">{instructor.specialty}</p>
-                                <p className="mt-4 text-muted-foreground">{instructor.bio}</p>
-                            </div>
                             <div className="relative h-64 md:h-full">
                                 <Image 
                                     src={instructor.avatar} 
@@ -82,6 +87,11 @@ export default function InstructorProfilePage({ params }: { params: { instructor
                                     className="object-cover"
                                     data-ai-hint="person portrait"
                                 />
+                            </div>
+                            <div className="p-8 md:col-span-2">
+                                <h1 className="text-4xl font-bold tracking-tight">{instructor.name}</h1>
+                                <p className="mt-2 text-xl font-medium text-primary">{instructor.specialty}</p>
+                                <p className="mt-4 text-muted-foreground">{instructor.bio}</p>
                             </div>
                         </div>
                     </CardContent>
@@ -104,7 +114,7 @@ export default function InstructorProfilePage({ params }: { params: { instructor
                                 </CardHeader>
                                 <CardContent className="flex flex-1 flex-col p-6">
                                     <CardTitle className="mb-2 text-xl">{course.title}</CardTitle>
-                                    <p className="text-muted-foreground text-sm flex-1">{course.description}</p>
+                                    <p className="flex-1 text-sm text-muted-foreground">{course.description}</p>
                                     <p className="mt-4 text-2xl font-bold">{course.price}</p>
                                 </CardContent>
                                 <CardFooter className="p-6 pt-0">
