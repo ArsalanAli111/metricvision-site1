@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -8,6 +9,7 @@ import { Twitter, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { useAuth } from '@/context/auth-context';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { resourceMenuItems } from '@/lib/menu-data';
 
 export function Footer() {
   const { user } = useAuth();
@@ -85,12 +87,13 @@ export function Footer() {
             <div className="space-y-4">
                 <h3 className="text-sm font-semibold">Resources</h3>
                 <ul className="space-y-2">
-                    <li><Link href="/resources/learn" className="text-sm text-muted-foreground hover:text-primary hover:underline">Learn</Link></li>
-                    <li><Link href="/resources/forum" className="text-sm text-muted-foreground hover:text-primary hover:underline">Forum</Link></li>
-                    <li><Link href="/resources/blog" className="text-sm text-muted-foreground hover:text-primary hover:underline">Blog</Link></li>
-                    <li><Link href="/resources/downloads" className="text-sm text-muted-foreground hover:text-primary hover:underline">Downloads</Link></li>
-                    <li><Link href="/resources/support" className="text-sm text-muted-foreground hover:text-primary hover:underline">Support</Link></li>
-                    <li><Link href="/resources/compare" className="text-sm text-muted-foreground hover:text-primary hover:underline">Compare</Link></li>
+                    {resourceMenuItems.map(item => (
+                        <li key={item.name}>
+                            <Link href={item.href} className="text-sm text-muted-foreground hover:text-primary hover:underline">
+                                {item.name}
+                            </Link>
+                        </li>
+                    ))}
                 </ul>
             </div>
 
