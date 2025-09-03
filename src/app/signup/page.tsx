@@ -1,5 +1,8 @@
 
+'use client';
+
 import Link from "next/link"
+import * as React from 'react';
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -12,8 +15,11 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Logo } from "@/components/icons"
 import { ChromeIcon, GithubIcon } from "lucide-react"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 export default function SignupPage() {
+  const [role, setRole] = React.useState('student');
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
       <Card className="w-full max-w-md rounded-2xl shadow-lg">
@@ -51,6 +57,31 @@ export default function SignupPage() {
               <Label htmlFor="password">Password</Label>
               <Input id="password" type="password" />
             </div>
+
+            <div className="space-y-3">
+                <Label>I am a...</Label>
+                <RadioGroup defaultValue="student" value={role} onValueChange={setRole} className="grid grid-cols-2 gap-4">
+                    <div>
+                        <RadioGroupItem value="student" id="student" className="peer sr-only" />
+                        <Label
+                        htmlFor="student"
+                        className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                        >
+                        Student
+                        </Label>
+                    </div>
+                    <div>
+                        <RadioGroupItem value="instructor" id="instructor" className="peer sr-only" />
+                        <Label
+                        htmlFor="instructor"
+                        className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                        >
+                        Instructor
+                        </Label>
+                    </div>
+                </RadioGroup>
+            </div>
+
             <Button type="submit" className="w-full">
               Create an account
             </Button>
