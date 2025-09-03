@@ -68,7 +68,7 @@ export default function LoginPage() {
         
         toast({
             title: "Login Successful!",
-            description: `Redirecting to ${userRole} dashboard...`,
+            description: `Redirecting to your dashboard...`,
         });
 
         router.push(destination);
@@ -94,7 +94,7 @@ export default function LoginPage() {
             </div>
           <CardTitle className="text-2xl">Welcome Back</CardTitle>
           <CardDescription>
-            Enter your email below to login to your account
+            Enter your email below to login to your MetricVision account
           </CardDescription>
         </CardHeader>
         <CardContent>

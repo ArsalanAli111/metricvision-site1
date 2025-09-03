@@ -19,7 +19,13 @@ export function MainHeader() {
   }
   
   if (isLoading) {
-    return null; // or a loading skeleton
+    return (
+        <div className="w-full px-4 pt-4 sm:px-6 md:px-8">
+            <header className="sticky top-4 z-30 mx-auto flex h-16 w-full max-w-screen-xl items-center gap-4 rounded-2xl border bg-card px-4 shadow-sm md:px-6">
+                {/* Skeleton for header */}
+            </header>
+        </div>
+    );
   }
   
   if (user?.role === 'Admin') {
@@ -40,18 +46,33 @@ export function MainHeader() {
     }
   }
 
-  // Fallback to LandingHeader for all other public pages
-  const publicPaths = [
+  // Fallback to LandingHeader for all other public pages.
+  // Using a more robust check for public paths.
+  const publicPathPrefixes = [
     '/',
     '/contact',
     '/about',
-    '/instructors', // This will now match /instructors/[instructorId]
-    '/legal' // This will match all legal pages
+    '/instructors',
+    '/legal',
+    '/resources',
+    '/services',
+    '/partners',
+    '/community',
+    '/solutions',
   ];
 
-  if (publicPaths.some(path => pathname.startsWith(path))) {
+  // A more specific check to ensure only the root '/' matches.
+  if (pathname === '/') {
+      return <LandingHeader />;
+  }
+  
+  // Check if the current path starts with any of the public prefixes,
+  // but is not one of the user-specific dashboard routes.
+  const isPublicPath = publicPathPrefixes.some(prefix => prefix !== '/' && pathname.startsWith(prefix));
+
+  if (isPublicPath) {
     return <LandingHeader />;
   }
 
-  return null;
+  return <LandingHeader />;
 }

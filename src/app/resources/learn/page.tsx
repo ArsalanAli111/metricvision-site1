@@ -10,18 +10,18 @@ export default function LearnPage() {
     const features = [
         {
             icon: <GraduationCap className="h-8 w-8 text-primary" />,
-            title: "Interactive Modules",
+            title: "Interactive Tutorials",
             description: "Engage with hands-on tutorials that walk you through every feature of our platform."
         },
         {
             icon: <Lightbulb className="h-8 w-8 text-primary" />,
             title: "Expert Insights",
-            description: "Gain knowledge from articles and guides written by our team of experts."
+            description: "Gain knowledge from articles and video guides created by our team of data experts."
         },
         {
             icon: <Zap className="h-8 w-8 text-primary" />,
             title: "Quickstart Guides",
-            description: "Get up and running in minutes with our focused guides for beginners."
+            description: "Get up and running in minutes with our focused guides for connecting data and building dashboards."
         }
     ];
 
@@ -31,13 +31,13 @@ export default function LearnPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
                 <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-                    Learn and Grow
+                    Learn MetricVision
                 </h1>
                 <p className="mt-4 text-lg text-muted-foreground">
-                    Acquire key knowledge of our platform features and modules to get the most out of your experience.
+                    Acquire key knowledge of our platform features and modules to get the most out of your data.
                 </p>
                 <Button asChild size="lg" className="mt-6">
-                    <Link href="/#courses">Browse Courses</Link>
+                    <Link href="/resources/blog">Browse Articles</Link>
                 </Button>
             </div>
              <Image 

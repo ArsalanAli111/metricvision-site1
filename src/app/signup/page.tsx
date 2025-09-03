@@ -24,7 +24,7 @@ export default function SignupPage() {
             </div>
           <CardTitle className="text-2xl">Create an account</CardTitle>
           <CardDescription>
-            Enter your information to create a new account
+            Enter your information to get started with MetricVision
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -47,18 +47,6 @@ export default function SignupPage() {
                 placeholder="m@example.com"
                 required
               />
-            </div>
-             <div className="space-y-2">
-                <Label htmlFor="role">Role</Label>
-                <Select defaultValue="student">
-                    <SelectTrigger id="role">
-                        <SelectValue placeholder="Select your role" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="student">Student / Learner</SelectItem>
-                        <SelectItem value="instructor">Instructor</SelectItem>
-                    </SelectContent>
-                </Select>
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>

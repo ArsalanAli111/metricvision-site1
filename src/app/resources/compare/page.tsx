@@ -8,14 +8,14 @@ import Link from 'next/link';
 
 export default function ComparePage() {
     const comparisonData = [
-        { feature: 'Core Modules (Student, Faculty, Courses)', us: true, them: true },
-        { feature: 'Open-Source & Fully Customizable', us: true, them: true },
-        { feature: 'Interactive Learning Dashboard', us: true, them: false },
-        { feature: 'Built-in AI Learning Assistant', us: true, them: false },
-        { feature: 'Modern, Responsive User Interface', us: true, them: false },
-        { feature: 'Community Support Forum', us: true, them: true },
-        { feature: 'Dedicated Enterprise Support', us: true, them: true },
+        { feature: 'Real-Time KPI Dashboards', us: true, them: true },
+        { feature: 'AI-Powered Predictive Insights', us: true, them: false },
+        { feature: 'Interactive Data Visualizations', us: true, them: true },
+        { feature: 'Custom Report Generation', us: true, them: false },
+        { feature: 'Automated Anomaly Detection', us: true, them: false },
         { feature: 'Simple, Predictable Pricing', us: true, them: false },
+        { feature: 'Integration with 50+ Data Sources', us: true, them: true },
+        { feature: 'Dedicated Enterprise Support', us: true, them: true },
     ];
 
   return (
@@ -23,10 +23,10 @@ export default function ComparePage() {
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
         <div className="text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-                LangLearn vs. OpenEduCat
+                MetricVision vs. The Competition
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-                Explore the detailed comparison to discover why LangLearn is the preferred choice.
+                Explore the detailed comparison to discover why MetricVision is the preferred choice.
             </p>
         </div>
 
@@ -40,8 +40,8 @@ export default function ComparePage() {
                         <TableHeader>
                             <TableRow>
                                 <TableHead className="w-[50%]">Feature</TableHead>
-                                <TableHead className="text-center">LangLearn</TableHead>
-                                <TableHead className="text-center">OpenEduCat</TableHead>
+                                <TableHead className="text-center">MetricVision</TableHead>
+                                <TableHead className="text-center">Other BI Tools</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -64,7 +64,7 @@ export default function ComparePage() {
 
         <div className="mt-16 text-center">
             <h2 className="text-3xl font-bold">Ready to Get Started?</h2>
-            <p className="mt-4 text-muted-foreground">Join thousands of institutions transforming education with LangLearn.</p>
+            <p className="mt-4 text-muted-foreground">Join thousands of businesses transforming their data into decisions.</p>
             <Button size="lg" className="mt-6" asChild>
                 <Link href="/signup">Sign Up for Free</Link>
             </Button>

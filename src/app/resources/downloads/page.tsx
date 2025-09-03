@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { DownloadCloud, Github, Box } from 'lucide-react';
+import { DownloadCloud, Github, LayoutTemplate } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -12,10 +12,10 @@ export default function DownloadsPage() {
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
         <div className="text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-                Downloads
+                Downloads & Resources
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-                Download the Open-Source ERP System for Your Institute.
+                Get templates, reports, and other resources to accelerate your data journey.
             </p>
         </div>
 
@@ -23,22 +23,22 @@ export default function DownloadsPage() {
             <div className="grid md:grid-cols-2 items-center">
                 <div className="p-8 md:p-12">
                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-6">
-                        <DownloadCloud className="h-8 w-8 text-primary" />
+                        <LayoutTemplate className="h-8 w-8 text-primary" />
                     </div>
-                    <h2 className="text-3xl font-bold">OpenEduCat v17.0</h2>
-                    <p className="text-muted-foreground mt-2">Latest stable release</p>
+                    <h2 className="text-3xl font-bold">Dashboard Template Pack</h2>
+                    <p className="text-muted-foreground mt-2">For Q4 2024</p>
                     <p className="mt-4">
-                        Get the complete open-source ERP solution designed for educational institutions. Manage students, courses, faculty, and more with a powerful, flexible, and free platform.
+                        Get a head start with our pre-built dashboard templates for Sales, Marketing, and Operations. Compatible with all major data sources. Customize them to fit your exact needs.
                     </p>
                     <div className="mt-8 flex flex-wrap gap-4">
-                        <Button size="lg"><Box className="mr-2 h-5 w-5" /> Download .zip</Button>
-                        <Button size="lg" variant="secondary"><Github className="mr-2 h-5 w-5" /> View on GitHub</Button>
+                        <Button size="lg"><DownloadCloud className="mr-2 h-5 w-5" /> Download Templates</Button>
+                        <Button size="lg" variant="secondary" asChild><Link href="/contact">Contact Sales</Link></Button>
                     </div>
                 </div>
                  <div className="hidden md:block">
                      <Image 
-                        src="https://picsum.photos/seed/erp/600/600"
-                        alt="ERP System Dashboard"
+                        src="https://picsum.photos/seed/dashboard-templates/600/600"
+                        alt="Dashboard Templates"
                         width={600}
                         height={600}
                         className="h-full w-full object-cover rounded-r-lg"

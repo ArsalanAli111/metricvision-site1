@@ -44,7 +44,7 @@ export default function ContactPage() {
               Contact Us
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              We&apos;d love to hear from you. Get in touch with our team.
+              We&apos;d love to hear from you. Get in touch with the MetricVision team.
             </p>
           </div>
 
@@ -113,7 +113,7 @@ export default function ContactPage() {
                             </div>
                             <div>
                                 <p className="font-semibold">Our Office</p>
-                                <p className="text-muted-foreground">123 Language Lane, Fluency City, 45678</p>
+                                <p className="text-muted-foreground">123 Data Drive, Insight City, 45678</p>
                             </div>
                         </div>
                          <div className="flex items-center gap-4">
@@ -122,7 +122,7 @@ export default function ContactPage() {
                             </div>
                             <div>
                                 <p className="font-semibold">Email Us</p>
-                                <p className="text-muted-foreground">support@langlearn.com</p>
+                                <p className="text-muted-foreground">support@metricvision.com</p>
                             </div>
                         </div>
                          <div className="flex items-center gap-4">

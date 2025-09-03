@@ -9,53 +9,7 @@ import { Twitter, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { useAuth } from '@/context/auth-context';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-
-const footerMenu = {
-  services: [
-    { name: 'Implementation', href: '#' },
-    { name: 'Consulting', href: '#' },
-    { name: 'Integration', href: '#' },
-    { name: 'Training', href: '#' },
-  ],
-  partners: [
-    { name: 'Elite', href: '#' },
-    { name: 'Premium', href: '#' },
-    { name: 'Associate', href: '#' },
-    { name: 'Become a Partner', href: '#' },
-    { name: 'Partners Directory', href: '#' },
-    { name: 'OpenEduCat OEM', href: '#' },
-  ],
-  community: [
-    { name: 'Documentation', href: '#' },
-    { name: 'Compare Edition', href: '/resources/compare' },
-    { name: 'Forum', href: '/resources/forum' },
-    { name: 'Blog', href: '/resources/blog' },
-    { name: 'FAQ', href: '#' },
-    { name: 'Release Notes', href: '#' },
-    { name: 'Open Source Licensing Demystified', href: '#' },
-  ],
-  resources: [
-    { name: 'Clients', href: '#' },
-    { name: 'Code', href: '#' },
-    { name: 'Mobile App', href: '#' },
-    { name: 'Brand Assets', href: '#' },
-    { name: 'Videos', href: '#' },
-    { name: 'Downloads', href: '/resources/downloads' },
-  ],
-  aboutUs: [
-    { name: 'About Us', href: '/about' },
-    { name: 'What We Do', href: '#' },
-    { name: 'Legal', href: '/legal/terms-of-service' },
-    { name: 'In The News', href: '#' },
-    { name: 'Events', href: '#' },
-    { name: 'Career', href: '#' },
-    { name: 'Corporate', href: '#' },
-    { name: 'General Terms Of Sale', href: '#' },
-    { name: 'Return & Refund', href: '/legal/refund-policy' },
-    { name: 'Privacy Policy', href: '/legal/privacy-policy' },
-    { name: 'Disclaimer', href: '#' },
-  ],
-};
+import { footerMenu } from '@/lib/menu-data';
 
 export function Footer() {
   const { user } = useAuth();
@@ -75,12 +29,7 @@ export function Footer() {
     '/signup',
     '/access-denied',
     '/admin',
-    '/instructor/dashboard', 
-    '/instructor/courses',
-    '/instructor/schedule',
-    '/instructor/messages',
-    '/instructor/profile',
-    '/instructor/settings',
+    '/instructor',
     '/student'
   ];
 
@@ -97,10 +46,10 @@ export function Footer() {
                 <div className="col-span-2 lg:col-span-2 space-y-4">
                     <Link href="/" className="flex items-center gap-2 font-semibold">
                         <Logo className="h-8 w-8 text-primary" />
-                        <span className="text-lg font-bold">LangLearn</span>
+                        <span className="text-lg font-bold">MetricVision</span>
                     </Link>
                     <p className="text-sm text-muted-foreground">
-                        Your gateway to mastering new languages through interactive lessons and a global community.
+                        The AI-powered platform for KPI monitoring and data visualization.
                     </p>
                      <div className="flex space-x-4 pt-2">
                         <Link href="#" className="text-muted-foreground hover:text-primary"><Twitter className="h-5 w-5" /></Link>
@@ -153,7 +102,7 @@ export function Footer() {
                 </div>
             </div>
             <div className="mt-8 border-t pt-6 text-center text-sm text-muted-foreground">
-                <p>&copy; {new Date().getFullYear()} LangLearn. All rights reserved.</p>
+                <p>&copy; {new Date().getFullYear()} MetricVision. All rights reserved.</p>
             </div>
         </footer>
     </div>

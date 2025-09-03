@@ -10,10 +10,10 @@ import { Badge } from '@/components/ui/badge';
 
 export default function BlogPage() {
     const blogPosts = [
-        { id: 1, title: "The Fastest Way to Learn a New Language", category: "Learning Tips", image: "https://picsum.photos/seed/blog1/600/400", imageHint: "person studying", author: "Jane Doe", date: "Oct 26, 2024" },
-        { id: 2, title: "How VR is Changing Language Education", category: "Technology", image: "https://picsum.photos/seed/blog2/600/400", imageHint: "virtual reality", author: "John Smith", date: "Oct 24, 2024" },
-        { id: 3, title: "A Deep Dive into Spanish Subjunctive", category: "Grammar", image: "https://picsum.photos/seed/blog3/600/400", imageHint: "spain architecture", author: "Maria Garcia", date: "Oct 22, 2024" },
-        { id: 4, title: "Top 5 Italian Phrases for Your Next Trip", category: "Travel", image: "https://picsum.photos/seed/blog4/600/400", imageHint: "italy coast", author: "Giulia Rossi", date: "Oct 20, 2024" },
+        { id: 1, title: "5 KPIs Every Marketing Team Should Track", category: "Marketing", image: "https://picsum.photos/seed/blog1/600/400", imageHint: "marketing analytics", author: "Jane Doe", date: "Oct 26, 2024" },
+        { id: 2, title: "How AI is Revolutionizing Data Analysis", category: "Technology", image: "https://picsum.photos/seed/blog2/600/400", imageHint: "artificial intelligence", author: "John Smith", date: "Oct 24, 2024" },
+        { id: 3, title: "A Guide to Building Your First Sales Dashboard", category: "Sales", image: "https://picsum.photos/seed/blog3/600/400", imageHint: "sales dashboard", author: "Maria Garcia", date: "Oct 22, 2024" },
+        { id: 4, title: "Understanding Your Customer Lifetime Value (CLV)", category: "Business", image: "https://picsum.photos/seed/blog4/600/400", imageHint: "customer relationship", author: "Giulia Rossi", date: "Oct 20, 2024" },
     ];
 
   return (
@@ -21,10 +21,10 @@ export default function BlogPage() {
       <div className="container mx-auto max-w-screen-lg px-4 py-12 md:py-20">
         <div className="text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-                Our Blog
+                MetricVision Blog
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-                Obtain feature articles in a conversational style with visuals.
+                Insights, tips, and articles on data analysis and business intelligence.
             </p>
         </div>
 

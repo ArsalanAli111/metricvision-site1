@@ -9,9 +9,9 @@ import Link from 'next/link';
 
 export default function ForumPage() {
     const forumCategories = [
-        { title: 'General Discussion', description: 'Talk about anything and everything related to language learning.' },
+        { title: 'General Discussion', description: 'Talk about anything and everything related to data and analytics.' },
         { title: 'Technical Support', description: 'Get help with platform issues or bugs.' },
-        { title: 'Language Practice', description: 'Find a partner to practice your speaking skills.' },
+        { title: 'Dashboard Showcase', description: 'Share your dashboard creations and get feedback.' },
         { title: 'Feature Requests', description: 'Suggest new features or improvements for the platform.' },
     ];
 
@@ -23,7 +23,7 @@ export default function ForumPage() {
                 Community Forum
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-                Facilitate community building for users with shared interests. Ask questions, share knowledge, and connect.
+                Ask questions, share knowledge, and connect with other MetricVision users.
             </p>
         </div>
 

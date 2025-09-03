@@ -14,14 +14,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'LangLearn',
-  description: 'A modern platform for learning new languages.',
+  title: 'MetricVision',
+  description: 'AI-powered KPI dashboards and data visualization.',
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.Node;
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
