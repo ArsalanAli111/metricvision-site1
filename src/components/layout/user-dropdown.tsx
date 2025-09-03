@@ -31,18 +31,18 @@ export function UserDropdown() {
   const studentMenuItems = [
     { href: '/student/profile', icon: User, label: 'Profile' },
     { href: '/student/settings', icon: Settings, label: 'Settings' },
-    { href: '/support', icon: LifeBuoy, label: 'Support' },
+    { href: '/support', icon: LifeBuoy, label: 'Contact' },
   ];
   
   const instructorMenuItems = [
-    { href: '/instructor/profile', icon: User, label: 'Profile' }, // Assuming this page will be created
-    { href: '/instructor/settings', icon: Settings, label: 'Settings' }, // Assuming this page will be created
-    { href: '/support', icon: LifeBuoy, label: 'Support' },
+    { href: '/instructor/profile', icon: User, label: 'Profile' }, 
+    { href: '/instructor/settings', icon: Settings, label: 'Settings' }, 
+    { href: '/support', icon: LifeBuoy, label: 'Contact' },
   ];
 
   const adminMenuItems = [
     { href: '/admin/settings', icon: Settings, label: 'Settings' },
-    { href: '/support', icon: LifeBuoy, label: 'Support' },
+    { href: '/support', icon: LifeBuoy, label: 'Contact' },
   ];
 
   let menuItems;
