@@ -7,7 +7,6 @@ import { ArrowRight, CheckCircle, Video, Users, GraduationCap, Star, BookUser, B
 import Image from 'next/image';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function LandingPage() {
   const features = [
@@ -43,41 +42,27 @@ export default function LandingPage() {
     }
   ];
 
-  const roleFeatures = [
-      {
-          role: 'Students',
-          title: 'Your Personalized Language Journey',
-          description: 'We provide all the tools you need to succeed, from interactive lessons to progress tracking.',
-          image: { src: 'https://picsum.photos/seed/student-features/800/600', hint: 'student learning' },
-          items: [
-              { icon: GraduationCap, text: 'Engaging courses and interactive lessons' },
-              { icon: Star, text: 'Track your progress and earn achievements' },
-              { icon: BarChart3, text: 'Personalized learning paths' },
-          ]
-      },
-      {
-          role: 'Instructors',
-          title: 'Empowering You to Teach',
-          description: 'Build and manage your courses with our powerful, easy-to-use tools for educators.',
-          image: { src: 'https://picsum.photos/seed/instructor-features/800/600', hint: 'teacher online' },
-          items: [
-              { icon: BookUser, text: 'Create and manage your own courses' },
-              { icon: Users, text: 'Engage with students and track their progress' },
-              { icon: BarChart3, text: 'Analyze course performance' },
-          ]
-      },
-      {
-          role: 'Admins',
-          title: 'Complete Platform Control',
-          description: 'Oversee every aspect of your learning platform from a centralized, powerful dashboard.',
-          image: { src: 'https://picsum.photos/seed/admin-features/800/600', hint: 'data analytics' },
-          items: [
-              { icon: Users, text: 'Manage users, instructors, and courses' },
-              { icon: ListChecks, text: 'Oversee platform-wide analytics and reports' },
-              { icon: CheckCircle, text: 'Customize site settings and user roles' },
-          ]
-      }
-  ]
+  const studentFeatures = {
+      title: 'Your Personalized Language Journey',
+      description: 'We provide all the tools you need to succeed, from interactive lessons to progress tracking.',
+      image: { src: 'https://picsum.photos/seed/student-features/800/600', hint: 'student learning' },
+      items: [
+          { icon: GraduationCap, text: 'Engaging courses and interactive lessons' },
+          { icon: Star, text: 'Track your progress and earn achievements' },
+          { icon: BarChart3, text: 'Personalized learning paths' },
+      ]
+  };
+
+  const instructorFeatures = {
+      title: 'Empowering You to Teach',
+      description: 'Build and manage your courses with our powerful, easy-to-use tools for educators.',
+      image: { src: 'https://picsum.photos/seed/instructor-features/800/600', hint: 'teacher online' },
+      items: [
+          { icon: BookUser, text: 'Create and manage your own courses' },
+          { icon: Users, text: 'Engage with students and track their progress' },
+          { icon: BarChart3, text: 'Analyze course performance' },
+      ]
+  };
 
   return (
     <main className="flex-1 bg-background">
@@ -131,41 +116,50 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Role-based Features Section */}
-        <section id="roles" className="py-12 md:py-28">
-          <div className="text-center">
-            <h2 className="text-3xl font-bold md:text-4xl">A Platform for Every Role</h2>
-            <p className="mt-4 text-lg text-muted-foreground">Tailored tools for every member of your learning community.</p>
-          </div>
-          <Tabs defaultValue={roleFeatures[0].role} className="mt-12 w-full">
-            <TabsList className="grid w-full grid-cols-3">
-              {roleFeatures.map(feature => (
-                <TabsTrigger key={feature.role} value={feature.role}>{feature.role}</TabsTrigger>
-              ))}
-            </TabsList>
-            {roleFeatures.map(feature => (
-              <TabsContent key={feature.role} value={feature.role}>
-                <div className="mt-8 grid items-center gap-12 rounded-2xl bg-muted/40 p-8 md:grid-cols-2">
-                    <div>
-                        <h3 className="text-2xl font-bold">{feature.title}</h3>
-                        <p className="mt-2 text-muted-foreground">{feature.description}</p>
-                        <ul className="mt-6 space-y-4">
-                            {feature.items.map(item => (
-                                <li key={item.text} className="flex items-center gap-3">
-                                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-                                        <item.icon className="h-5 w-5" />
-                                    </div>
-                                    <span className="font-medium">{item.text}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                    <Image src={feature.image.src} alt={`${feature.role} features`} width={800} height={600} className="rounded-xl shadow-lg" data-ai-hint={feature.image.hint} />
+        {/* Student Features Section */}
+        <section id="for-students" className="py-12 md:py-28">
+            <div className="grid items-center gap-12 rounded-2xl bg-muted/40 p-8 md:grid-cols-2">
+                <div>
+                    <h2 className="text-3xl font-bold">For Students</h2>
+                    <h3 className="mt-2 text-2xl font-semibold text-primary">{studentFeatures.title}</h3>
+                    <p className="mt-4 text-muted-foreground">{studentFeatures.description}</p>
+                    <ul className="mt-6 space-y-4">
+                        {studentFeatures.items.map(item => (
+                            <li key={item.text} className="flex items-center gap-3">
+                                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+                                    <item.icon className="h-5 w-5" />
+                                </div>
+                                <span className="font-medium">{item.text}</span>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
-              </TabsContent>
-            ))}
-          </Tabs>
+                <Image src={studentFeatures.image.src} alt="Student features" width={800} height={600} className="rounded-xl shadow-lg" data-ai-hint={studentFeatures.image.hint} />
+            </div>
         </section>
+
+        {/* Instructor Features Section */}
+        <section id="for-instructors" className="py-12 md:py-28">
+            <div className="grid items-center gap-12 rounded-2xl bg-muted/40 p-8 md:grid-cols-2">
+                 <Image src={instructorFeatures.image.src} alt="Instructor features" width={800} height={600} className="rounded-xl shadow-lg order-last md:order-first" data-ai-hint={instructorFeatures.image.hint} />
+                <div>
+                    <h2 className="text-3xl font-bold">For Instructors</h2>
+                    <h3 className="mt-2 text-2xl font-semibold text-primary">{instructorFeatures.title}</h3>
+                    <p className="mt-4 text-muted-foreground">{instructorFeatures.description}</p>
+                    <ul className="mt-6 space-y-4">
+                        {instructorFeatures.items.map(item => (
+                            <li key={item.text} className="flex items-center gap-3">
+                                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+                                    <item.icon className="h-5 w-5" />
+                                </div>
+                                <span className="font-medium">{item.text}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+        </section>
+
 
         {/* Screenshot Section */}
         <section id="screenshots" className="py-12 md:py-28">
