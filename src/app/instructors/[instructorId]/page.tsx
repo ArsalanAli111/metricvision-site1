@@ -105,7 +105,7 @@ const instructorsData = [
 const ITEMS_PER_PAGE = 6;
 
 export default function InstructorProfilePage({ params }: { params: { instructorId: string } }) {
-    const { instructorId } = React.use(params);
+    const instructorId = React.use(params).instructorId;
     const [currentPage, setCurrentPage] = React.useState(1);
 
     const instructor = instructorsData.find(inst => inst.id === instructorId);
@@ -127,20 +127,20 @@ export default function InstructorProfilePage({ params }: { params: { instructor
                 <Card className="mb-16 overflow-hidden rounded-2xl shadow-lg">
                     <CardContent className="grid items-center gap-8 p-8 md:grid-cols-3">
                         {/* Left Column: Photo and Contact */}
-                        <div className="flex flex-col items-center text-center">
+                        <div className="flex flex-col items-center md:items-start">
                             <Avatar className="h-40 w-40 border-4 border-background shadow-lg">
                                 <AvatarImage src={instructor.avatar} alt={instructor.name} />
                                 <AvatarFallback>{instructor.name.charAt(0)}</AvatarFallback>
                             </Avatar>
-                            <div className="mt-6 w-full space-y-3">
+                            <div className="mt-6 w-full space-y-3 text-left">
                                 <h3 className="text-lg font-semibold border-b pb-2">Contact Info</h3>
-                                <a href={`mailto:${instructor.email}`} className="flex items-center justify-center gap-3 text-sm text-muted-foreground hover:text-primary">
+                                <a href={`mailto:${instructor.email}`} className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary">
                                     <Mail className="h-4 w-4" /> <span>{instructor.email}</span>
                                 </a>
-                                    <a href={`tel:${instructor.phone}`} className="flex items-center justify-center gap-3 text-sm text-muted-foreground hover:text-primary">
+                                    <a href={`tel:${instructor.phone}`} className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary">
                                     <Phone className="h-4 w-4" /> <span>{instructor.phone}</span>
                                 </a>
-                                <div className="flex justify-center pt-2 gap-4">
+                                <div className="flex pt-2 gap-4">
                                     <Link href={instructor.social.linkedin} className="text-muted-foreground hover:text-primary"><Linkedin className="h-5 w-5" /></Link>
                                     <Link href={instructor.social.twitter} className="text-muted-foreground hover:text-primary"><Twitter className="h-5 w-5" /></Link>
                                 </div>
