@@ -57,7 +57,7 @@ export function Footer() {
                 <h3 className="text-sm font-semibold">Quick Links</h3>
                 <ul className="space-y-2">
                     <li><Link href="/" className="text-sm text-muted-foreground hover:text-primary hover:underline">Home</Link></li>
-                    <li><Link href="/student/courses" className="text-sm text-muted-foreground hover:text-primary hover:underline">Courses</Link></li>
+                    <li><Link href="/#courses" className="text-sm text-muted-foreground hover:text-primary hover:underline">Courses</Link></li>
                     <li><Link href="/#instructors" className="text-sm text-muted-foreground hover:text-primary hover:underline">Instructors</Link></li>
                     <li><Link href="/about" className="text-sm text-muted-foreground hover:text-primary hover:underline">About Us</Link></li>
                     <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-primary hover:underline">Contact</Link></li>

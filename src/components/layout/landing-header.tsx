@@ -10,7 +10,7 @@ import { ThemeToggle } from './theme-toggle';
 const menuItems = [
   { name: 'Home', href: '/' },
   { name: 'Features', href: '/#features' },
-  { name: 'Courses', href: '/student/courses' },
+  { name: 'Courses', href: '/#courses' },
   { name: 'Instructors', href: '/#instructors' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
