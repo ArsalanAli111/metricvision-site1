@@ -21,18 +21,20 @@ export function Footer() {
       return null;
   }
   
-  // Only show footer on landing page for logged-out users, or on support page for anyone.
-  if (pathname !== '/' && pathname !== '/support') {
+  // Only show footer on public-facing pages
+  const isPublicPage = ['/', '/support', '/about', '/legal/privacy-policy', '/legal/terms-of-service', '/legal/refund-policy', '/legal/cookie-policy'].includes(pathname);
+  
+  if (!isPublicPage) {
       return null;
   }
 
 
   return (
-    <div className="w-full px-4 pb-4 sm:px-6 md:px-8">
-        <footer className="mx-auto w-full max-w-screen-xl rounded-2xl border bg-card p-6 text-card-foreground shadow-sm">
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+    <div className="w-full bg-muted/40 px-4 pb-4 sm:px-6 md:px-8">
+        <footer className="mx-auto w-full max-w-screen-xl rounded-2xl border bg-card p-8 text-card-foreground shadow-sm">
+            <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
             {/* Column 1: About */}
-            <div className="space-y-4">
+            <div className="col-span-2 space-y-4 lg:col-span-1">
                 <Link href="/" className="flex items-center gap-2 font-semibold">
                 <Logo className="h-8 w-8 text-primary" />
                 <span className="text-lg font-bold">
@@ -52,18 +54,30 @@ export function Footer() {
 
             {/* Column 2: Quick Links */}
             <div className="space-y-4">
-                <h3 className="text-lg font-semibold">Quick Links</h3>
+                <h3 className="text-sm font-semibold">Quick Links</h3>
                 <ul className="space-y-2">
-                    <li><Link href="#features" className="text-sm text-muted-foreground hover:text-primary hover:underline">Features</Link></li>
-                    <li><Link href="#pricing" className="text-sm text-muted-foreground hover:text-primary hover:underline">Pricing</Link></li>
-                    <li><Link href="#contact" className="text-sm text-muted-foreground hover:text-primary hover:underline">Testimonials</Link></li>
-                    <li><Link href="/support" className="text-sm text-muted-foreground hover:text-primary hover:underline">Support</Link></li>
+                    <li><Link href="/" className="text-sm text-muted-foreground hover:text-primary hover:underline">Home</Link></li>
+                    <li><Link href="/student/courses" className="text-sm text-muted-foreground hover:text-primary hover:underline">Courses</Link></li>
+                    <li><Link href="/#instructors" className="text-sm text-muted-foreground hover:text-primary hover:underline">Instructors</Link></li>
+                    <li><Link href="/about" className="text-sm text-muted-foreground hover:text-primary hover:underline">About Us</Link></li>
+                    <li><Link href="/support" className="text-sm text-muted-foreground hover:text-primary hover:underline">Contact</Link></li>
+                </ul>
+            </div>
+            
+            {/* Column 3: Legal */}
+            <div className="space-y-4">
+                <h3 className="text-sm font-semibold">Legal</h3>
+                <ul className="space-y-2">
+                    <li><Link href="/legal/privacy-policy" className="text-sm text-muted-foreground hover:text-primary hover:underline">Privacy Policy</Link></li>
+                    <li><Link href="/legal/terms-of-service" className="text-sm text-muted-foreground hover:text-primary hover:underline">Terms of Service</Link></li>
+                    <li><Link href="/legal/refund-policy" className="text-sm text-muted-foreground hover:text-primary hover:underline">Refund Policy</Link></li>
+                    <li><Link href="/legal/cookie-policy" className="text-sm text-muted-foreground hover:text-primary hover:underline">Cookie Policy</Link></li>
                 </ul>
             </div>
 
-            {/* Column 3: Newsletter */}
-            <div className="space-y-4">
-                <h3 className="text-lg font-semibold">Subscribe to our Newsletter</h3>
+            {/* Column 4: Newsletter */}
+            <div className="col-span-2 space-y-4 lg:col-span-2">
+                <h3 className="text-sm font-semibold">Subscribe to our Newsletter</h3>
                 <p className="text-sm text-muted-foreground">
                 Get weekly tips, product updates, and special offers delivered right to your inbox.
                 </p>
@@ -73,7 +87,7 @@ export function Footer() {
                 </div>
             </div>
             </div>
-            <div className="mt-8 border-t pt-4 text-center text-sm text-muted-foreground">
+            <div className="mt-8 border-t pt-6 text-center text-sm text-muted-foreground">
             <p>&copy; {new Date().getFullYear()} LangLearn. All rights reserved.</p>
             </div>
         </footer>
