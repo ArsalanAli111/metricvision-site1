@@ -1,81 +1,36 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper functions
-    function isAuthenticated() {
-      return request.auth != null;
+    // Default deny all reads/writes unless explicitly allowed
+    match /{document=**} {
+      allow read, write: if false;
     }
 
-    function isUser(userId) {
-      return isAuthenticated() && request.auth.uid == userId;
-    }
-
-    function isStudent() {
-      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'Student';
-    }
-
-    function isInstructor() {
-      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'Instructor';
-    }
-    
-    function isAdmin() {
-      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'Admin';
-    }
-
-    // Users collection
-    // Allow users to read their own data.
-    // Allow admins to read/write all user data.
+    // Allow public read of user profiles and courses for browsing
     match /users/{userId} {
-      allow read: if isAuthenticated();
-      allow write: if isAdmin() || isUser(userId);
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email == userId;
     }
-
-    // Courses collection
-    // Allow anyone to read course listings.
-    // Only instructors can create/update their own courses. Admins can manage all.
     match /courses/{courseId} {
       allow read: if true;
-      allow create: if isInstructor() || isAdmin();
-      allow update, delete: if (isInstructor() && resource.data.instructorId == request.auth.uid) || isAdmin();
+      allow write: if request.auth != null && request.resource.data.instructorId == request.auth.token.email;
     }
-    
-    // Subscriptions (Enrollments)
-    // Students can create their own subscriptions.
-    // Students can read their own subscriptions.
-    // Instructors can read subscriptions for their courses.
+
+    // Allow authenticated users to manage their own subscriptions and transactions
     match /subscriptions/{subscriptionId} {
-        allow read: if (isStudent() && resource.data.studentId == request.auth.uid) || (isInstructor() && resource.data.instructorId == request.auth.uid) || isAdmin();
-        allow create: if isStudent() || isAdmin();
-        allow update: if (isStudent() && resource.data.studentId == request.auth.uid) || isAdmin(); // For cancelling/renewing
-        allow delete: if isAdmin();
+      allow read, write: if request.auth != null && request.auth.token.email == resource.data.studentId;
+    }
+     match /transactions/{transactionId} {
+      allow read, create: if request.auth != null && request.auth.token.email == request.resource.data.studentId;
     }
 
-    // Transactions
-    // Students can create their own transactions.
-    // Users can only read their own transactions. Admins can read all.
-    match /transactions/{transactionId} {
-      allow read: if (isAuthenticated() && (resource.data.studentId == request.auth.uid || resource.data.instructorId == request.auth.uid)) || isAdmin();
-      allow create: if isStudent() || isAdmin();
-      allow update, delete: if isAdmin();
-    }
-
-    // Schedules
-    // Logged-in users can read schedules.
-    // Instructors and Admins can create/edit/delete events.
-    match /schedules/{scheduleId} {
-      allow read: if isAuthenticated();
-      allow write: if isInstructor() || isAdmin();
-    }
-    
-    // Conversations and Messages
-    // Users can only read/write conversations they are a part of.
+    // Allow authenticated users to read and write to conversations they are part of
     match /conversations/{conversationId} {
-      allow read, write: if isAuthenticated() && request.auth.uid in resource.data.participantEmails;
-
+      allow read, write: if request.auth != null && request.auth.token.email in resource.data.participantEmails;
+      
       match /messages/{messageId} {
-        allow read, write: if isAuthenticated() && get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantEmails.hasAny([request.auth.uid]);
+        allow read, create: if request.auth != null && request.auth.token.email in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantEmails;
       }
     }
   }
