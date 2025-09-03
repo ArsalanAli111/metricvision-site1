@@ -30,7 +30,13 @@ export function Footer() {
     '/signup',
     '/access-denied',
     '/admin',
-    '/instructor',
+    // Allow footer on /instructors/[id], but hide on /instructor/dashboard etc.
+    '/instructor/dashboard', 
+    '/instructor/courses',
+    '/instructor/schedule',
+    '/instructor/messages',
+    '/instructor/profile',
+    '/instructor/settings',
     '/student'
   ];
 

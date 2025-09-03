@@ -41,10 +41,17 @@ export function MainHeader() {
   }
 
   // Fallback to LandingHeader for all other public pages
-   const isPublicPage = ['/', '/contact', '/about', '/legal/privacy-policy', '/legal/terms-of-service', '/legal/refund-policy', '/legal/cookie-policy'].includes(pathname);
-   if(isPublicPage) {
-      return <LandingHeader />;
-   }
+  const publicPaths = [
+    '/',
+    '/contact',
+    '/about',
+    '/instructors', // This will now match /instructors/[instructorId]
+    '/legal' // This will match all legal pages
+  ];
+
+  if (publicPaths.some(path => pathname.startsWith(path))) {
+    return <LandingHeader />;
+  }
 
   return null;
 }
