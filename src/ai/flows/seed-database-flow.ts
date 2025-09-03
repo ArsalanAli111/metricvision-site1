@@ -5,7 +5,7 @@
  * related documents to provide a realistic development environment.
  */
 import {ai} from '@/ai/genkit';
-import { adminDb } from '@/lib/firebase/config';
+import admin from 'firebase-admin';
 import {
   USERS,
   COURSES,
@@ -15,6 +15,15 @@ import {
 } from '@/lib/firebase/seed';
 import type { SeedDatabaseOutput } from '@/types';
 import { SeedDatabaseOutputSchema } from '@/types';
+
+// Initialize Firebase Admin SDK if not already initialized
+if (admin.apps.length === 0) {
+  admin.initializeApp({
+    credential: admin.credential.applicationDefault(),
+  });
+}
+const adminDb = admin.firestore();
+
 
 export async function seedDatabase(): Promise<SeedDatabaseOutput> {
   return seedDatabaseFlow();

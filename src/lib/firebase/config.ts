@@ -1,11 +1,9 @@
 // Import the functions you need from the SDKs you need
-import { initializeApp, getApps, getApp } from "firebase/app";
+import { initializeApp, getApps } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore, initializeFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 import { getFunctions } from "firebase/functions";
-import { getPerformance } from "firebase/performance";
-import admin from 'firebase-admin';
 
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -28,13 +26,7 @@ const db = initializeFirestore(app, {
 const storage = getStorage(app);
 const functions = getFunctions(app);
 
-// Initialize Firebase Admin SDK for the server
-if (admin.apps.length === 0) {
-    admin.initializeApp({
-        credential: admin.credential.applicationDefault(),
-    });
-}
+// NOTE: adminDb has been moved to the seed-database-flow.ts file
+// to ensure it is only initialized and used on the server.
 
-const adminDb = admin.firestore();
-
-export { app, auth, db, storage, functions, adminDb };
+export { app, auth, db, storage, functions };
