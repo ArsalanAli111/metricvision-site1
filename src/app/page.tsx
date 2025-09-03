@@ -47,14 +47,14 @@ export default function LandingPage() {
       <div className="container mx-auto px-4">
         {/* Hero Section */}
         <section id="home" className="grid items-center gap-8 py-12 md:py-20 lg:grid-cols-2 lg:gap-16">
-          <div className="space-y-6 text-center md:text-left">
+          <div className="space-y-6 text-center lg:text-left">
             <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl">
               Visualize Your Success with <span className="text-primary">MetricVision</span>
             </h1>
             <p className="text-lg text-muted-foreground md:text-xl">
               Turn your data into actionable insights. Our intelligent dashboard helps you track KPIs, visualize trends, and make smarter decisions, faster.
             </p>
-            <div className="flex flex-col gap-4 sm:flex-row sm:justify-center md:justify-start">
+            <div className="flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
               <Button asChild size="lg" className="rounded-full">
                 <Link href="/signup">Get Started <ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
@@ -63,12 +63,12 @@ export default function LandingPage() {
               </Button>
             </div>
           </div>
-          <div>
+          <div className="flex justify-center">
             <Image
-              src="https://picsum.photos/seed/dashboard/1200/900"
+              src="https://picsum.photos/seed/dashboard/800/600"
               alt="MetricVision Dashboard Screenshot"
-              width={1200}
-              height={900}
+              width={800}
+              height={600}
               className="rounded-2xl shadow-2xl"
               data-ai-hint="dashboard data"
             />
@@ -81,7 +81,7 @@ export default function LandingPage() {
             <h2 className="text-3xl font-bold md:text-4xl">Everything You Need to Succeed</h2>
             <p className="mt-4 text-lg text-muted-foreground">Powerful features to help you monitor and grow your business.</p>
           </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
+          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {features.map((feature, index) => (
               <Card key={index} className="flex flex-col items-center p-6 text-center shadow-lg transition-all hover:scale-105 hover:shadow-xl">
                 <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
@@ -103,10 +103,10 @@ export default function LandingPage() {
           <div className="relative mt-12">
             <div className="rounded-2xl border-8 border-muted bg-muted shadow-2xl">
               <Image
-                src="https://picsum.photos/seed/interface/1600/900"
+                src="https://picsum.photos/seed/interface/1200/675"
                 alt="App Interface"
-                width={1600}
-                height={900}
+                width={1200}
+                height={675}
                 className="rounded-lg"
                 data-ai-hint="app interface"
               />
@@ -210,5 +210,3 @@ export default function LandingPage() {
     </main>
   );
 }
-
-    
