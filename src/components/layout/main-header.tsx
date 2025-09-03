@@ -13,32 +13,38 @@ export function MainHeader() {
   const pathname = usePathname();
 
   // Don't render any header on auth pages
-  const isAuthPage = ['/login', '/signup', '/access-denied'].includes(pathname);
+  const isAuthPage = ['/login', '/signup'].includes(pathname);
   if (isAuthPage) {
     return null;
   }
   
-  // Show landing header on the homepage if user is not logged in or auth is loading
-  if (!user && pathname === '/') {
-    return <LandingHeader />;
-  }
-
   if (isLoading) {
     return null; // or a loading skeleton
   }
   
   if (user?.role === 'Admin') {
-    return <AdminHeader />;
+    if (pathname.startsWith('/admin')) {
+      return <AdminHeader />;
+    }
   }
 
   if (user?.role === 'Instructor') {
-    return <InstructorHeader />;
+     if (pathname.startsWith('/instructor')) {
+      return <InstructorHeader />;
+    }
   }
   
   if (user?.role === 'Student') {
-    return <Header />;
+    if (pathname.startsWith('/student')) {
+      return <Header />;
+    }
   }
 
-  // Fallback for logged-out users on internal pages (they will be redirected by ProtectedRoute)
+  // Fallback to LandingHeader for all other public pages
+   const isPublicPage = ['/', '/support', '/about', '/legal/privacy-policy', '/legal/terms-of-service', '/legal/refund-policy', '/legal/cookie-policy'].includes(pathname);
+   if(isPublicPage) {
+      return <LandingHeader />;
+   }
+
   return null;
 }

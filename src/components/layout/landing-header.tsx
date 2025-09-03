@@ -9,11 +9,12 @@ import { Logo } from '@/components/icons';
 import { ThemeToggle } from './theme-toggle';
 
 const menuItems = [
-  { name: 'Home', href: '#home' },
-  { name: 'Features', href: '#features' },
-  { name: 'Screenshots', href: '#screenshots' },
-  { name: 'Pricing', href: '#pricing' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Home', href: '/' },
+  { name: 'Features', href: '/#features' },
+  { name: 'Courses', href: '/student/courses' },
+  { name: 'Instructors', href: '/#instructors' },
+  { name: 'About', href: '/about' },
+  { name: 'Contact', href: '/support' },
 ];
 
 export function LandingHeader() {

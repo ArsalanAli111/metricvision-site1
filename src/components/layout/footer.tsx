@@ -24,7 +24,7 @@ export function Footer() {
   // Only show footer on public-facing pages
   const isPublicPage = ['/', '/support', '/about', '/legal/privacy-policy', '/legal/terms-of-service', '/legal/refund-policy', '/legal/cookie-policy'].includes(pathname);
   
-  if (!isPublicPage) {
+  if (!isPublicPage && !pathname.startsWith('/student/courses') && pathname !== '/') {
       return null;
   }
 
