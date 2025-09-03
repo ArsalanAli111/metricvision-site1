@@ -66,8 +66,7 @@ const instructorsData = [
     },
 ];
 
-export default function InstructorProfilePage({ params }: { params: { instructorId: string } }) {
-    const { instructorId } = params;
+export default function InstructorProfilePage({ params: { instructorId } }: { params: { instructorId: string } }) {
     const instructor = instructorsData.find(inst => inst.id === instructorId);
 
     if (!instructor) {
